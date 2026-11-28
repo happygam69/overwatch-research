@@ -36,6 +36,12 @@ evidence. They have no line budget because they are not part of the pass loop.
    object, the bit-exact 0x124-B record schema with its width ladders, the 13-slot ×
    6-op modifier machine, the pose rings and interpolator, and the two-sided entity
    fingerprint checksum.
+9. [`widget-attach-engine.md`](widget-attach-engine.md) — the widget attach/emit
+   engine and the animation blend family (`0x140e61700`–`0x140e87ba0`, pass 88):
+   the 0x460-byte attach object with its 0x48-byte descriptor and slot-id
+   registry, the nine-slot sub-node attach, the update master, the
+   target-selection emit master behind the pass-87 giants, the three-instance
+   blend/easing template family, and the keyframe-curve evaluator.
 
 ## Evidence and confidence
 
@@ -59,8 +65,11 @@ passes 1–2 pre-protocol — 23,415 functions, 6,486,312 B of declared `size=`,
 `0x140b478f0` in chunk `0579` (30,327 functions, 25.32 %); [`recorder-tier.md`](recorder-tier.md)
 was added at pass 64, which ends at `0x140b7aa80` in chunk `0587` (31,024 functions,
 25.91 %). [`entity-view-runtime.md`](entity-view-runtime.md) was added at pass 74, which
-ends at `0x140cc20c0` in chunk `0667` (33,838 functions, 28.25 %). The engine-runtime
-stratum is still open; the registry machine is closed.
+ends at `0x140cc20c0` in chunk `0667` (33,838 functions, 28.25 %).
+[`widget-attach-engine.md`](widget-attach-engine.md) was added at pass 88, which
+ends at `0x140e87ba0` in chunk `0781` (37,373 functions, 27.8 % of `.text` by
+declared `size=`). The engine-runtime stratum is still open; the registry machine
+is closed.
 
 ## When these pages are updated
 
