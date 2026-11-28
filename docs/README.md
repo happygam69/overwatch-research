@@ -42,6 +42,13 @@ evidence. They have no line budget because they are not part of the pass loop.
    registry, the nine-slot sub-node attach, the update master, the
    target-selection emit master behind the pass-87 giants, the three-instance
    blend/easing template family, and the keyframe-curve evaluator.
+10. [`overhead-markers.md`](overhead-markers.md) — the in-world marker tier
+   (`0x140e87e60`–`0x140ed42c0`, passes 89–90): the 45+ marker widget classes with the
+   pointer-fold identity check, the five parallel row arrays (0x14a0/0x13c0/0x29b0/0x50/
+   0x20) and their grow/append/search lifecycle, the three emit masters that drive the
+   pass-88 blend engines, the cubic+quartic solver belt behind them, the client object
+   reached through the ledger-36 chain, and the visibility master with its four decoded
+   XOR-8 rejection reasons.
 
 ## Evidence and confidence
 
