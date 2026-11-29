@@ -1,5 +1,5 @@
 {
- "next_chunk": 946,
+ "next_chunk": 954,
  "passes": [
   {
    "chunks": [
@@ -1569,27 +1569,46 @@
    "reg_distinct": 0,
    "records": 0,
    "record_unmatched": 0
+  },
+  {
+   "chunks": [
+    946,
+    953
+   ],
+   "range": "0x1412a4260-0x1412e0300",
+   "files": 922,
+   "sum_size": 218807,
+   "classes": {
+    "other": 834,
+    "atexit": 36,
+    "sorted": 48,
+    "wrapper": 4
+   },
+   "regs": 0,
+   "reg_distinct": 0,
+   "records": 0,
+   "record_unmatched": 0
   }
  ],
  "totals": {
-  "files": 52049,
-  "sum_size": 15526336,
-  "class_other": 37906,
+  "files": 52971,
+  "sum_size": 15745143,
+  "class_other": 38740,
   "class_reg": 7956,
   "class_record": 326,
   "class_builder": 1717,
-  "class_sorted": 1070,
-  "class_wrapper": 1954,
-  "class_atexit": 1120,
+  "class_sorted": 1118,
+  "class_wrapper": 1958,
+  "class_atexit": 1156,
   "registrations": 7956,
   "records": 326,
-  "c2d70": 5506,
-  "d4fb0": 5786,
+  "c2d70": 5589,
+  "d4fb0": 5869,
   "c2d50": 326,
-  "c7880": 1467,
-  "atexit": 1559,
-  "d4_f30": 5852,
-  "d4_f70": 3376
+  "c7880": 1538,
+  "atexit": 1630,
+  "d4_f30": 6078,
+  "d4_f70": 3489
  },
  "reg_hashes": [
   "0x10011a52",
