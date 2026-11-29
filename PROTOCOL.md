@@ -174,13 +174,6 @@ Do **not** guess how much context is used — the guess is wrong, usually badly.
 is reported externally (harness usage counter); ask for it or be told. Planning a pass on
 a guessed figure is how a pass gets cut in half.
 
-Fixed overhead per pass: `CODE_MAP.md` (≤150 lines since the `SYNTHESIS.md` split) + one
-record (~5K) +
-the pass's chunks (the printed range, up to the `--max` cap) + room to write the new record. When the ceiling is
-reached mid-pass: stop at a chunk boundary, write the read-state table (which chunks
-read, which pending), and stop. Never burn the remaining budget on a partial chunk that
-leaves no room to write the record.
-
 ## Cumulative index
 
 `CODE_MAP.md` (this directory) is the cumulative index; it is kept to a hard ≤150-line

@@ -89,15 +89,20 @@ family and the later row layout; the pass-15 synthesis quotes `+0`/`+8`/`+0x78`,
 cumulative conventions table quotes `+0x20`/`+0x28`/`+0x98`/`+0x9c`. Treat the slots as
 record-specific, not universal.
 
-**Copy wrappers.** A wrapper does not decrypt anything. It copies an existing row with
-`func_0x0001421c2d70`, publishes it with `func_0x0001421d4fb0`, and marks it as not newly
-constructed. This is how one built object is published under several roots. A small
+**Copy wrappers** (shape class; pass-14 re-read: a **fieldless derived type**). It decrypts
+nothing, opens the descriptor with `func_0x0001421c2d70`, seals an empty field-row array with
+`func_0x0001421d4fb0`, writes a parent into `desc+0x20` (normally a registration output of the
+same block) and leaves the row count at `desc+0x98 = 0`. This is how one built type is
+published under several roots. A small
 variant also writes the one plaintext symbol family in the range, the
 `PTR_s_CompilerIDFilter_*` pointers.
 
-**Sorted-insert builders.** Two-entry tables, sorted by a `uint` key at `+8`, built with
-two decrypts and a count of 2. They look like tiny startup lookup tables, not general
-containers.
+**Sorted-insert builders** (shape class, *not* a construct — pass-14 re-read). They are
+ordinary record descriptors whose **field rows** (`0x38` B each) were emitted out of order
+and are insertion-sorted by the `uint` at `row+8`, which is the field's **struct offset**
+(passes 96–98 identify the row layout: `{+0x08 offset, +0x10 type}`). They are not lookup
+tables and nothing is looked up in them; 23 of the 33 two-field records in `0x140275450`–
+`0x140298b11` sort, the rest keep declaration order (why is T14-3).
 
 **`{id,hash}` records.** Each row stores a small numeric id, a 32-bit hash, and usually a
 zero alias field. The hash is the registration hash; 326 records are known and the
@@ -107,10 +112,14 @@ alias. The strongest many-to-one case is four ids (`0x8f`, `0x12b`, `0xd`, `0x8e
 `0xce1a4d26`; this is evidence that the ids are not a second name space but an alias
 surface.
 
-**Nested-atexit builders.** Rows that register shutdown for the objects they build. The
-shared shutdown pointer slots are scattered by the linker, not one table. The function
-pointer in each row selects one of several initialiser families; the `atexit` targets sit
-in the undumped `0x142f0xxx` region.
+**Nested-atexit builders** (shape class; correctly read as *type singleton accessors* from
+the pass-14 re-read onward). Each declares a lazily-initialised singleton in two TLS epochs:
+epoch 1 stores the class vtable at `+0x00` (e.g. `&PTR_FUN_143149258`, the simple-field-type
+class; `&PTR_FUN_14314bae8`/`&PTR_FUN_143167258` for record types) plus the payload type at
+`+0x28` (a second row at `+0x30` in the `&PTR_LAB_14314bb98` variant) and registers its
+destructor label with `atexit`; epoch 2 calls `func_0x0001421c7880(&slot)`. So the `atexit`
+targets are one dtor label per singleton (`0x142f0b620`–`0x142f0bf10`), not a shutdown
+table.
 
 **CompilerIDFilter shells and struct schemas.** Two special cases matter:
 
@@ -168,6 +177,8 @@ the same range.
 - The names are encrypted per record. The decoded pool can answer "what is this page?",
   but the registry's exact name-to-hash mapping is still partly a lookup exercise.
 - The nested-atexit targets are in `0x142f0xxx`, which is not in the dump.
+- Retired labels: "sorted-insert builder / lookup table" (a field-row sort) and
+  "nested-atexit / shutdown table" (type singletons); see `ranges/0x140275450-0x140298b11.md`.
 - Some labels in the archive ("type registry", "shutdown table", "lookup table") are
   shape-based inference. The counts and addresses are measured; the purpose labels are
   not.
