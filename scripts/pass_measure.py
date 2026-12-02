@@ -39,6 +39,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FLOOD = os.path.dirname(HERE)
@@ -337,8 +338,20 @@ def load_state():
 
 
 def write_state(state):
-    with open(STATE, 'w', newline='\n') as f:
-        json.dump(state, f, indent=1)
+    """Replace state.json atomically; an interrupted write cannot truncate the ledger."""
+    tmp = None
+    try:
+        fd, tmp = tempfile.mkstemp(prefix='.state-', suffix='.tmp',
+                                   dir=os.path.dirname(STATE))
+        with os.fdopen(fd, 'w', encoding='utf-8', newline='\n') as f:
+            json.dump(state, f, indent=1)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, STATE)
+        tmp = None
+    finally:
+        if tmp and os.path.exists(tmp):
+            os.unlink(tmp)
 
 
 def maxscan():
@@ -377,6 +390,13 @@ def main():
         mode = 'update' if '--update' in argv else 'measure'
     if '--json' in argv and mode != 'measure':
         sys.exit('pass_measure: --json is read-only; run --update/--init as a separate call')
+    if mode == 'update' and os.path.exists(STATE):
+        for i, p in enumerate(load_state().get('passes', [])):
+            if p.get('chunks') == [lo, hi]:
+                sys.exit('pass_measure: chunks %d-%d are already recorded as pass %d in '
+                         'state.json; refusing to double-count totals (run without '
+                         '--update to re-measure, or --init to rebuild)'
+                         % (lo, hi, i + 1))
 
     m = measure(lo, hi)
     if '--json' in argv:
