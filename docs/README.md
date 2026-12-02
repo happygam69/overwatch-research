@@ -93,3 +93,4 @@ blocks, and do not recompute totals by hand. `PROTOCOL.md` carries the same rule
 
 Pages may be long. That is deliberate: this is the place where a reader can learn the
 system without reconstructing it from abbreviation-heavy records.
+- `cumulative-synthesis.md` — long-form per-tier reading map (moved from SYNTHESIS.md at the 2026-12-02 slimming).

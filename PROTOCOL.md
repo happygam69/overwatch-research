@@ -172,9 +172,13 @@ a guessed figure is how a pass gets cut in half.
 ## Cumulative index
 
 `CODE_MAP.md` (this directory) is the cumulative index; it is kept to a hard ≤150-line
-budget: files, coverage, one-line conventions, open threads, next-pass instructions.
-`SYNTHESIS.md` holds the corrections ledger and the cumulative synthesis under the same
-contract as `docs/` — read at milestones and on demand, never before an ordinary pass —
+AND ≤45 KB budget: files, coverage, one-line conventions, reading rules, the three
+open-thread lists (far-band watch / current tier / closed-dormant rolls), next-pass
+instructions. Per-pass narrative, per-pass "adds" rules and strscan ratios live ONLY in
+`ranges/`; the 2026-12-02 slimming audit is `CODE_MAP_ARCHIVE.md` §Thread audit.
+`SYNTHESIS.md` holds the corrections ledger (cited entries live; uncited ones archived to
+`CODE_MAP_ARCHIVE.md` §II) and the tier index; the long-form cumulative synthesis is
+`docs/cumulative-synthesis.md`, under the same contract as `docs/` — read at milestones and on demand, never before an ordinary pass —
 and its ledger numbers are the stable citation ids records use (`Corrections 47`,
 `ledger 75`), so entries are never renumbered. Per-pass narrative, highlights and method
 notes live only in `ranges/`. `state.json` is the machine ledger behind every cumulative
