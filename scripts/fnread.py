@@ -4,7 +4,7 @@
 usage (from work/flood/):
     python scripts/fnread.py 0x14064f2d0            # header + first 80 lines
     python scripts/fnread.py 14064f2d0 -n 400       # more lines
-    python scripts/fnread.py 0x14064f2d0 --addr      # header + address stamps only
+    python scripts/fnread.py 0x14064f2d0 --stamps    # header + address stamps only
     python scripts/fnread.py 0x14064f2d0 --stats     # header + line/byte counts
 
 Bodies come from the committed `chunks/` corpus (located through `index.json`), so this

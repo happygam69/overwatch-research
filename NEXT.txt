@@ -1,7 +1,7 @@
 # scripts/pass_next.py output - generated, rerun after pass_measure --update; do not edit
 == next pass ==
 chunks  1102..1109 (8)  chunks/chunk_1102.txt .. chunks/chunk_1109.txt
-bytes   1,097,225 post-strip (max 1,100 KiB = 1,126,400 B; +29,175 B headroom; chunk_1110 (+138,225 B) would cross)
+bytes   1,097,225 post-strip (max 1,200 KiB = 1,228,800 B; +131,575 B headroom; chunk_1110 (+138,225 B) would cross)
 text    0x14176ebf0-0x1417b0150
 measure python scripts/pass_measure.py 1102 1109
 gaps    python scripts/gap_report.py 1102 1109
