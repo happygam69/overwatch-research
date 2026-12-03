@@ -92,7 +92,11 @@ def arg_list(s):
     return [a.strip() for a in s.split(',')]
 
 
-def measure(lo, hi):
+def measure(lo, hi, maxrefs=None):
+    """Measure chunks lo..hi. `maxrefs`, when given, is the precomputed dict from
+    maxrefs_from_scan() — pass_index.py shares one corpus crossref scan between
+    this block and its own explicit `crossref` section instead of scanning twice.
+    """
     m = {
         'chunks': hi - lo + 1, 'files': 0, 'sum_size': 0, 'disk': 0,
         'classes': collections.Counter(), 'sizes': collections.Counter(),
@@ -186,8 +190,17 @@ def measure(lo, hi):
             m['calls']['atexit'] += body.count('atexit(')
         prev_class = None  # runs do not span chunk boundaries
     m['big'].sort(reverse=True)
-    m['maxrefs'] = max_refs(m)
+    m['maxrefs'] = max_refs(m) if maxrefs is None else maxrefs
     return m
+
+
+def maxrefs_from_scan(addr, name, found, defs):
+    """Shape of `max refs:` from one crossref.scan() result (shared with pass_index)."""
+    others = sorted([n, '0x%x' % a, nm, c]
+                    for n, rows in found.items() for a, nm, c in rows
+                    if '0x%x' % a != addr)
+    return {'name': name, 'def': sorted({n for n, _a, _nm in defs}),
+            'others': others[:10], 'other_count': len(others)}
 
 
 def max_refs(m):
@@ -197,11 +210,7 @@ def max_refs(m):
     _d, addr, name, _n = m['big'][0]
     import crossref                       # imports this module; safe only after it is loaded
     found, defs = crossref.scan(crossref.pattern('0x' + addr[2:]), range(crossref.n_chunks()))
-    others = sorted([n, '0x%x' % a, nm, c]
-                    for n, rows in found.items() for a, nm, c in rows
-                    if '0x%x' % a != addr)
-    return {'name': name, 'def': sorted({n for n, _a, _nm in defs}),
-            'others': others[:10], 'other_count': len(others)}
+    return maxrefs_from_scan(addr, name, found, defs)
 
 
 def largest(lo, hi, top):
@@ -228,6 +237,19 @@ def fmt_max(m, corpus):
             % (corpus['name'], corpus['bytes'], corpus['chunk'],
                '  [range max = %.1f%% of it]' % (100.0 * top[0] / corpus['bytes'])
                if top else ''))
+
+
+def unmatched_records(m, known):
+    """Records whose hash is not among `known` (all known reg hashes, cross-pass)."""
+    return [r for r in m['records'] if r['hash'] not in known]
+
+
+def fmt_match(m, unmatched):
+    """The cross-pass record-hash match line, shared with pass_index.py."""
+    return ('record-hash match vs all known reg hashes: %d/%d%s'
+            % (len(m['records']) - len(unmatched), len(m['records']),
+               '; unmatched: ' + ', '.join('id 0x%x -> %s' % (r['id'], r['hash'])
+                                           for r in unmatched) if unmatched else ''))
 
 
 def fmt_refs(m):
@@ -417,12 +439,9 @@ def main():
 
     # record-hash match against all known registration hashes (cross-pass)
     known = state['reg_hashes'] | set(m['reg_hashes'])
-    unmatched = [r for r in m['records'] if r['hash'] not in known]
+    unmatched = unmatched_records(m, known)
     print(fmt_out(m, state['max_text']))
-    print('record-hash match vs all known reg hashes: %d/%d%s'
-          % (len(m['records']) - len(unmatched), len(m['records']),
-             '; unmatched: ' + ', '.join('id 0x%x -> %s' % (r['id'], r['hash'])
-                                         for r in unmatched) if unmatched else ''))
+    print(fmt_match(m, unmatched))
 
     if mode == 'measure':
         return

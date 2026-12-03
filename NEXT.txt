@@ -5,6 +5,7 @@ bytes   1,028,364 post-strip (max 1,100 KiB = 1,126,400 B; +98,036 B headroom; c
 text    0x141920ca0-0x14194ebe0
 measure python scripts/pass_measure.py 1158 1164
 gaps    python scripts/gap_report.py 1158 1164
+index   python scripts/pass_index.py 1158 1164  # measure + gaps + strscan tally + vt census + fam + max refs (read-only)
 record  ranges/0x141920ca0-0x14194ebe0.md
 next    state.json.next_chunk becomes 1165 after --update
 note    start 1158 agrees with state.json.next_chunk
