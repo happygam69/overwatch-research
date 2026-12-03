@@ -69,6 +69,28 @@ function that mentions the symbol with its chunk and hit count, and the compact 
 a short bare hex run (`143b94`) matches as a prefix, so a band is one query. This is the
 "grep forward for X" open-thread query (threads 2, 9, 11, 17); `pass_measure.py` runs it for
 the range max of every pass (`max refs:`). Read-only.
+
+`scripts/pass_index.py <first> <last>` → the six blocks above in **one read-only
+run**: measure, gap report, XOR-8 strscan + tally, vtable census, `d4f70` argument
+families, and the explicit `crossref 0x<range max>` block. Every section is byte-identical to
+the standalone script it replaces and carries that script's `== … ==` banner
+(`fam_scan`'s and the vt census's banners are their own — the old fam copies printed only
+the body), so a record quotes a section exactly as if it had run that script alone. The measure
+block and the crossref section share **one** corpus scan of the range max, so
+`max refs:` cannot drift from the crossref. `--only measure,gap,strscan,vt,fam,crossref`
+selects sections; `--gap-offcuts`, `--gap-check` and `--inplace` add the optional
+variants. `scripts/fam_scan.py <first> <last>` is the parameterized replacement
+for the per-pass `fam_<first>_<last>.py` copies, whose only difference was
+`CHUNKS = range(...)` (one copy still carried the previous pass's name in its
+docstring). Read-only: `--update` stays a separate `pass_measure.py` call.
+`scripts/vt_census.py <first> <last>` → the pass's `PTR_tls_callback_0_143xxxxx` bands (Ghidra's
+name for vtables, a symbol artefact) with **ctor/dtor pairing**: one line per band with the
+functions that stamp it into an object (corpus-wide, with store offset and allocator size),
+the deleting destructor found in the vt's own slot table (image bytes via `img.py`, with its
+free size), and the slot/code counts. `+1` look-ahead chunk like `strscan --x8`; `--json` for
+the same rows machine-readable. This is the census for passes where strscan is blind —
+pass 136's chunk 1153 (the pass's biggest) has **0** XOR-8 rows but 74 vt refs in 49 bands:
+the dtor/factory half of the object model is still mappable. Read-only.
 `scripts/dumpva.py <addr> [n]` → raw image bytes at a VA: qwords with `.text`/string
 resolution, or `--bytes` for a hex dump. The data-table half of a thread query (row stride,
 fields, pointer vs code). Reads `image/` when the image is not reachable; an absent range
@@ -97,10 +119,14 @@ the script, not a remembered chunk count. You have a
    synthesis) is read at milestones and on demand, the same contract as `docs/` — do not
    read it before an ordinary pass, and do not copy it back into `CODE_MAP.md`.
 1. Read every chunk in the printed range completely (or stop at a stated boundary and say so).
-2. Run `python scripts/pass_measure.py <first> <last>` from this repo root and read its output
-   alongside the chunks — it is the index to what was read (headline numbers, class and
-   zone skeleton, registration/decrypt censuses, record-hash matches, the range's largest
-   bodies against the corpus maximum), never a substitute for reading. For the record's gap
+2. Run `python scripts/pass_index.py <first> <last>` from this repo root — one read-only
+   invocation prints the six index blocks below (measure, gaps, XOR-8 strscan + tally,
+   vtable census, `d4f70` families, range-max crossref), each byte-identical to its standalone script;
+   the standalone commands in the "Scripts" section above remain the definition of a
+   block and the way to spot-check it. Read the measure output alongside the chunks —
+   it is the index to what was read (headline numbers, class and zone skeleton,
+   registration/decrypt censuses, record-hash matches, the range's largest bodies against
+   the corpus maximum), never a substitute for reading. For the record's gap
    caveat run `python scripts/gap_report.py <first> <last>`; add `--offcuts` when a gap could
    be an offcut body rather than a hole (it sees chunks outside the range). For the pass's
    decoded XOR-8 UI names run `python scripts/strscan.py --x8 <first> <last>`; it scans one

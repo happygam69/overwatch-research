@@ -117,6 +117,7 @@ def main():
     say('text    %s-%s' % (first, last))
     say('measure python scripts/pass_measure.py %d %d' % (lo, hi))
     say('gaps    python scripts/gap_report.py %d %d' % (lo, hi))
+    say('index   python scripts/pass_index.py %d %d  # measure + gaps + strscan tally + vt census + fam + max refs (read-only)' % (lo, hi))
     say('record  ranges/%s-%s.md' % (first, last))
     say('next    state.json.next_chunk becomes %d after --update' % (hi + 1))
 
