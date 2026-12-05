@@ -49,6 +49,14 @@ evidence. They have no line budget because they are not part of the pass loop.
    pass-88 blend engines, the cubic+quartic solver belt behind them, the client object
    reached through the ledger-36 chain, and the visibility master with its four decoded
    XOR-8 rejection reasons.
+11. [`animation-runtime.md`](animation-runtime.md) — the animation runtime tier
+   (`0x141b1e2d0`–`0x141bafdc0`, passes 147–150, **closed** at pass 150): the
+   model/asset content belt, the anim cvar and skeleton config, the FourCC
+   model-chunk loaders and serialiser, the four controller instantiations of
+   one pose pipeline, the three small virtual machines (28-opcode keyframe
+   event VM, 15-op SIMD pose kernel, 24-condition layer-object VM), the
+   guid-tagged doc grammars with FNV dirty-tracking, and the anti-tamper-gated
+   async-install heads.
 
 ## Evidence and confidence
 
@@ -73,6 +81,9 @@ passes 1–2 pre-protocol — 23,415 functions, 6,486,312 B of declared `size=`,
 was added at pass 64, which ends at `0x140b7aa80` in chunk `0587` (31,024 functions,
 25.91 %). [`entity-view-runtime.md`](entity-view-runtime.md) was added at pass 74, which
 ends at `0x140cc20c0` in chunk `0667` (33,838 functions, 28.25 %).
+[`animation-runtime.md`](animation-runtime.md) was added at pass 150, which
+ends at `0x141bb67d0` in chunk `1269` (74,371 functions, 23,984,371 B of
+declared `size=`, 55.95 % of `.text`).
 [`widget-attach-engine.md`](widget-attach-engine.md) was added at pass 88, which
 ends at `0x140e87ba0` in chunk `0781` (37,373 functions, 27.8 % of `.text` by
 declared `size=`). The engine-runtime stratum is still open; the registry machine
