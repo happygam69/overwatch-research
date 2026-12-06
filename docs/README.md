@@ -58,6 +58,12 @@ evidence. They have no line budget because they are not part of the pass loop.
    guid-tagged doc grammars with FNV dirty-tracking, and the anti-tamper-gated
    async-install heads.
 
+12. [`imgui-plot-tier.md`](imgui-plot-tier.md) — the embedded Dear ImGui / ImPlot
+    tier (`0x141c91a60`–`0x141cd4020`, passes 155–156; ImGui closed at 156):
+    the frame loop, the widget API with `InputTextEx`, the `ImDrawList`
+    tessellation core, the embedded ProggyClean.ttf + vendored stb_truetype,
+    and the ImPlot colormap registry that opens the plot tier.
+
 ## Evidence and confidence
 
 - **Evidence** means visible in the decompiled text or measured by a repo script.

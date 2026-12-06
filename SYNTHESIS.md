@@ -65,6 +65,8 @@ as "Corrections 47" or "ledger 75", so they are never renumbered or reordered.
 
 **Archived 2026-12-02 (uncited at the audit; full text in `CODE_MAP_ARCHIVE.md` §Corrections archive II):** 15, 34, 52, 60, 65, 67, 68, 77, 88, 91, 92, 94, 97, 99.
 
+115. **The third-party UI stack boundary (pass 156)** — the embedded Dear ImGui (docking) core spans `0x141c91a60`–`0x141cd2ab0` and **ends there**; the pass-155 inference "the ImGui copy continues to roughly `0x141ce2xxx`" is corrected: the `0x141cd5xxx`–`0x141ce0xxx` band ahead is engine-side (localization parser `FUN_141cd58a0`, OSDirect/JeMalloc memory metrics `FUN_141cd91c0/9a00`, IO-backend ctors), and a **second embedded library, ImPlot, opens at `0x141cd2bc0`** (0x740-B context, global `_DAT_14418bf68` = GImPlot, 16 named colormaps incl. "Viridis"/"Plasma"/"Spectral" at `FUN_141cd3870`). Identification is by structure + plaintext strings (the library symbols are stripped); labelled inference in the record.
+
 ## What the code is — cumulative synthesis (129 passes; evidence unless marked [inference])
 `.text` is catalogued in entry-address order. after 1,102 chunk indices (`0000`–`1101`) the
 cursor is at `0x14176ebf0` (54.2 % of functions — `state.json` files 64,872 of 119,757). Names printed
