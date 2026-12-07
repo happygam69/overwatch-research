@@ -64,6 +64,16 @@ evidence. They have no line budget because they are not part of the pass loop.
     tessellation core, the embedded ProggyClean.ttf + vendored stb_truetype,
     and the ImPlot colormap registry that opens the plot tier.
 
+13. [`primdraw-tier.md`](primdraw-tier.md) — the PrimDraw / uber-shader
+    debug-draw tier (`0x141e2d260`–`0x141e40c10`, pass 166, **closed**):
+    the 'UBER_SHADER_DEBUG_SHAPE' technique and its sibling at slot
+    `0xe1000000000000c`, the thirteen-step procedural shape library (box,
+    sphere, dome, capsule, octahedron, 128-segment rings), the per-type
+    'PrimDraw Instance'/'PrimDraw Inst VB' instance rings with their
+    sort/upload/draw cycle, the three duplicated stereo-aware draw masters
+    with frustum culling, the material-key binding table, the MSAA/resource
+    band, and the camera family that feeds it all.
+
 ## Evidence and confidence
 
 - **Evidence** means visible in the decompiled text or measured by a repo script.
