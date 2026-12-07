@@ -74,6 +74,19 @@ evidence. They have no line budget because they are not part of the pass loop.
     with frustum culling, the material-key binding table, the MSAA/resource
     band, and the camera family that feeds it all.
 
+14. [`enlighten-upscaler-runtime.md`](enlighten-upscaler-runtime.md) — the
+    Enlighten radiosity and temporal-upscaler tier (opened at pass 162,
+    **closed** at pass 170, `0x141ec1870`–`0x141eec250`): the 'CPU Update
+    Manager' solve worker and its 'SHProxyVolume' named material, the
+    influence-grid query, the versioned core-data format with its
+    'LAMP'/'LPRO'/'LSVL' blocks and half-float/nibble-codec SH
+    coefficients, the probe-atlas packer and SH transfer builder, the
+    embedded Dear ImGui debug visualisation (pool row 'ImGuiShader') with
+    its own DX11 state machine, the twenty-query statistics one-shot, and
+    the two upscaler layers — the in-house seven-pipeline compute upscaler
+    with its 26-entry RT mip table, and the four vendor APIs (NVIDIA NGX
+    DLSS, Streamline SL, Intel XeSS, AMD FSR) behind cvar ids 3/6/4/7.
+
 ## Evidence and confidence
 
 - **Evidence** means visible in the decompiled text or measured by a repo script.
@@ -102,7 +115,10 @@ ends at `0x141bb67d0` in chunk `1269` (74,371 functions, 23,984,371 B of
 declared `size=`, 55.95 % of `.text`).
 [`widget-attach-engine.md`](widget-attach-engine.md) was added at pass 88, which
 ends at `0x140e87ba0` in chunk `0781` (37,373 functions, 27.8 % of `.text` by
-declared `size=`). The engine-runtime stratum is still open; the registry machine
+declared `size=`). [`enlighten-upscaler-runtime.md`](enlighten-upscaler-runtime.md)
+was added at pass 170, which ends at `0x141eec250` in chunk `1429` (1,430 chunk
+indices, 80,443 functions, 26,947,547 B of declared `size=`, 62.87 % of `.text`).
+The engine-runtime stratum is still open; the registry machine
 is closed.
 
 ## When these pages are updated
