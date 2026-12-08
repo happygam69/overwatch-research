@@ -87,6 +87,17 @@ evidence. They have no line budget because they are not part of the pass loop.
     with its 26-entry RT mip table, and the four vendor APIs (NVIDIA NGX
     DLSS, Streamline SL, Intel XeSS, AMD FSR) behind cvar ids 3/6/4/7.
 
+15. [`mediaplayer-tier.md`](mediaplayer-tier.md) — the teMoviePlayer
+    media/codec tier and the model-instance draw belt (opened at pass 171,
+    **closed** at pass 172, `0x141f15320`–`0x141f43ab0`): the `0x144`
+    stream-checksum gate with its CRC64 `0x14328d4b0` table and the
+    anti-tamper ladder that wraps it, the media-open master with its 200-OK
+    test and 48-kHz stereo split, the per-eye camera-lerp tables, the
+    0xb8-B tier-registry boot, the four-lambda SIMD skinning master, the
+    22,642-B AVX row-copy with its CPU dispatch, the
+    `render.OcclusionQueryMinDist` cvar pair, and the range-max pose/skin
+    gather master `FUN_141f43ab0`.
+
 ## Evidence and confidence
 
 - **Evidence** means visible in the decompiled text or measured by a repo script.
@@ -118,6 +129,9 @@ ends at `0x140e87ba0` in chunk `0781` (37,373 functions, 27.8 % of `.text` by
 declared `size=`). [`enlighten-upscaler-runtime.md`](enlighten-upscaler-runtime.md)
 was added at pass 170, which ends at `0x141eec250` in chunk `1429` (1,430 chunk
 indices, 80,443 functions, 26,947,547 B of declared `size=`, 62.87 % of `.text`).
+[`mediaplayer-tier.md`](mediaplayer-tier.md) was added at pass 172, which ends at
+`0x141f43ab0` in chunk `1445` (1,446 chunk indices, 81,112 functions,
+27,288,812 B of declared `size=`, 63.66 % of `.text`).
 The engine-runtime stratum is still open; the registry machine
 is closed.
 
