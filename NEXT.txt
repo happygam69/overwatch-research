@@ -1,11 +1,11 @@
 # scripts/pass_next.py output - generated, rerun after pass_measure --update; do not edit
 == next pass ==
-chunks  1542..1548 (7)  chunks/chunk_1542.txt .. chunks/chunk_1548.txt
-bytes   1,024,276 post-strip (max 1,100 KiB = 1,126,400 B; +102,124 B headroom; chunk_1549 (+215,055 B) would cross)
-text    0x1420c8a50-0x1420e4240
-measure python scripts/pass_measure.py 1542 1548
-gaps    python scripts/gap_report.py 1542 1548
-index   python scripts/pass_index.py 1542 1548  # measure + gaps + strscan tally + vt census + fam + max refs (read-only)
-record  ranges/0x1420c8a50-0x1420e4240.md
-next    state.json.next_chunk becomes 1549 after --update
-note    start 1542 agrees with state.json.next_chunk
+chunks  1549..1554 (6)  chunks/chunk_1549.txt .. chunks/chunk_1554.txt
+bytes   1,036,552 post-strip (max 1,100 KiB = 1,126,400 B; +89,848 B headroom; chunk_1555 (+123,022 B) would cross)
+text    0x1420e4aa0-0x1420ec670
+measure python scripts/pass_measure.py 1549 1554
+gaps    python scripts/gap_report.py 1549 1554
+index   python scripts/pass_index.py 1549 1554  # measure + gaps + strscan tally + vt census + fam + max refs (read-only)
+record  ranges/0x1420e4aa0-0x1420ec670.md
+next    state.json.next_chunk becomes 1555 after --update
+note    start 1549 agrees with state.json.next_chunk
