@@ -1,5 +1,5 @@
 {
- "next_chunk": 1470,
+ "next_chunk": 1478,
  "passes": [
   {
    "chunks": [
@@ -2687,12 +2687,28 @@
    "reg_distinct": 0,
    "records": 0,
    "record_unmatched": 0
+  },
+  {
+   "chunks": [
+    1470,
+    1477
+   ],
+   "range": "0x141fc4070-0x141febe90",
+   "files": 397,
+   "sum_size": 150831,
+   "classes": {
+    "other": 397
+   },
+   "regs": 0,
+   "reg_distinct": 0,
+   "records": 0,
+   "record_unmatched": 0
   }
  ],
  "totals": {
-  "files": 82051,
-  "sum_size": 27777572,
-  "class_other": 65021,
+  "files": 82448,
+  "sum_size": 27928403,
+  "class_other": 65418,
   "class_reg": 7956,
   "class_record": 326,
   "class_builder": 1723,
