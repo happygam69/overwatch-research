@@ -98,6 +98,19 @@ evidence. They have no line budget because they are not part of the pass loop.
     `render.OcclusionQueryMinDist` cvar pair, and the range-max pose/skin
     gather master `FUN_141f43ab0`.
 
+16. [`stu-schema-runtime.md`](stu-schema-runtime.md) — the STU /
+    structured-data runtime (thread T95-5, open since pass 95, **closed at
+    pass 192**, `0x1421bc040`–`0x1421e8f90`): the type-descriptor registry
+    with its `'RAPS'` headers and six per-scope fxhash singletons, the two
+    STU stores and the registration master `FUN_1421c27f0` 19,981 B, the
+    immutable-STU creators with their `&DAT_14328d4b0` S-box handle pack, the
+    `teStructuredDataSerializer` ser/deser pair over the bit-stream, the
+    `'DUTS'` document load / `Save_InitMemStream` save with its id
+    obfuscation and pointer-fixup pass, the game-wide field get/set API
+    through `FUN_1422544f0`, the named fields `"mythic_skin_guid"` and
+    `"CompilerIDFilter"`, and the 0x3068-B entity/session runtime with its
+    generational handles and 13-entry component chain.
+
 ## Evidence and confidence
 
 - **Evidence** means visible in the decompiled text or measured by a repo script.
@@ -132,8 +145,11 @@ indices, 80,443 functions, 26,947,547 B of declared `size=`, 62.87 % of `.text`)
 [`mediaplayer-tier.md`](mediaplayer-tier.md) was added at pass 172, which ends at
 `0x141f43ab0` in chunk `1445` (1,446 chunk indices, 81,112 functions,
 27,288,812 B of declared `size=`, 63.66 % of `.text`).
-The engine-runtime stratum is still open; the registry machine
-is closed.
+[`stu-schema-runtime.md`](stu-schema-runtime.md) was added at pass 192, which ends at
+`0x1421e8f90` in chunk `1602` (1,603 chunk indices, 86,567 functions,
+29,742,550 B of declared `size=`, 69.39 % of `.text`).
+The engine-runtime stratum is still open; the registry machine and the
+STU/schema runtime are closed.
 
 ## When these pages are updated
 
