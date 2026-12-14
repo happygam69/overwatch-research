@@ -99,9 +99,11 @@ evidence. They have no line budget because they are not part of the pass loop.
     gather master `FUN_141f43ab0`.
 
 16. [`runtime-libraries-tier.md`](runtime-libraries-tier.md) — the embedded
-    third-party runtime-library stratum (the decompression belt opened at
-    pass 208, **zstd identified and mimalloc identified at pass 209**,
-    `0x142454060`–`0x1424a1630`): the multi-member frame scheduler and
+    third-party runtime-library stratum, through the whole TACT/CASC stack
+    (`0x142454060`–`0x142521b30`, passes 208–212; the decompression belt opened
+    at pass 208, **zstd and mimalloc identified at pass 209**, the storage
+    engine closed at 211, the compaction/key-state tier closed at 212):
+    the multi-member frame scheduler and
     4-case codec dispatch with the XXH64/FSE/HUF evidence set, the zstd
     streaming decompressor and its dictionary-table tags, the mimalloc
     segment/page/block layout with its option table and stats dump, the

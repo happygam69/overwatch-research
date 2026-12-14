@@ -137,3 +137,63 @@ The tags that name the tier are the `"tact."` config-key family written by
 tracker — the CASC storage front end that the 205 telemetry client and the 175
 mount/decrypt tiers feed into. Its continuation is the next pass's target
 (`0x1424a16e0`+, chunks 1737–1744).
+
+## The storage engine (`0x1424c9200`–`0x1424f48d0`, passes 210–211)
+
+The continuation the pass-209 section pointed at resolved into a two-pass storage
+engine. Pass 210 read the download client: the state machine with the `+0x7c8`
+block-range queue (`FUN_1424a4880`, 38,609 B), the BLTE/index extraction with the
+`'N'`/`'Z'`/`'E'`/`'4'`/`'F'` codec letters and big-endian index v15/16, the
+15-column TSV validator (`"mpq"`/`"zlib"`/`"lz4hc"` scheme keywords), the download
+groups, the bsdiff patch tier (`"patch_file.bsdiff.insufficient_memory"`), the
+host scheduler, and the libcurl multi engine.
+
+Pass 211 read the storage side: the `.build.info`/VFS manifest readers
+(`FUN_1424ccc00`, 36,647 B, the single-entry range max of the whole band), the
+encoding-file/archive/local-file objects, the BLTE codec tier with LZ4, zlib, and
+Salsa20 identified, the `"ZBSDIFF1"` zlib-compressed bsdiff variant, the curl
+multi-socket pump with a loopback socket pair, the download-stream MD5 verify
+state, and the 0xc58-byte CASC file-API host under the `"Battle.net Armadillo"`
+data directory. The three container types read at pass 211 are named by their
+own telemetry tags: `"hard_link_container"`, `"residency_container"`, and
+`"dynamic_container"`.
+
+## The compaction/key-state tier (`0x1424f4b30`–`0x142521b30`, pass 212)
+
+The last tier of the stack is the dynamic container's own maintenance machinery:
+compaction, residency accounting, and per-key state tracking. Evidence:
+`ranges/0x1424f4b30-0x142521b30.md`.
+
+- **Record geometries**: the container keeps four row geometries — a 0x9-page
+  (0x12-byte records, 0x200-byte pages), a 0x13-page (0x18-byte records), a
+  0x19-page (0x21-byte records, 0x400-byte pages), and a 0x14-record (5-byte-key
+  rows) — each with its own merge sort: `FUN_1424fdf70`, `FUN_14251d160`,
+  `FUN_14251ff30`, and the 0x50-row pair `FUN_1425053c0`/`FUN_142515600`
+  (18,241 B, the range max, a merge/heap sort over shared-pointer rows whose
+  move constructor `FUN_142507040` became the most-shared utility of the pass,
+  ×76).
+- **Compaction**: the driver `FUN_1425075b0` walks the container's row pool,
+  sorts by last-access time (`+0x40`), relocates live rows, and drains the
+  truncated tail; its telemetry namespace is `"dynamic.compaction.*"` (the
+  estimate counters, `"free_space_cache.*"`, and the error pages), and its
+  estimate report is `FUN_142518280`.
+- **Key state**: a 7-case update VM (`FUN_142520590`/`FUN_1425214f0`) maintains
+  per-key residency with add/remove deltas of `0x40000000`/`-0x40000000`,
+  tagging `"dynamic_container.key_state.*"`.
+- **Shared memory**: the local-file band opens `"Global\\"` mapping objects
+  (SDDL `L"D:(A;;GA;;;WD)(A;;GA;;;AN)S:(ML;;NW;;;ME)"`), with a `.lock`
+  sidecar file and a 5-second/100-ms retry loop
+  (`"dynamic_container.shmem_ctrl.bind.retry_succeeded"`).
+- **Checksums**: three families, all read as bodies this pass — the golden-ratio
+  combine `0x9e3779b9` over the standing fmix64 double-mix
+  (`FUN_14251c3b0/c470/c4f0`), a 32-bit xxhash-style ladder
+  (`-0x7a143595`/`-0x3d4d51cb`, `FUN_142517620`), and a 6-round ARX/rotate
+  file-lock checksum seeded `0x21524111` (`FUN_142512c60`, ×19).
+- **SEH**: in-page errors during container reads are retried twice and logged
+  through `"dynamic_container.structured_exception.in_page_error.*"`.
+
+With this the TACT/CASC stack is whole: file-IO host (pass 209) → download
+client (210) → storage engine (211) → compaction/key-state (212). The next
+band continues at `0x142521c70` with the zlib import family itself (the
+`0x14252xxxx` band and the `0x142526xxx` deflate group read so far only as
+callees).
