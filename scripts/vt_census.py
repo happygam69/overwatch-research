@@ -16,8 +16,8 @@ reads that half of the object model instead:
     chunk, like `strscan --x8`);
   * find every site that stores a band into an object (`*obj = &PTR_tls_callback_0_…`
     = ctor/factory, with the store offset and the allocator's object size), corpus-wide;
-  * read the band's own qword table from the image (`img.py`, so a bare clone works
-    through `image/` slices) and resolve each slot to its FUN;
+  * read the band's own qword table from `image/Overwatch_clean.exe` via `img.py`
+    and resolve each slot to its FUN;
   * mark a slot as a deleting destructor when its body calls `141baff90(obj, size)`
     and print that free size next to the ctor's alloc size.
 
@@ -225,7 +225,7 @@ def census(lo, hi, as_json=False):
               % (r['vt'], r['ctor'], r['dtor'], r['slots'], r['hits'], r['first']))
     if absent:
         print('%d band(s) have no image bytes for their slots (e.g. %s) -- '
-              'python scripts/img.py export 0x<vt> 0x20'
+              'check image/Overwatch_clean.exe (or OW_IMAGE)'
               % (len(absent), ', '.join('0x%X' % v for v in absent[:3])), file=sys.stderr)
     return 0
 

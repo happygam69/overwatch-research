@@ -8,7 +8,7 @@ Three sources, one address-keyed map:
            any byte inside the payload.  One row per page.
   rdata    plaintext `.rdata` strings, referenced by their exact address or through a
            `PTR_s_<name>_<addr>` / `PTR_u_<name>_<addr>` pointer (one qword deref, read
-           through `img.py` when the image/slices are present).  This table has no file of
+           through `img.py` from `image/Overwatch_clean.exe`).  This table has no file of
            its own: it is stored as the rdata rows of `strings_index.tsv`.
   literal  C string literals the decompiler printed inline (`"..."`, `L"..."`), with
            their function, plus the `.rdata` row(s) whose text and kind match exactly.
@@ -35,8 +35,7 @@ usage:
     python scripts/strindex.py --selftest
 
 Read-only except the three TSVs; standard library only.  The one-qword pointer deref reads
-through `img.py` (the image when reachable, else the committed slices), so the scan runs on
-a bare clone too.
+through `img.py` from `image/Overwatch_clean.exe` (`OW_IMAGE` overrides the path).
 """
 import argparse
 import bisect
@@ -147,7 +146,7 @@ def page_hit(pool, keys, addr):
 
 
 def deref_addr(addr):
-    """Qword at addr, or None (image/slices absent or the range was never exported)."""
+    """Qword at addr, or None (addr unmapped in the image)."""
     if img is None:
         return None
     raw = img.read(addr, 8)
@@ -157,10 +156,8 @@ def deref_addr(addr):
 def load_rdata():
     """`.rdata` plaintext rows as (addr, text, kind, "", ""), strlookup.load() shape.
 
-    Re-read from `.rdata` when the image is reachable; the committed slices hold only the
-    VAs a record cites, not the whole 5.7 MB section. On a bare clone the rows come from
-    the index being rebuilt -- they are 100% of `strings_index.tsv`'s rdata rows, so the
-    table survives a full rescan without a second copy on disk.
+    Re-read from the whole `.rdata` section of `image/Overwatch_clean.exe`, so every
+    plaintext row is rescanned, not just the VAs a record happens to cite.
     """
     s = img.section(".rdata") if img is not None else None
     blob = img.read(s[0], s[2]) if s else None

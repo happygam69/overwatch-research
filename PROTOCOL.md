@@ -7,28 +7,25 @@ leave one detailed record per pass. Nothing skipped, nothing sampled.
 
 Everything a pass needs is in this repo: `chunks/` (the corpus), `index.json`, `state.json`,
 `strpool.tsv` (the decoded string pool, ledger 29), `strings_*.tsv` (address→text→function,
-`.rdata` plaintext included), and `image/` (the
-image bytes records quote — below). The decompiler output (`corpus/b5120..b5167`, 119,757
+`.rdata` plaintext included), and `image/Overwatch_clean.exe` (the image bytes records
+quote — below). The decompiler output (`corpus/b5120..b5167`, 119,757
 `.c` files) and `tools/flood_build.py` that repacked them into `chunks/chunk_NNNN.txt` are
 provenance only: no script here reads them.
 
-`image/` — the client image (`Overwatch_clean.exe`, 65 MB) is **not** in this repo.
-`pe.json` pins its identity — size 65,682,640 B, sha256 `e02f89fd1df5512b…63e5037`, and
-section table — and that identity is the **clean/unpacked** image, the one the corpus was
+`image/` holds the client image `Overwatch_clean.exe` itself — 65,682,640 B, sha256
+`e02f89fd1df5512b…63e5037`, with its section table parsed from the file's own PE headers
+by `scripts/img.py`. That identity is the **clean/unpacked** image, the one the corpus was
 decompiled from. The retail `Overwatch.exe` (`e4472f75a11f035c…32e49cd5`) is byte-identical
 everywhere except `.text`, which is encrypted there (**0** bytes differ outside `.text`'s
 raw range; `.text` reads 7.98 bits/byte instead of code) — so the retail exe can be
 passed as `OW_IMAGE` for data-section reads only. `img.py` enforces that: `.text` reads
 from the retail exe return nothing with a one-line warning, and any third build is
-refused outright rather than silently mixed in. `slices.bin`/`slices.json` hold zlib slices of the bytes records quote —
-the whole `.pdata` table plus a window at every data-section VA any record or doc
-mentions (1.2 MB for 1,036 slices). `scripts/img.py` is the only reader: the image when
-reachable (`OW_IMAGE`, default `E:\Overwatch\_retail_\Overwatch_clean.exe`), else the
-slices, so `dumpva.py`/`pdata_gaps.py` work on a bare clone. Where the image is reachable,
-`python scripts/img.py export --cited ranges/<record>.md` adds a pass's new windows
-(`--pdata` re-exports the unwind table, `selftest` proves the store reads without the
-image). `.text` bytes are deliberately not stored: they are the decompiled corpus, and
-`pdata_gaps.py`'s byte-composition columns say so when the gap bytes are absent.
+refused outright rather than silently mixed in. All raw-VA reads go straight to the image
+(default `image/Overwatch_clean.exe`, `OW_IMAGE` overrides): `python scripts/img.py stats`
+prints the identity/section table and `selftest` decodes the strings pass 77 quoted.
+Code is still read from the decompiled corpus; the image's `.text` is available for
+byte-level re-checks, and `pdata_gaps.py` reads the whole `.pdata` unwind table for its
+gap verdicts.
 
 `../../corpus/b5120..b5167` — 119,757 Ghidra `.c` files, one per function, named by entry
 address. `../../tools/flood_build.py` repacks them into `chunks/chunk_NNNN.txt`:
@@ -142,9 +139,8 @@ the script, not a remembered chunk count. You have a
    in the record's headline-numbers section, or cite its `--json` digest
    (`measure digest <16 hex>`) plus fields quoted from the same `--json` run; do not retype
    its numbers.
-4. If the pass ran where the image is reachable,
-   `python scripts/img.py export --cited ranges/<record>.md` so every byte the record
-   quotes stays readable from the repo alone.
+4. No export step: the image is committed in `image/` and `img.py` reads it directly, so
+   every byte a record quotes is readable from the repo alone.
 5. Run `python scripts/pass_measure.py <first> <last> --update` to merge the pass into
    `state.json`, then update `CODE_MAP.md`: coverage row, open threads, next-pass watch
    items. A structural change (new ledger entry, revised synthesis) goes in `SYNTHESIS.md`

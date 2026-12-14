@@ -19,9 +19,9 @@ function/fragment), then prints one verdict per >1 KiB gap:
   stub table                >=8 `ret` in 512 B + int3 padding: generated thunks
 
 So "hole" totals are re-checked against the binary instead of assumed. Read-only,
-standard library only; bytes come from `scripts/img.py` -- the image when it is
-reachable (`OW_IMAGE`), else the committed `image/` slices (`.pdata` ships whole, so
-the pdata verdicts always run; the byte-composition columns need gap bytes in the store).
+standard library only; bytes come from `scripts/img.py` -- `image/Overwatch_clean.exe`
+(`OW_IMAGE` overrides the path). Both `.pdata` and the gap bytes are read from the image,
+so every verdict and the byte-composition columns always run.
 """
 import argparse
 import os
@@ -42,8 +42,8 @@ def pdata_table():
     pva, _vsz, psz, _raw = img.section(".pdata")
     blob = img.read(pva, psz)
     if blob is None:
-        raise SystemExit("no .pdata bytes -- run `python scripts/img.py export --pdata` "
-                         "where the image is, or set OW_IMAGE")
+        raise SystemExit("no .pdata bytes -- place Overwatch_clean.exe in image/ "
+                         "(or set OW_IMAGE)")
     base = img.pe()["base"]
     return [(base + b, base + e) for b, e, _u in struct.iter_unpack("<III", blob)]
 
@@ -88,7 +88,7 @@ def main(argv=None):
         ahead = [(b, e) for b, e in cover if b <= start]
         inside = [(b, e) for b, e in cover if start < b < end]
         if blob is None:
-            print("gap 0x%x-0x%x  %d B | text bytes not in image/ | .pdata %d"
+            print("gap 0x%x-0x%x  %d B | text bytes outside file-backed range | .pdata %d"
                   % (start, end, end - start, len(cover)))
         else:
             int3 = blob.count(0xCC)
