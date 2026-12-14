@@ -98,7 +98,18 @@ evidence. They have no line budget because they are not part of the pass loop.
     `render.OcclusionQueryMinDist` cvar pair, and the range-max pose/skin
     gather master `FUN_141f43ab0`.
 
-16. [`stu-schema-runtime.md`](stu-schema-runtime.md) — the STU /
+16. [`runtime-libraries-tier.md`](runtime-libraries-tier.md) — the embedded
+    third-party runtime-library stratum (the decompression belt opened at
+    pass 208, **zstd identified and mimalloc identified at pass 209**,
+    `0x142454060`–`0x1424a1630`): the multi-member frame scheduler and
+    4-case codec dispatch with the XXH64/FSE/HUF evidence set, the zstd
+    streaming decompressor and its dictionary-table tags, the mimalloc
+    segment/page/block layout with its option table and stats dump, the
+    engine logging facade with the NOISE..FATAL level enum, and the
+    TACT/CASC content client's file-IO host, async queues, 'EN' encoding
+    files, and repair/download state machines.
+
+17. [`stu-schema-runtime.md`](stu-schema-runtime.md) — the STU /
     structured-data runtime (thread T95-5, open since pass 95, **closed at
     pass 192**, `0x1421bc040`–`0x1421e8f90`): the type-descriptor registry
     with its `'RAPS'` headers and six per-scope fxhash singletons, the two
@@ -148,6 +159,9 @@ indices, 80,443 functions, 26,947,547 B of declared `size=`, 62.87 % of `.text`)
 [`stu-schema-runtime.md`](stu-schema-runtime.md) was added at pass 192, which ends at
 `0x1421e8f90` in chunk `1602` (1,603 chunk indices, 86,567 functions,
 29,742,550 B of declared `size=`, 69.39 % of `.text`).
+[`runtime-libraries-tier.md`](runtime-libraries-tier.md) was added at pass 209, which
+ends at `0x1424a1630` in chunk `1736` (1,737 chunk indices, 93,714 functions,
+32,366,871 B of declared `size=`, 75.51 % of `.text`).
 The engine-runtime stratum is still open; the registry machine and the
 STU/schema runtime are closed.
 
