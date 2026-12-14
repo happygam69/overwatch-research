@@ -9,9 +9,9 @@ usage (from work/flood/):
 
 Each row: address, raw hex, u64, then a resolution -- `FUN_<addr>` for .text,
 `"text"` for a NUL-terminated printable string in the same section, else nothing.
-Bytes come from `scripts/img.py`: the client image when reachable (`OW_IMAGE`), else
-the committed `image/` slices. A range in neither prints the `img.py export` command
-that would add it. Read-only, standard library only.
+Bytes come from `scripts/img.py`: the `image/Overwatch_clean.exe` in this repo
+(`OW_IMAGE` overrides the path). An unmapped range is reported as absent.
+Read-only, standard library only.
 """
 import argparse
 import os
@@ -38,8 +38,8 @@ def main(argv=None):
         print("address must be hex", file=sys.stderr)
         return 1
     if img.read(va, 1) is None:
-        print("0x%x is not file-backed (or not in image/) -- python scripts/img.py export 0x%x 16"
-              % (va, va), file=sys.stderr)
+        print("0x%x is not file-backed in image/Overwatch_clean.exe (or set OW_IMAGE)"
+              % va, file=sys.stderr)
         return 1
 
     if a.bytes:
@@ -55,7 +55,7 @@ def main(argv=None):
         qva = va + i * 8
         raw = img.read(qva, 8)
         if raw is None:
-            print("0x%x  (absent)  -- python scripts/img.py export 0x%x %d" % (qva, qva, 8 * a.count))
+            print("0x%x  (absent in image/Overwatch_clean.exe)" % qva)
             break
         q = struct.unpack("<Q", raw)[0]
         note = ""
