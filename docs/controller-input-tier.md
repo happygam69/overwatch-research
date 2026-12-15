@@ -49,7 +49,7 @@ identifies the STL).
    queued report through the feature-report master `FUN_1427828a0`, which picks
    the report size per controller (0x31/0x30 B for DualSense, 0x20 B for DS4)
    and stamps the `0xa2` checksum.
-3. **The per-pad readers** `FUN_142783500`/`FUN_1427850c0` — 0x40-byte input
+3. **The audio/pad poll** `FUN_1427843d0` (the third `_beginthread` target) and **the per-pad readers** `FUN_142783500`/`FUN_1427850c0` (launched by the hotplug watcher of item 1, not by `FUN_1427825d0`) — 0x40-byte input
    report loops with the 0x3e5 (`ERROR_IO_PENDING`) overlapped-read retry
    wrapper `FUN_1427892b0`, the DS4/DualSense/dongle report grammars, and the
    calibration/pairing feature reports (`0xe3`/`0x12`/`0xa3`/`0x31` heads).

@@ -186,8 +186,8 @@ over the same row model:
   0x9fb7, 0x9fb6, 0x7e5a, 0xa470, 0x639f, 0x13338}` that pass 42's summary writer reads —
   the writer/reader pair confirmation.
 - The store client is the masked-key family `FUN_140995xxx`/`FUN_140598xxx`; its bodies
-  are unread, but the consumer side is clear (product lookup `FUN_140993710`, image
-  getters `FUN_1409958c0`/`FUN_140993820`).
+  are unread, but the consumer side is clear (product lookup `FUN_140993710`, price
+  lookup `FUN_1409958c0`, image getter `FUN_140993820` — the pass-50 record).
 
 **Social and hero-select.** The friends/invite/queue tier uses the same row model over
 service state:

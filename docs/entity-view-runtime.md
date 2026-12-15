@@ -1,7 +1,7 @@
 # The entity-view runtime (passes 72–74)
 
-This page closes the **entity-view tier**, the band `0x140c7e540`–`0x140cc20c0`
-(chunks 0640–0667). It is the layer that turns the server's entity bitstream into the
+This page closes the **entity-view tier**, the band `0x140c70370`–`0x140cc20c0`
+(chunks 0647–0667). It is the layer that turns the server's entity bitstream into the
 client's live per-entity view: what the camera shows, where health bars sit, which
 modifier (speed boost, slow, damage amp) is active on which entity, and the
 quantized-pose state that keeps all of that in sync between server and client.

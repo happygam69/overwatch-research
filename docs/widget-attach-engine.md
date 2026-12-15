@@ -169,6 +169,6 @@ emit machinery.
 
 Open tails: the instance-member band itself (`0x140e8f560+`) and the
 lifecycle far members (`FUN_140e8b390/8ae60/…`) land in the next pass
-(chunks 0782–0792); the far-window reach of `FUN_140e6da00` (38 stamps,
+(chunks 0782–0789); the far-window reach of `FUN_140e6da00` (38 stamps,
 19.76 MB to `0x142145a90`, the furthest recorded) points into the
 `0x14214xxxx` list/link family.

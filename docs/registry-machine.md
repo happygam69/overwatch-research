@@ -124,9 +124,9 @@ table.
 **CompilerIDFilter shells and struct schemas.** Two special cases matter:
 
 - Twelve small functions store a flag and one of the twelve
-  `&PTR_s_CompilerIDFilter_*` labels (five in the pass-3/4 records, five more in
-  pass 15, the last in pass 21 — the count is 12, not 9; the pass-15 record
-  reconciled it), and four 244-B wrappers root registration rows on
+  `&PTR_s_CompilerIDFilter_*` labels (three in the pass-3 record, five in pass 4, the last four in
+  pass 21 — the count is 12, not 9; the pass-15 record
+  reconciled it), and four 244-B wrappers (one in pass 14, three in pass 15) root registration rows on
   those payloads. This is the only readable symbol family in the registry and the direct
   evidence that the registry writes the shader/compiler filter machinery.
 - At `0x140519090` (pass 27, chunk 0235) the registry registers physics/reflection

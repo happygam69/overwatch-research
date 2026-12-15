@@ -35,7 +35,7 @@ were stripped from the chunk bodies on 2026-11-21** (`../../tools/flood_strip.py
 lines / 42.1 MB; per-chunk `raw_bytes`/`dropped_lines` in `index.json`). Chunk names,
 boundaries and every code line are unchanged — no read-state was affected.
 
-    files 119757  chunks 2228  raw bytes 325787798  post-strip bytes 283641800
+    files 119757  chunks 2228  raw bytes 325787798  post-strip bytes 283641819
 
 `index.json` → per chunk: byte count, first/last `// <addr>_FUN_<addr>`.
 That index is the source of truth for coverage; never count by eye.
@@ -107,7 +107,7 @@ bytes are actually missing code. Ledger 75.
 ## Pass
 
 One pass = the chunk range printed by `python scripts/pass_next.py` (fills chunks up to a
-`--max` KiB cap, default 1200; post-strip chunks run 9–580 KB, so the count varies). Trust
+`--max` KiB cap, default 1200; post-strip chunks run ~5.6–590 KB, so the count varies). Trust
 the script, not a remembered chunk count. You have a
 1 million-token context in total for the whole session.
 
@@ -208,5 +208,5 @@ number.
 The long-form map through pass 15 is preserved in `CODE_MAP_ARCHIVE.md`. The reader-facing
 prose findings live in `docs/` and are not part of either budget; see `docs/README.md`.
 
-Corpus: 325,787,798 raw index bytes → 283,641,800 post-strip; `.text` 42,864,695 B;
+Corpus: 325,787,798 raw index bytes → 283,641,819 post-strip; `.text` 42,864,695 B;
 119,757 functions; 2,228 chunks (`index.json`).

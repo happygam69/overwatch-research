@@ -18,7 +18,7 @@ and the same pass contains the first runtime machinery:
 
 - `0x14053f6b0`–`0x140582000` is the bootstrap/obfuscation zone: module resolution,
   signature scanning, anti-tamper checks, the PE entry trampoline `0x140540fd0`, and the
-  masked-pointer layer. It opens within pass 27's range and the same pass closes it.
+  masked-pointer layer. It opens within pass 27's range and pass 29 closes it (the zone’s end `0x140582000` sits in pass 29; pass 28 ends `0x14057fe40`).
 - `FUN_140541200` is the signature scanner (VirtualProtect + byte-pattern `memcmp`).
 - `FUN_140541450` and `FUN_1405414a0` are the large obfuscated anti-tamper bodies.
 - `FUN_140541b50` is an obfuscated job dispatcher over a readiness bitfield; it is the

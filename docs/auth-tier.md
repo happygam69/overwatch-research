@@ -1,6 +1,6 @@
 # The Battle.net authentication tower
 
-`0x140bc86f0`–`0x140bda720`, chunks `0603`–`0611`, read at pass 67
+`0x140bc86f0`–`0x140bda720`, chunks `0608`–`0611`, read at pass 67 (the pass spans chunks `0603`–`0611`)
 (`ranges/0x140bb5e90-0x140bda720.md`, CODE_MAP ledger 85).
 
 This is the client's whole account story: how Overwatch gets from "no session" to
@@ -194,7 +194,7 @@ challenge protocol string: `psn://auth`, `xbl3://auth`, `nintendo://auth` → 1,
   pushes the result to `entity+0x10d0` for the scene emit. The band also holds one
   complete **open-addressing table** of the fifth hash family (`FUN_140bc2330` find,
   `FUN_140bc3880` grow).
-* **Inside the tower** (`0x140bc72a0`–`0x140bc76f0`) live the `[VC]` voice client's
+* **In front of the tower** (`0x140bc72a0`–`0x140bc76f0`, the chunk-0607 belt below the tower's `0x140bc86f0` start) live the `[VC]` voice client's
   tracker arms and their three expiry loggers — `==[VC] Login expired`,
   `==[VC] Join channel expired`, `==[VC] Leave channel expired`
   (`0x14386D428/D450/D480`). That closes the arm side of the pass-66 thread
