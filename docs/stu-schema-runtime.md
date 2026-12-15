@@ -5,7 +5,7 @@ compiled game-data schema (the "STU" types — the same `STU*` names seen since 
 schema-era passes) and turns it into loadable, saveable, queryable objects at
 runtime. The subsystem spans `0x1421bc040`–`0x1421e8f90` (pass 192) with its
 producer half in the schema-era records (`0x140f7ade0` onward, passes 95–137) and
-its first big consumers in the request-executor family (pass 187) and the WWise
+its first big consumers in the request-executor family (pass 186) and the WWise
 audio provider belt (pass 191). It was open as thread T95-5 from pass 95 until it
 closed at pass 192.
 
@@ -117,11 +117,11 @@ mirrors.
 - The primary record is `ranges/0x1421bc040-0x1421e8f90.md` (pass 192) — every
   statement above is visible there, with the addresses quoted.
 - The producer half (how the schema is built and registered at startup) is in
-  the schema-era records; the summary row is in `CODE_MAP.md` (passes 95–137),
-  with the schema runtime conventions row ("STU structured-data + entity/field
-  runtime (192)").
+  the schema-era records; the summary rows are `CODE_MAP.md`'s coverage rows 93–138
+  (row 137–138 carries the phrase "the 95–137 schema belt closes") and row 192–194
+  ("192: **the STU/schema-API + entity-runtime tier whole (T95-5 CLOSED)**").
 - The first consumer (the 17-group schema walk inside the request-executor
-  giant `FUN_1420e5ed0`) is in the pass-187 record; the audio provider classes
+  giant `FUN_1420e5ed0`) is in the pass-186 record (`ranges/0x1420e4aa0-0x1420ec670.md`); the audio provider classes
   resolving through this API are in the pass-191 record.
 - Open within the subsystem: the register-stub bodies at
   `0x1422013xx..0x14224exxx` and the resolver body of `FUN_1422544f0`

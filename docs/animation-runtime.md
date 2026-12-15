@@ -1,7 +1,7 @@
 # The animation runtime tier
 
 This page covers `0x141b1e2d0`–`0x141bafdc0` (passes 147–150, chunks
-1234–1269): the client's model/animation content and runtime — everything
+1237–1269): the client's model/animation content and runtime — everything
 between the navigation-mesh pipeline that closed at pass 147 and the engine
 bootstrap that opens at `0x141bafe70`. The tier is now **closed**: its last
 body is the animation allocator dtor `FUN_141bafdc0`, and the bodies after it
@@ -86,7 +86,7 @@ Pass 150 read the last belt — the **UI-animation/aim/joint/layer family**:
   `FUN_141bab220/600`.
 - The layer objects (`FUN_141ba1bd0`–`FUN_141baa8b0`): the 10-guid-kind
   doc grammar `FUN_141ba3990` (35,342 B), the 10-kind blend master
-  `FUN_141ba2600` (46,501 B, this tier's largest body), the 0x58-B
+  `FUN_141ba2600` (46,501 B, pass 150's range max; the tier's largest body is `FUN_141b73750` at 53,926 B), the 0x58-B
   layer-row family with its critically-damped spring
   (`FUN_141baa8b0`, the `0x143286020/0x143286028` pair).
 - The condition VM (`FUN_141bada10`, 14,055 B): the 24-condition dispatch

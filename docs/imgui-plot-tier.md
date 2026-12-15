@@ -1,7 +1,8 @@
 # The embedded Dear ImGui / ImPlot tier
 
-Addresses `0x141c91a60`–`0x141cd4020` (passes 155–156; the ImGui core closed at
-pass 156, ImPlot opened there). Evidence lives in
+Addresses `0x141c91a60`–`0x141ce19e0` (passes 155–157; the ImGui core closed at
+pass 156, ImPlot opened there, and the ImGui Tables tail `0x141cda3e0`–`0x141ce19e0`
+closes in pass 157). Evidence lives in
 [`ranges/0x141c76b30-0x141ca1d10.md`](../ranges/0x141c76b30-0x141ca1d10.md) and
 [`ranges/0x141ca2330-0x141cd4020.md`](../ranges/0x141ca2330-0x141cd4020.md).
 
@@ -21,7 +22,7 @@ The whole stack, with its boundaries:
 | `0x141ca2330`–`0x141cb8c90` | the frame loop (NewFrame/EndFrame/Render), the widget API, `InputTextEx` |
 | `0x141cbb6f0`–`0x141cc6850` | `ImDrawList` (tessellation, clip stack, draw commands) |
 | `0x141ccc3f0`–`0x141cd2ab0` | vendored **stb_truetype** (font parse, glyph shape, rasterizer, packer) |
-| `0x141cd2bc0`– | **ImPlot** (context, style, colormap registry) — open |
+| `0x141cd2bc0`– | **ImPlot** (context, style, colormap registry; the `0x141cda3e0`–`0x141ce19e0` sub-band is the ImGui Tables tail, pass 157) — open |
 
 The engine's console (pass 155) is drawn through this stack: the console
 window, its `InputTextMultiline` prompt and its toolbar are ordinary ImGui

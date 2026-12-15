@@ -32,7 +32,7 @@ evidence. They have no line budget because they are not part of the pass loop.
    nine parsers), the 8-request HTTP cap, and the LogonComplete error ladder; plus the
    client view/render belt that sits in front of it.
 8. [`entity-view-runtime.md`](entity-view-runtime.md) — the entity-view tier
-   (`0x140c7e540`–`0x140cc20c0`, passes 72–74): the 0x1b70-byte per-entity view
+   (`0x140c70370`–`0x140cc20c0`, passes 72–74): the 0x1b70-byte per-entity view
    object, the bit-exact 0x124-B record schema with its width ladders, the 13-slot ×
    6-op modifier machine, the pose rings and interpolator, and the two-sided entity
    fingerprint checksum.
@@ -59,7 +59,7 @@ evidence. They have no line budget because they are not part of the pass loop.
    async-install heads.
 
 12. [`imgui-plot-tier.md`](imgui-plot-tier.md) — the embedded Dear ImGui / ImPlot
-    tier (`0x141c91a60`–`0x141cd4020`, passes 155–156; ImGui closed at 156):
+    tier (`0x141c91a60`–`0x141ce19e0`, passes 155–157; the ImGui core closed at 156 and the Tables tail at 157):
     the frame loop, the widget API with `InputTextEx`, the `ImDrawList`
     tessellation core, the embedded ProggyClean.ttf + vendored stb_truetype,
     and the ImPlot colormap registry that opens the plot tier.
@@ -133,7 +133,7 @@ evidence. They have no line budget because they are not part of the pass loop.
     linked), the open client-consumer question, and the **second LZ4 copy**
     found at the belt's upper edge.
 19. [`oodle-lz-tier.md`](oodle-lz-tier.md) — the embedded Oodle (OO2) LZ
-    compression tier whole (`0x1426c5620`–`0x14277af60`, passes 224–228,
+    compression tier whole (`0x1427043e0`–`0x14277af60`, passes 224–228,
     **closed at pass 228**; the pass-227 end address was corrected at 228 —
     ledger 119): the public compress/decompress entry points and
     the codec-vtable factory (Kraken/Mermaid/Leviathan/Selkie/Hydra + the
@@ -171,7 +171,7 @@ evidence. They have no line budget because they are not part of the pass loop.
 
 These pages were generated after pass 43, which ends at `0x140874660` in chunk `0402`
 (chunks `0000`–`0402` inclusive — 403 chunk indices, `0000`–`013` of them read as
-passes 1–2 pre-protocol — 23,415 functions, 6,486,312 B of declared `size=`, or 15.13 % of
+pass 1 pre-protocol — 23,415 functions, 6,486,312 B of declared `size=`, or 15.13 % of
 `.text`); [`provider-belt.md`](provider-belt.md) was added at pass 63, which ends at
 `0x140b478f0` in chunk `0579` (30,327 functions, 25.32 %); [`recorder-tier.md`](recorder-tier.md)
 was added at pass 64, which ends at `0x140b7aa80` in chunk `0587` (31,024 functions,

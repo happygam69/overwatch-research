@@ -12,12 +12,12 @@ The client embeds the **SQLite amalgamation ("…alt1" build tag on every error 
 version 3.45.2**, compiled into the binary with symbols stripped. The identification is
 structural, and it is unusually strong because the amalgamation carries its version
 number, its collation names, its error strings, and its file-format magic as literals:
-the version integer `0x1e212` (= 3.45.2), the `"SQLite format 3\0"` header magic at
+the version integer `0x1e212` (its `= 3.45.2` gloss in the pass-213 record is arithmetically broken — `0x1e212` is 123,410 while 3.45.2's SQLITE_VERSION_NUMBER is 3,045,002; the 3.45.2 identity rests on the error strings and keyword count), the `"SQLite format 3\0"` header magic at
 `0x14347a820`, the `"BINARY"/"NOCASE"/"RTRIM"` collation set, the `"etilqs_"` temp-file
 prefix, the pager journal magic, the 100-ns Julian epoch bias, and the 146-keyword
-packed table of `sqlite3GetToken` — all quoted in the pass-213 record. The belt is
+packed table of `sqlite3GetToken` — quoted in the pass-214 record (the other literals in the pass-213 record). The belt is
 self-contained: no registration calls, no XOR-8 pages, no schema-tier artifacts from
-`0x14261f3a0` onward — thirteen straight clean gap reports (passes 213–219), which is
+`0x14261f3a0` onward — six clean gap reports in the seven passes 213–219 (pass 217 carries one ledger-75 hole; pass 219's report is the belt's 13th clean one overall), which is
 why the whole stratum reads as one library island between the TACT/CASC container belt
 below it and the LZ4/DirectX tier above it.
 

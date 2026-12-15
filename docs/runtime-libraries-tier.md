@@ -1,8 +1,8 @@
-# Runtime libraries: the allocator, the compression codecs, the logger — pass 208–209 tier
+# Runtime libraries: the allocator, the compression codecs, the logger — pass 208–212 tier
 
 This page covers the third-party runtime-library stratum the sweep entered after the
-protobuf runtime closed at pass 208, spanning roughly `0x142454060`–`0x1424a1630`
-(chunks 1645–1736). Before this band, the client's own engine code dominated every tier;
+protobuf runtime closed at pass 208, spanning `0x142454060`–`0x142521b30`
+(chunks 1722–1760). Before this band, the client's own engine code dominated every tier;
 here the binary turns into a shelf of embedded libraries with the symbols stripped, so
 every identification below is by structural evidence: magic constants, header grammars,
 and the few strings the builds left in. The evidence and the addresses live in
@@ -20,7 +20,7 @@ implementations with the algorithm's five published primes as literals, an FSE t
 builder containing the published spread formula `(t>>1)+(t>>3)+3` verbatim, and a
 66,534-byte LZ sequence decoder (`FUN_14245f4d0`).
 
-The member families carry tags checked as `0xD2FB5222..26` (u32 forms of the signed
+The member families carry tags checked as `0xFD2FB522..26` (u32 forms of the signed
 prints `-0x2d04ad{a..e}`) and a three-member head family `0xEC30A437/35/36`
 (`-0x13cf5bc{9,a,b}`), each selecting an alphabet-table set. Pass 209 resolved the
 case-7 family: it is **zstd**. The streaming decompressor `FUN_142478e30` runs the
@@ -105,8 +105,8 @@ strings of the next band report through.
 ## The TACT/CASC content client (`0x14248b8d0`–`0x1424a1630`, opened at pass 209)
 
 The pass closes inside a content-addressing client that the earlier passes had only
-glimpsed: passes 204–205 found a `"Blizzard Entertainment"` registry probe and a
-four-backend TACT/CASC/HTTP/hotfix mount; pass 175 read the `'trg'` CNG-CBC decrypt
+glimpsed: passes 204–205 found a `"Blizzard Entertainment"` registry probe; passes
+175–176 read the four-backend TACT/CASC/HTTP/hotfix mount and the `'trg'` CNG-CBC decrypt
 ladder. Here the file-side machinery is read whole for the first time.
 
 - **File-IO host**: a 0x1188-byte host object (`FUN_14248d170`/`FUN_14248d420`) owning
@@ -134,7 +134,7 @@ ladder. Here the file-side machinery is read whole for the first time.
 
 The tags that name the tier are the `"tact."` config-key family written by
 `FUN_142490c90`. This is the client half of Blizzard's TACT content-addressing
-tracker — the CASC storage front end that the 205 telemetry client and the 175
+tracker — the CASC storage front end that the 205 telemetry client and the 175–176
 mount/decrypt tiers feed into. Its continuation is the next pass's target
 (`0x1424a16e0`+, chunks 1737–1744).
 

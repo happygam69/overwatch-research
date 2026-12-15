@@ -3,8 +3,9 @@
 The Oodle (OO2) LZ tier is the decompression/compression library that closes the
 third-party stratum of the client. It was opened at pass 224 as a T-NEW thread, read
 across passes 224–228, and closed **whole** at pass 228. Its `.text` range is
-`0x1426c5620`–`0x14277af60` (chunks 1781–1874), sitting directly above the MSVC UCRT
-belt it ships beside. (The pass-227 record's end address `0x14276e2c0` was corrected at
+`0x1427043e0`–`0x14277af60` (chunks 1848–1874), sitting directly above the MSVC UCRT
+belt it ships beside (the UCRT belt is `0x1426c5620`–`0x142704387`; the pass-224
+record opens the Oodle tier at `0x1427043e0`). (The pass-227 record's end address `0x14276e2c0` was corrected at
 pass 228 — see `SYNTHESIS.md` ledger 119: what followed was the TANS/arrays tail, more
 Oodle, not the next vendor belt.)
 
@@ -139,7 +140,7 @@ identity question is the 128-bit SIMD checksum `FUN_14274d9a0`
 47/11/25/16/4 final mix): it matches no family we could verify in-corpus and
 stays a labelled inference until a debug print names it.
 
-The records: pass 224 (`ranges/0x1426c5620-...md` — the tier opens),
+The records: pass 224 (`ranges/0x1426e932c-0x14270fa20.md` — the tier opens),
 225 (the kernel band), 226 (`ranges/0x142731b60-0x142750020.md` — the
 emit/codec belt and the mode-name table), 227 (`ranges/0x142750730-0x14276e2c0.md` — the finisher/quantum tail), and 228
 (`ranges/0x14276f780-0x142793a20.md` — the TANS/arrays tail that actually closes
