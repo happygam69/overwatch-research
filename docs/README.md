@@ -133,8 +133,9 @@ evidence. They have no line budget because they are not part of the pass loop.
     linked), the open client-consumer question, and the **second LZ4 copy**
     found at the belt's upper edge.
 19. [`oodle-lz-tier.md`](oodle-lz-tier.md) — the embedded Oodle (OO2) LZ
-    compression tier whole (`0x1426c5620`–`0x14276e2c0`, passes 224–227,
-    **closed at pass 227**): the public compress/decompress entry points and
+    compression tier whole (`0x1426c5620`–`0x14277af60`, passes 224–228,
+    **closed at pass 228**; the pass-227 end address was corrected at 228 —
+    ledger 119): the public compress/decompress entry points and
     the codec-vtable factory (Kraken/Mermaid/Leviathan/Selkie/Hydra + the
     legacy codecs), the optimal-parse kernels and the six-mode chunk-type
     transform grammar, the quantum sub-codec tier (multiarray decoder,
@@ -143,6 +144,15 @@ evidence. They have no line budget because they are not part of the pass loop.
     offsets/quantized-offset codec pair, and the five match-finder families
     (7-member CTMF templates, the LRM cascade, the SuffixTrie2 trie, the LZB
     NoSlide matchers) with the rrHuffman build chain beside them.
+20. [`controller-input-tier.md`](controller-input-tier.md) — the Sony
+    DualShock 4 / DualSense controller HID SDK whole
+    (`0x14277bf90`–`0x142789060`, pass 228): the ten 0x2c58-byte device-state
+    rows, the 0x40-slot input ring, the three-thread I/O model (hotplug
+    watcher, output pump, per-pad readers), the DS4/DualSense/dongle report
+    grammars, the lightbar/rumble/adaptive-trigger output grammar, and the
+    IMU calibration and quaternion-fusion tail — the `scePad*`-shaped layer
+    between the pass-158 XInput belt and the game's input tier.
+
 
 ## Evidence and confidence
 
@@ -187,8 +197,13 @@ ends at `0x1424a1630` in chunk `1736` (1,737 chunk indices, 93,714 functions,
 [`oodle-lz-tier.md`](oodle-lz-tier.md) was added at pass 227, which ends at
 `0x14276e2c0` in chunk `1871` (1,872 chunk indices, 100,087 functions,
 35,153,688 B of declared `size=`, 82.01 % of `.text`).
+[`controller-input-tier.md`](controller-input-tier.md) was added at pass 228,
+which ends at `0x142793a20` in chunk `1879` (1,880 chunk indices, 100,338
+functions, 35,290,787 B of declared `size=`, 82.33 % of `.text`); the same
+pass corrected the Oodle tier's end to `0x14277af60` (ledger 119).
 The engine-runtime stratum is still open; the registry machine, the
-STU/schema runtime, and the Oodle LZ tier are closed.
+STU/schema runtime, the Oodle LZ tier, and the controller input tier are
+closed.
 
 ## When these pages are updated
 

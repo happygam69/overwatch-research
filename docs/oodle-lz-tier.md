@@ -2,9 +2,11 @@
 
 The Oodle (OO2) LZ tier is the decompression/compression library that closes the
 third-party stratum of the client. It was opened at pass 224 as a T-NEW thread, read
-across passes 224–227, and closed **whole** at pass 227. Its `.text` range is
-`0x1426c5620`–`0x14276e2c0` (chunks 1781–1871), sitting directly above the MSVC UCRT
-belt it ships beside.
+across passes 224–228, and closed **whole** at pass 228. Its `.text` range is
+`0x1426c5620`–`0x14277af60` (chunks 1781–1874), sitting directly above the MSVC UCRT
+belt it ships beside. (The pass-227 record's end address `0x14276e2c0` was corrected at
+pass 228 — see `SYNTHESIS.md` ledger 119: what followed was the TANS/arrays tail, more
+Oodle, not the next vendor belt.)
 
 What it is: Epic's **oodle2 core** — the same code family that ships inside Fortnite
 and Unreal-based titles — embedded as compiled `.cpp` bodies from a build tree rooted
@@ -44,6 +46,39 @@ compress/decompress stack:
   LZB codec whole (decoder `FUN_1427401a0` 14,563 B, `Encode_LZB_Chunker`
   `FUN_142744040`, and the three named NoSlide matchers — `lzb_fast.inl`,
   `lzb_fast_normal.inl`, `lzb_vfast.inl`, pass 226).
+
+## The TANS/arrays tail (pass 228)
+
+The tier's last stretch, `0x14276f780`–`0x14277af60`, is the **TANS**
+(table-asymmetric-numeral-systems) codec family plus the arrays codecs it shares
+tables with — `newlz_arrays_tans.cpp`, `newlz_tans.cpp`, and the TANS arm of
+`newlz_arrays_huff.cpp`:
+
+- `oo2::normalize_counts_v6` `FUN_14276fc20` (`rrcompressutil.cpp:0xda`) — the count
+  normalizer every TANS/huffman table build goes through, with its two float-heap
+  modes and the 0x20-entry `UNK_1434bb920/9a0` tables.
+- The TANS header pair: reader `FUN_142779b00` (the `newlz_tans.cpp:0x318–0x4ba`
+  error set, the Elias-gamma reads `FUN_1427785c0`, the state-range decode
+  `FUN_142777d40`) and emitter `FUN_142779400`.
+- The TANS decode-table build `FUN_142778c40` and its huffman sibling
+  `FUN_142779000` (the 4-column slot fill); the symbol decode loop
+  `FUN_1427748e0`; the 3-lane huffman decoder `FUN_1427729e0`.
+- The 3-stream interleaved rANS **encoder** `FUN_142770720` (two 63-bit MSB-first
+  accumulators, one stream written forward, the middle stream backward with
+  byte-reversal), the encoder trial master `FUN_142772f40` (its 10-arm jumptable at
+  `&UNK_142774400` is unrecovered by the decompiler but `.pdata`-covered), and the
+  arrays-tans encoder body `FUN_142772120` with its five bit-writers
+  `FUN_142778780/890/900/a20/b00`.
+- The 16-lane SIMD decode kernel `FUN_14277ac80` and the 16-lane quantized-offset
+  decoders `FUN_142775fc0`/`FUN_1427764a0` (the latter a 38,286-B decompiler
+  unrolling artefact over a 1,369-B binary body).
+- The sub/lamsub array codec pair `FUN_142774e60/142775640` and the off24
+  quantized-offset array decoder `FUN_14276f780` (`newlzf_sse4.cpp`).
+- The entropy-set management: the cost trio `FUN_142777170/1f0/280`, the lazy-merge
+  DP engine `FUN_1427773e0` (over
+  `oo2::vector_storage_a<oo2::lazy_merge_candidate>`), the repack wrapper
+  `FUN_142777be0`, and the empty-set sweep `FUN_142777c60` — the forward helpers
+  the pass-227 record named, all landed here.
 
 ## The match-finder families
 
@@ -106,6 +141,6 @@ stays a labelled inference until a debug print names it.
 
 The records: pass 224 (`ranges/0x1426c5620-...md` — the tier opens),
 225 (the kernel band), 226 (`ranges/0x142731b60-0x142750020.md` — the
-emit/codec belt and the mode-name table), and 227
-(`ranges/0x142750730-0x14276e2c0.md` — the finisher/quantum tail that closes
-the tier).
+emit/codec belt and the mode-name table), 227 (`ranges/0x142750730-0x14276e2c0.md` — the finisher/quantum tail), and 228
+(`ranges/0x14276f780-0x142793a20.md` — the TANS/arrays tail that actually closes
+the tier, plus the boundary correction).
