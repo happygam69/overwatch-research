@@ -132,6 +132,17 @@ evidence. They have no line budget because they are not part of the pass loop.
     GEOPOLY/JSON1 extension set, the missing `sqlite3_complete` (never
     linked), the open client-consumer question, and the **second LZ4 copy**
     found at the belt's upper edge.
+19. [`oodle-lz-tier.md`](oodle-lz-tier.md) — the embedded Oodle (OO2) LZ
+    compression tier whole (`0x1426c5620`–`0x14276e2c0`, passes 224–227,
+    **closed at pass 227**): the public compress/decompress entry points and
+    the codec-vtable factory (Kraken/Mermaid/Leviathan/Selkie/Hydra + the
+    legacy codecs), the optimal-parse kernels and the six-mode chunk-type
+    transform grammar, the quantum sub-codec tier (multiarray decoder,
+    interval graders, the entropy-set DP encoder), the 13-variant newlzhc
+    decode-parse family and the newlzf escape-packet decode trio, the
+    offsets/quantized-offset codec pair, and the five match-finder families
+    (7-member CTMF templates, the LRM cascade, the SuffixTrie2 trie, the LZB
+    NoSlide matchers) with the rrHuffman build chain beside them.
 
 ## Evidence and confidence
 
@@ -173,8 +184,11 @@ indices, 80,443 functions, 26,947,547 B of declared `size=`, 62.87 % of `.text`)
 [`runtime-libraries-tier.md`](runtime-libraries-tier.md) was added at pass 209, which
 ends at `0x1424a1630` in chunk `1736` (1,737 chunk indices, 93,714 functions,
 32,366,871 B of declared `size=`, 75.51 % of `.text`).
-The engine-runtime stratum is still open; the registry machine and the
-STU/schema runtime are closed.
+[`oodle-lz-tier.md`](oodle-lz-tier.md) was added at pass 227, which ends at
+`0x14276e2c0` in chunk `1871` (1,872 chunk indices, 100,087 functions,
+35,153,688 B of declared `size=`, 82.01 % of `.text`).
+The engine-runtime stratum is still open; the registry machine, the
+STU/schema runtime, and the Oodle LZ tier are closed.
 
 ## When these pages are updated
 
