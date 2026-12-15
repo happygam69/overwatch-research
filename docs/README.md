@@ -124,6 +124,15 @@ evidence. They have no line budget because they are not part of the pass loop.
     `"CompilerIDFilter"`, and the 0x3068-B entity/session runtime with its
     generational handles and 13-entry component chain.
 
+18. [`sqlite-belt.md`](sqlite-belt.md) — the embedded SQLite amalgamation
+    3.45.2 whole (`0x14252b230`–`0x142620146`, passes 213–219, **closed at
+    pass 219**): the version/magic evidence set, the seven-pass layout from
+    `sqlite3_open` and the os_win VFS through the VDBE interpreter and the
+    lemon parser to the upsert/where/unicode tail, the FTS3/FTS5/RTREE/
+    GEOPOLY/JSON1 extension set, the missing `sqlite3_complete` (never
+    linked), the open client-consumer question, and the **second LZ4 copy**
+    found at the belt's upper edge.
+
 ## Evidence and confidence
 
 - **Evidence** means visible in the decompiled text or measured by a repo script.
