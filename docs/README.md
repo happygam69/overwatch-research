@@ -152,6 +152,15 @@ evidence. They have no line budget because they are not part of the pass loop.
     grammars, the lightbar/rumble/adaptive-trigger output grammar, and the
     IMU calibration and quaternion-fusion tail — the `scePad*`-shaped layer
     between the pass-158 XInput belt and the game's input tier.
+21. [`jemalloc-tier.md`](jemalloc-tier.md) — the embedded **jemalloc 5.2.0**
+    allocator whole (`0x1427892b0`–`0x1427b9ee0`, passes 228–229; the version
+    string is the ctl node `FUN_1427ad1a0`): the TSD/arena-chooser front, the
+    mutex kit + the hashed extent mutex pool, the extent subsystem with the
+    rtree leaf encoding, the extents size-class trees/bitmap/LRU, the base
+    allocator with metadata THP, the Win32 pages layer, the arena
+    bins/slab/tcache/decay machinery, the whole CTL (mallctl) registry +
+    core, the stats writer + the four print masters, and the hook module —
+    one of the image's three allocator families (mimalloc, CRT, jemalloc).
 
 
 ## Evidence and confidence
@@ -201,9 +210,13 @@ ends at `0x1424a1630` in chunk `1736` (1,737 chunk indices, 93,714 functions,
 which ends at `0x142793a20` in chunk `1879` (1,880 chunk indices, 100,338
 functions, 35,290,787 B of declared `size=`, 82.33 % of `.text`); the same
 pass corrected the Oodle tier's end to `0x14277af60` (ledger 119).
+[`jemalloc-tier.md`](jemalloc-tier.md) was added at pass 229, which ends at
+`0x1427c28b0` in chunk `1887` (1,888 chunk indices, 100,877 functions,
+35,471,175 B of declared `size=`, 82.75 % of `.text`); the same pass opened
+the embedded FreeType font library at `0x1427b9fc0` (pass-230 scope).
 The engine-runtime stratum is still open; the registry machine, the
-STU/schema runtime, the Oodle LZ tier, and the controller input tier are
-closed.
+STU/schema runtime, the Oodle LZ tier, the controller input tier, and the
+jemalloc allocator tier are closed.
 
 ## When these pages are updated
 
