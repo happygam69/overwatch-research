@@ -214,9 +214,13 @@ pass corrected the Oodle tier's end to `0x14277af60` (ledger 119).
 `0x1427c28b0` in chunk `1887` (1,888 chunk indices, 100,877 functions,
 35,471,175 B of declared `size=`, 82.75 % of `.text`); the same pass opened
 the embedded FreeType font library at `0x1427b9fc0` (pass-230 scope).
+[`wwise-audio-tier.md`](wwise-audio-tier.md) was added at pass 234, which ends at
+`0x1428978e0` in chunk `1927` (1,928 chunk indices, 102,892 functions,
+36,286,258 B of declared `size=`); the same pass closed the Wwise 2022.1 SoundEngine
+plugin FX tier whole and opened the SoundEngine core and its allocator.
 The engine-runtime stratum is still open; the registry machine, the
-STU/schema runtime, the Oodle LZ tier, the controller input tier, and the
-jemalloc allocator tier are closed.
+STU/schema runtime, the Oodle LZ tier, the controller input tier, the
+jemalloc allocator tier, and the Wwise plugin FX tier are closed.
 
 ## When these pages are updated
 
@@ -233,4 +237,8 @@ blocks, and do not recompute totals by hand. `PROTOCOL.md` carries the same rule
 
 Pages may be long. That is deliberate: this is the place where a reader can learn the
 system without reconstructing it from abbreviation-heavy records.
+- [`wwise-audio-tier.md`](wwise-audio-tier.md) — the embedded Audiokinetic Wwise 2022.1
+  SoundEngine: the plugin FX tier (closed whole over passes 232–234 — ten FX families plus
+  the mixed-radix FFT/convolution framework), the Wwise-private allocator, and the
+  event/music/RTPC core with its curve engine and music-queue transition executor.
 - `cumulative-synthesis.md` — long-form per-tier reading map (moved from SYNTHESIS.md at the 2026-12-02 slimming).
