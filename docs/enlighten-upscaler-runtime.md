@@ -153,11 +153,71 @@ auto-picked from the output resolution (the breakpoints are 1920×1080, 1440p,
   0x10009/0x4d/0xd, and the per-mode minimum/maximum render-scale ladder
   `FUN_141eebec0`.
 
+## The Enlighten solve core (open, passes 247+)
+
+A second, separately compiled Enlighten instance — the **vendor SDK solve core**,
+not the engine wrapper above — opened at `0x142aae5f0` (pass 247, after the Dolby
+Atmos plugin's last body) and is being read forward. The two instances are
+distinguishable by their quoted trees: the wrapper tier's PDB paths say
+`3rdparty\EnlightenSDK\Src\EnlightenAPI\LibSrc\Enlighten3\...`, while this belt's
+asserts say
+`c:\dev2\3rdpartyarchive\enlighten\enlightensdk-3.10.r.0_blizzard\src\enlightenapi\libsrc\geocore\GeoArray.inl`
+— version **3.10.r.0**, a `_blizzard`-suffixed internal build — and the
+instrumentation differs too (this belt is mostly free of the Debug-CRT canary the
+surrounding audio belts carry; 16 `/GS` sites in ~483 entries, versus 93 in the
+Atmos belt before it).
+
+What pass 247 read (`0x142aae5f0`–`0x142ac0c40`):
+
+- **The precompute datablock grammar**, fully enumerated from validator asserts: the
+  GUID-keyed containers carry per-type magics — **GEIW** `0x57494547` (input
+  workspace), **GEOSC** `0x43534547` v0xb (cluster cube map), **GESH** `0x48534547`
+  v0x28 (probe set / entire probe set), **GESG** `0x47534547` v0x25 (radiosity
+  system, with a dimension match against the metadata), **GERD** `0x44524547` v2
+  (resampling), **GEVS** `0x53564547` v5 (precomputed visibility) — plus the
+  ProjectedPointData magic `-0x7c9bd6ee` and the datablock-type shorts
+  (4/5/6/8/10/0xf/0x11/0x12/0x18) at the struct `+0x1c/+0x2c/...` slots. The
+  GeoArray container (`{data, end, capacity}`, its `GeoArray.inl`-quoted
+  Init/Resize/Free family) backs them all, and the assert printer `FUN_142b17e90`
+  is the belt's most-called function (×142 in the pass).
+- **The material system**: the GUID-keyed input-workspace gather `FUN_142ab2910`
+  (binary search over the 0x18-stride GUID rows, 8-lane unrolled count sum), the
+  cluster material walkers, and the dynamic-material solvers `FUN_142ab3ac0/3f80`
+  with the 3×3 world-to-local basis transform + AABB clamp
+  (`FUN_142abef60/f120`).
+- **The probe-set spherical-harmonic solvers**: the twin bodies `FUN_142ab4bf0`
+  (118,732 B decompiled) and `FUN_142ab6870` (119,849 B — the pass-247 range
+  max), dispatched by the self-named **"SolveEntireProbeSetTask"** `FUN_142abea80`
+  (whose asserts spell out `Enlighten::SH_ORDER_L1`/`SH_ORDER_L2`, the
+  temporal-coherence buffer requirement, and the 16/4-byte SSE/NEON output
+  alignment). Each solver walks 16 direction indices (4-bit, squared as the SH
+  weights) against the coefficient banks at `+0x1050/+0x1060`, decodes half-float
+  inputs (the `idx*0x2000` fixed-point law), and applies the `rcpps`+Newton
+  reciprocal, a 0..1 clamp + sqrt tone law, and the `_DAT_1435bf190/1d0` colour
+  output transform before the `packssdw` u8 write.
+- **The probe/octree tier**: the recursive 8-child octree walk `FUN_142aba250`
+  (0x80-stride nodes, `0xffff` empty-child sentinel), the
+  "ExtractOctreeProbePositions" and "FindProbeSetOctreeNode" entries, and the
+  256-direction SH basis precompute `FUN_142abb050` with its projector
+  `FUN_142abc380`.
+- **The task tier**: "FreezeEntireProbeSetTask" (with the rdtsc/QPC millisecond
+  cost stamp), "UpdateProbeBounceBuffer" (the twin 26 KB/22 KB bodies with the
+  `Enlighten::IProbeSetManager` vtable indirects at slots 0x10/0x50), and the
+  per-point interpolation master "DoProbeInterpolationTask" `FUN_142ac0c40`
+  (52,367 B) with its 4-arm input-lighting gather and output-format switch.
+
+The belt continues past the cursor; the interpolation-input gather, the
+temporal-coherence tier, and the serialisation-helper family are the open forward
+set (T-247-1 in `CODE_MAP.md`).
+
 ## Where the evidence is
 
 - Pass 170 record: `ranges/0x141ec1870-0x141eec250.md` — the whole tier,
   chunks 1423–1429, with the zone-by-zone address map, the verbatim
   measure/gap/strscan blocks and the structural findings.
+- Pass 247 record: `ranges/0x142aa0b20-0x142ac0c40.md` — the solve core opens
+  at `0x142aae5f0`: the datablock magic grammar, the SH solver twins, the octree
+  tier, the named task family.
 - Pass 162 record: `ranges/0x141d95e90-0x141dbe9a0.md` — the
   `enlighten.*` cvar belt, the five Geo hash maps, the RadSystemCore /
   InputWorkspace loaders, and the device-lost release master that is the
