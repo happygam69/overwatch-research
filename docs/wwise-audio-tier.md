@@ -16,7 +16,13 @@ three more families, and pass 236 closed AkRoomVerb — the last family — toge
 the two *source* plugins (AkSilenceSource, AkSineTone) and the WASAPI device layer. Past
 that, the SoundEngine core that opened at `0x14287b860` (pass 234) has had its whole
 API/node/command/render half read (pass 236, through `0x1428ef410`); the HIRC
-node/bank/prepare data tier continues past the cursor.
+node/bank/prepare data tier, its per-voice criterion/randomisation tier (239), the
+device/spatialiser tier (240), the sink-endpoint/codec-kernel belt (241), five more
+source/FX plugins plus the Wwise Vorbis decoder (242–243), and the whole
+third-party mastering/partner belt — the McDSP FutzBox, the McDSP Limiter, and
+the Dolby Atmos renderer `DolbyAtmosPlugin_v114` v1.1.4 — have since been read
+(passes 237–247), with the Atmos plugin closing whole at `0x142aae580` (pass
+247). The data tier continues past the cursor.
 
 The audio runtime as a whole is larger than the FX belt: an earlier WWise audio runtime
 belt (the engine-manager tier, the sample-stream state machine, the WWise init with its
@@ -190,6 +196,38 @@ in pass 236, all ahead of the cursor (T-234-2/T-236-1 in `CODE_MAP.md`). The rec
 for the state of this half are `ranges/0x14286da30-0x1428978e0.md` and
 `ranges/0x1428c2fc0-0x1428ef410.md`.
 
+## The mastering/partner belt and the Dolby Atmos renderer (closed whole, passes 243–247)
+
+After the first-party plugin wave, passes 243–247 read the partner belt whole.
+Pass 243 closed the ATVIQuadDelay, the "Mastering Suite" (the audiomaster
+compressor/limiter/filter module belt with the 164-arm preset dispatch
+`FUN_1429f84a0`, 94,852 B) and the **McDSP FutzBox** — the read's first
+`Partners\` tree. Pass 244 added the **McDSP Limiter** (five
+`LimiterProcess*FloatImpl` kernels) and opened the **Dolby Atmos renderer**
+`DolbyAtmosPlugin_v114` ("1.1.4"): the 12/17-channel bed, the 37-slot renderer object
+table, the 24-arm channel-remap state machine — the read's first
+Debug-CRT-instrumented belt (`0xcccccccc` poison, `_RTC_CheckStackVars`, 46 canary
+sites). Pass 245 read the renderer's **DSP core** (the `dvlim` crossfade-limiter
+framework, the FFT framework with four 27-arm size dispatchers and twelve twin
+kernels, the object-audio band machinery with the 10×39-band matrix convolution
+master `FUN_142a61720`, 35,267 B). Pass 246 read the **post-DSP consumer belt** (the
+STFT/MCLT filter-bank tier, the loudness kit, the MDCT framework and the
+multi-resolution render-kernel grid, the 3/5-plane render masters, the
+channel/pan/config tier). Pass 247 closed the plugin with the
+**parameter/config-page tier** (`0x142aa0b20`–`0x142aae580`): the band-page gain
+fetch over the 0x28-stride render-config row, the 5-term-polynomial time law, the
+page installers with their 20-frame stat rings, the sub-page/arena/alloc family
+(sizes {0, 0x2f, 0x1be, 0x280}), the render-page analysers (multi-resolution gather,
+clip-ratio detector, dwell-time tracker), and the complex 2×2 transfer-matrix
+solver family with its `{int8×4, int16×4}` mantissa-exponent estimator
+outputs. The Dolby Atmos plugin whole is `0x142a02d10`–`0x142aae580` — four
+passes, the read's longest named-plugin belt.
+
+At `0x142aae5f0`, immediately after the plugin's last body, the audio-adjacent
+material ends: the next belt is the Enlighten SDK solve core (see
+`enlighten-upscaler-runtime.md`), into which the renderer's final RGBA-pack
+quantisers (`FUN_142aae5f0/aaeaf0/aaeff0`) hand their albedo-format output.
+
 ## Where the evidence lives
 
 - Pass 232 record: `ranges/0x14281de60-0x14284a850.md` — the FX tier opens, AkAudioInput
@@ -206,3 +244,11 @@ for the state of this half are `ranges/0x14286da30-0x1428978e0.md` and
 - The earlier audio half (passes 190–191): the WWise sample-stream state machine, the
   engine-manager tier, WWise init, the bank manager and STU provider belt —
   `ranges/0x142193e10-0x1421bbfe0.md` and neighbours.
+- Pass 244 record: `ranges/0x142a02d10-0x142a36e00.md` — the McDSP Limiter
+  whole, the Dolby Atmos renderer first half, the Debug-CRT frame shape.
+- Pass 245 record: `ranges/0x142a36e30-0x142a6b980.md` — the Dolby Atmos DSP
+  core (the FFT framework, the object-audio band machinery).
+- Pass 246 record: `ranges/0x142a6b9f0-0x142aa0ae0.md` — the post-DSP consumer
+  belt (the STFT/MDCT filter banks, the render masters, the channel tier).
+- Pass 247 record: `ranges/0x142aa0b20-0x142ac0c40.md` — the parameter/config-page
+  tier; the plugin closes at `0x142aae580`.
