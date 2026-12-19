@@ -153,7 +153,7 @@ auto-picked from the output resolution (the breakpoints are 1920×1080, 1440p,
   0x10009/0x4d/0xd, and the per-mode minimum/maximum render-scale ladder
   `FUN_141eebec0`.
 
-## The Enlighten solve core (open, passes 247+)
+## The Enlighten solve core (closed whole, passes 247–251)
 
 A second, separately compiled Enlighten instance — the **vendor SDK solve core**,
 not the engine wrapper above — opened at `0x142aae5f0` (pass 247, after the Dolby
@@ -206,9 +206,57 @@ What pass 247 read (`0x142aae5f0`–`0x142ac0c40`):
   per-point interpolation master "DoProbeInterpolationTask" `FUN_142ac0c40`
   (52,367 B) with its 4-arm input-lighting gather and output-format switch.
 
-The belt continues past the cursor; the interpolation-input gather, the
-temporal-coherence tier, and the serialisation-helper family are the open forward
-set (T-247-1 in `CODE_MAP.md`).
+The belt continued past the cursor through passes 248–251 and is now **closed whole:
+`0x142aae5f0`–`0x142b1a5e0`** (the read's longest named-vendor belt). What the
+remaining passes read:
+
+- **Passes 248–249 — the solve runtime and the task/dispatch tier** (`0x142ac0c40`–`0x142af5ba0`-class):
+  the solve backend format giants (the per-output-format update masters, the
+  GEMS/GEMF/BODY serialisation, the MeshSimp output classes), the named task family
+  (SolveIrradianceTask/SolveCubeMapTask/SolveBounceBufferTask/FreezeIrradianceTask/
+  DoResampleBounce), the octree, the input-lighting update-master family, and the
+  ray-set/SAH builder.
+- **Passes 249–250 — the hlrt (high-level runtime) tier** (`0x142af5ba0`–`0x142b10ad0`):
+  the `enlighten3hlrt` Cpu*/Base* class model with the deleting-dtor size table
+  (BaseProbeSet 0x160 … MultithreadCpuWorker 0x3c0), the sorted-GUID instance
+  registries (lower_bound ×70, insert, erase ×26, the 0xdeadbef7 GeoGuid avalanche),
+  the WorkerFunctionParameterCommand queue band, the worker thread, the eleven
+  per-row-type visibility-cull kernels (incl. the 36,199-B SAT master), the seven
+  light integrators, the range max `FUN_142b0a550` 148,688 B solid-angle
+  form-factor kernel (Sutherland-Hodgman + acosf), and
+  DoDirectInputLighting/DoIndirectInputLightingInternal naming the whole update
+  pipeline end-to-end.
+- **Pass 251 — the GeoCore/GeoBase root band** (`0x142b10c90`–`0x142b1a5e0`): the
+  base layer everything above is built on.
+  - **The GeoCore heap**: every GeoArray/GeoString/node allocation in the belt funnels
+    through the two 6-arg wrappers `FUN_142b17da0` (alloc-with-name) /
+    `FUN_142b17d60` (free-with-name) over the `_DAT_144299da8` callback table —
+    the ×86/×103 call-count law of the earlier passes resolved into two physical
+    bodies. The belt's error printer is `FUN_142b17e90` (×87; the 6-type log grid,
+    the per-type callback stack at `0x144299dc0`).
+  - **The serialisation kit**: GeoString (the count/buffer struct with its
+    `geostring.cpp`-quoted reserve/free), **GeoVariant — a 13-type tagged union**
+    (u2/u4/u8/qword-pair/8-qword-bank/heap-copy layouts, `geovariant.cpp` paths),
+    **GeoRGBXTexture** (the `'RTXE'`/`'BODY'` IFF block pair, the `0x14159265`
+    GeoArray magic, the 0x20-B {magic,w,h,1,4} header), **GeoMemoryStream** and the
+    ring-buffer/task-queue base, and the **IffReader/IffWriter `'FORM'`/`'VERS'`
+    container grammar** (the generic block walker `FUN_142b1a450`).
+  - **The RB-tree/map kit**: the three node-size template instantiations
+    (0x28/0x30/0x38-B red-black nodes) — recursive dtors, init, insert+rebalance,
+    clear, erase, lower-bound — the `std::map/std::set` kit the hlrt tier's
+    GUID/tick/frame maps are built on.
+  - **The two hash families, both resolved**: the serialisation-GUID hash
+    `FUN_142b18e00` (0xdeadbeef-seeded, 6-round avalanche) vs the GeoGuid hash
+    `FUN_142b06080` (0xdeadbef7-seeded, 7-round) — two distinct avalanche
+    families in one belt.
+  - **The CPU probe** `FUN_142b18060` (cpuid 1 + 0x80000000/1 leaves, the SSE/SSE2/
+    AVX bit grid) feeding the belt's SIMD dispatch; **the GeoNonAABB
+    SetMatrices master** `FUN_142b19790` with the "Basis is not orthonormal."
+    assert; and the **SetEnvironmentLightValues master** `FUN_142b12e90`
+    (53,192 B, the pass-251 range max): the cube-map environment downsample —
+    6 faces, both plane formats (u8 8-B and 0x10-B float), the half-float
+    `*0x2000` decode, the 2×2 mip-chain average down to the 1×1 tail, and the
+    6-corner border-value pass.
 
 ## Where the evidence is
 
@@ -218,6 +266,14 @@ set (T-247-1 in `CODE_MAP.md`).
 - Pass 247 record: `ranges/0x142aa0b20-0x142ac0c40.md` — the solve core opens
   at `0x142aae5f0`: the datablock magic grammar, the SH solver twins, the octree
   tier, the named task family.
+- Pass 248–249 records: `ranges/0x142ac0c40-….md` — the solve runtime and the
+  task/dispatch tier (the named tasks, the format update masters).
+- Pass 249–250 records: `ranges/0x142af5ba0-0x142b10ad0.md` — the hlrt object
+  model, the GUID registries, the cull kernels and integrators, the update
+  pipeline named end-to-end.
+- Pass 251 record: `ranges/0x142b10c90-0x142b393f0.md` — the GeoCore/GeoBase
+  root band (the heap pair, the serialisation kit, the RB-tree kit, the two
+  hash families) and the belt's closure.
 - Pass 162 record: `ranges/0x141d95e90-0x141dbe9a0.md` — the
   `enlighten.*` cvar belt, the five Geo hash maps, the RadSystemCore /
   InputWorkspace loaders, and the device-lost release master that is the
