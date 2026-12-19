@@ -86,6 +86,14 @@ evidence. They have no line budget because they are not part of the pass loop.
     the two upscaler layers — the in-house seven-pipeline compute upscaler
     with its 26-entry RT mip table, and the four vendor APIs (NVIDIA NGX
     DLSS, Streamline SL, Intel XeSS, AMD FSR) behind cvar ids 3/6/4/7.
+    The **vendor solve core** (a second, separately compiled Enlighten
+    instance — the `enlightensdk-3.10.r.0_blizzard` tree) is also on this
+    page: opened at pass 247 after the Atmos plugin, **closed whole at pass
+    251** (`0x142aae5f0`–`0x142b1a5e0`) — the GEIW/GEOSC/GESH/GESG/GERD/GEVS
+    datablock grammar, the SH solver twins, the named task family, the hlrt
+    object model and update pipeline, and the GeoCore/GeoBase root band
+    (the GeoCore heap pair, the IFF/GeoVariant/GeoRGBXTexture serialisation
+    kit, the RB-tree kit, the two avalanche hash families).
 
 15. [`mediaplayer-tier.md`](mediaplayer-tier.md) — the teMoviePlayer
     media/codec tier and the model-instance draw belt (opened at pass 171,
