@@ -190,6 +190,15 @@ evidence. They have no line budget because they are not part of the pass loop.
     the cfgmgr32 `VEN_/DEV_` driver-store search) — the vendor
     query/extension layer between the codec belts and the read's second
     libcurl instance, which opens at `0x142c10d70`.
+25. [`row-container-tier.md`](row-container-tier.md) — the row/vector
+    container instantiation tier whole (`0x142c3ce20`–`0x142ca1bc0`,
+    passes 261–262, **closure confirmed at pass 263**): the ~1,000-body
+    compiled `std::vector` operator surface for the game's own row
+    classes — the one three-branch reserve/resize/assign law with the
+    1.5× growth rule, the 3-qword `[begin, size, cap|sign]` header,
+    the GUID re-poison steal paths, the deep-equality cascade, and the
+    POD-resize primitives — the operator-surface completion of the
+    generated-code era, ending at `FUN_142ca1bc0`.
 
 
 ## Evidence and confidence
