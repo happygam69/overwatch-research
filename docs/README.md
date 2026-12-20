@@ -191,6 +191,7 @@ evidence. They have no line budget because they are not part of the pass loop.
     query/extension layer between the codec belts and the read's second
     libcurl instance, which opens at `0x142c10d70`.
 25. [`row-container-tier.md`](row-container-tier.md) — the row/vector
+26. [`domino-physics-engine.md`](domino-physics-engine.md) — the **Domino** 3D physics engine (open; `0x142cadf60`+ from pass 263): **named at pass 265** by its own plaintext `dmHullBuilder` warnings + the `PreDominoUpdate/DominoStep/…` phase names, the cloth/soft-body solver closed whole at pass 265 (XPBD quartet kernels, 79,815-B commit master), the constrained-Delaunay triangulation tier and the convex-decomposition `dmHullBuilder` read whole in-range, the 9-type joint census with bodies 1–5 read, the ragdoll solver whole (264), and the game-side link to the pass-150 animation runtime through the Domino foot-IK cvar rows.
     container instantiation tier whole (`0x142c3ce20`–`0x142ca1bc0`,
     passes 261–262, **closure confirmed at pass 263**): the ~1,000-body
     compiled `std::vector` operator surface for the game's own row
@@ -270,6 +271,12 @@ functions, 39,897,707 B of declared `size=`); the same pass closed the
 vendor-extension tier whole at `0x142c10d70` and opened the read's second
 libcurl instance there (easy/multi handles, cookies, DNS, HTTP, schannel
 SSPI TLS, SOCKS — belt open, ahead of the cursor).
+
+[`domino-physics-engine.md`](domino-physics-engine.md) was added at pass 265, which ends at
+`0x142d042b0` in chunk `2140` (2,141 chunk indices, 114,274 functions,
+40,642,243 B of declared `size=`); the same pass closed the cloth solver whole,
+named the "dm" engine "Domino" from its own warnings, and read the Delaunay tier
+and the dmHullBuilder whole in-range. The engine remains open ahead of the cursor.
 
 ## When these pages are updated
 
