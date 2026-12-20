@@ -178,6 +178,18 @@ evidence. They have no line budget because they are not part of the pass loop.
     with the `0x1435e03f0` zigzag-quant pair table and the `0x142c0xxxx`
     bool-writer band, the belt's own heap gate + rtcd dispatch table +
     error raise, and the boundary hand-off to the AMD AGS/ADL SDK.
+24. [`vendor-extension-tier.md`](vendor-extension-tier.md) — the GPU
+    vendor-extension tier whole (`0x142c08fc0`–`0x142c10d70`, passes
+    259–260, **closed at pass 260**): the AMD AGS/ADL SDK (the 35-name
+    `ADL2_*` resolver over `atiadlxx.dll`, `agsInitialize` 18.3.0, the
+    19-entry `agsDriverExtensionsDX11_*` family + 7 DX12 wrappers, the
+    `AmdDxExtCreate11` capability grid, the 0x624-stride adapter sort,
+    the D3DKMT display/connector-type tail, `agsSetDisplayMode`) and the
+    Intel INTC driver-extension loader (the ~80 `_INTC_*` export table
+    from `igdext64.dll`, the `INTC_ALT_DRIVER_EXTENSIONS_PATH` env var,
+    the cfgmgr32 `VEN_/DEV_` driver-store search) — the vendor
+    query/extension layer between the codec belts and the read's second
+    libcurl instance, which opens at `0x142c10d70`.
 
 
 ## Evidence and confidence
@@ -243,6 +255,12 @@ belt are closed.
 `0x142c0c4a0` in chunk `2095` (2,096 chunk indices, 111,530 functions,
 39,721,698 B of declared `size=`); the same pass closed the libvpx belt whole at
 `0x142c08dc0` and opened the AMD AGS/ADL vendor tier at `0x142c08fc0`.
+[`vendor-extension-tier.md`](vendor-extension-tier.md) was added at pass 260,
+which ends at `0x142c3cbf0` in chunk `2103` (2,104 chunk indices, 112,254
+functions, 39,897,707 B of declared `size=`); the same pass closed the
+vendor-extension tier whole at `0x142c10d70` and opened the read's second
+libcurl instance there (easy/multi handles, cookies, DNS, HTTP, schannel
+SSPI TLS, SOCKS — belt open, ahead of the cursor).
 
 ## When these pages are updated
 
