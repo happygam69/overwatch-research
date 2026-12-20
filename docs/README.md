@@ -160,7 +160,7 @@ evidence. They have no line budget because they are not part of the pass loop.
     grammars, the lightbar/rumble/adaptive-trigger output grammar, and the
     IMU calibration and quaternion-fusion tail — the `scePad*`-shaped layer
     between the pass-158 XInput belt and the game's input tier.
-21. [`jemalloc-tier.md`](jemalloc-tier.md) — the embedded **jemalloc 5.2.0**
+22. [`jemalloc-tier.md`](jemalloc-tier.md) — the embedded **jemalloc 5.2.0**
     allocator whole (`0x1427892b0`–`0x1427b9ee0`, passes 228–229; the version
     string is the ctl node `FUN_1427ad1a0`): the TSD/arena-chooser front, the
     mutex kit + the hashed extent mutex pool, the extent subsystem with the
@@ -169,6 +169,15 @@ evidence. They have no line budget because they are not part of the pass loop.
     bins/slab/tcache/decay machinery, the whole CTL (mallctl) registry +
     core, the stats writer + the four print masters, and the hook module —
     one of the image's three allocator families (mimalloc, CRT, jemalloc).
+23. [`libvpx-codec-tier.md`](libvpx-codec-tier.md) — the embedded libvpx
+    VP8+VP9 codec belt whole (`0x142b1a900`–`0x142c08dc0`, passes 251–259,
+    **closed at pass 259** — the read's longest vendor belt by span): the
+    config validators that quote the libvpx string catalogue verbatim, the
+    VP9 decoder whole, both encoders and both decoders of the fused build,
+    the transform/DSP/loop-filter tiers, the VP8 RD/token/bitstream tier
+    with the `0x1435e03f0` zigzag-quant pair table and the `0x142c0xxxx`
+    bool-writer band, the belt's own heap gate + rtcd dispatch table +
+    error raise, and the boundary hand-off to the AMD AGS/ADL SDK.
 
 
 ## Evidence and confidence
@@ -228,7 +237,12 @@ the embedded FreeType font library at `0x1427b9fc0` (pass-230 scope).
 plugin FX tier whole and opened the SoundEngine core and its allocator.
 The engine-runtime stratum is still open; the registry machine, the
 STU/schema runtime, the Oodle LZ tier, the controller input tier, the
-jemalloc allocator tier, and the Wwise plugin FX tier are closed.
+jemalloc allocator tier, the Wwise plugin FX tier, and the libvpx codec
+belt are closed.
+[`libvpx-codec-tier.md`](libvpx-codec-tier.md) was added at pass 259, which ends at
+`0x142c0c4a0` in chunk `2095` (2,096 chunk indices, 111,530 functions,
+39,721,698 B of declared `size=`); the same pass closed the libvpx belt whole at
+`0x142c08dc0` and opened the AMD AGS/ADL vendor tier at `0x142c08fc0`.
 
 ## When these pages are updated
 
