@@ -1,15 +1,17 @@
-# The CustomGame settings tier: schema-doc engine, Contentful client, and `CustomGame.pb.cc` (open)
+# The CustomGame settings tier: schema-doc engine, Contentful client, and `CustomGame.pb.cc` (pb tier closed whole at pass 268)
 
 This page covers the three-part band that opens where the Domino physics
 engine ends (pass 267, `.text` `0x142d25790`–`0x142d50300`, with its
-continuation ahead): a declarative **schema-doc engine** for custom-game
-settings, a **Contentful headless-CMS client** plus the competitive-rank
-service that travels with it, and the **`CustomGame.pb.cc` generated
-protobuf (2.6.1) tier** that carries those settings on the wire. All three
-are one feature seen from three sides — the doc engine is the declarative
-half, the pb tier the wire half, and the Contentful client the content
-source that feeds it. The evidence pointers are to the pass records in
-`ranges/`, principally pass 267 (`0x142d23be0-0x142d50300.md`).
+continuation read at pass 268 through `0x142d5a1b0`): a declarative
+**schema-doc engine** for custom-game settings, a **Contentful headless-CMS
+client** plus the competitive-rank service that travels with it, and the
+**`CustomGame.pb.cc` generated protobuf (2.6.1) tier** that carries those
+settings on the wire. All three are one feature seen from three sides — the
+doc engine is the declarative half, the pb tier the wire half, and the
+Contentful client the content source that feeds it. The evidence pointers
+are to the pass records in `ranges/`, principally pass 267
+(`0x142d23be0-0x142d50300.md`) and pass 268
+(`0x142d50600-0x142d7b660.md`).
 
 ## The schema-doc engine (`0x142d25790`–`0x142d3c870`)
 
@@ -85,7 +87,7 @@ depth-capped walks whose mode switch 0..5 is sum/min/max/mean÷count/
 difference/add over sub-row stat values — the champion/hero stat
 requirement engine).
 
-## The `CustomGame.pb.cc` protobuf tier (`0x142d3c870`+, open)
+## The `CustomGame.pb.cc` protobuf tier (closed whole at pass 268: `0x142d3c870`–`0x142d5a1b0`)
 
 The wire half is pinned by 25 copies of the CHECK-fail guard string
 `'D:\Madness\production\Worker\2_25_0_1\game\Core\Utilities\Protobuf\CustomGame.pb.cc'`
@@ -97,7 +99,7 @@ read at passes 204–207 (`FUN_1424287f0` unknown-field walk,
 formatter `FUN_1423fc380`/thrower `FUN_1423fc210`), so the version is
 the same one measured at pass 93.
 
-The generated shape census read so far: **24 generated vtables**
+The generated shape census: **24 generated vtables**
 (`PTR_FUN_1435f02d8`–`1435f11b8`), **19 arena constructors**
 (`FUN_142d47300`-family, each stamping its vtable then zeroing its
 fields through the `func_0x000141b1ab00` arena at sizes
@@ -112,18 +114,43 @@ and three wire serializers (`FUN_142d470e0`/`d471a0`/`d47220`).
 
 The range's largest body, `FUN_142d4f660` (26,916 B), is the top-level
 **CustomGame settings parser**: 18 fields (tags 0xa/0x12/…/0x92,
-has-bits 1..0x10000), with its sub-message pool fetchers
-(`FUN_142d57a40`/`d57ae0`/`d579c0`/`d57bf0`/`d57d80`) living **ahead of
-the cursor** in the `0x142d57/0x142d58` band, along with the parse
-recursions `FUN_142d50820`/`d529e0` and its single forward namer
-`FUN_142d52b60` (chunk 2156). The tier continues into the next pass.
+has-bits 1..0x10000). Its wrapper is `FUN_142d52b60` (read at pass 268):
+field 1 is a uint32 and field 2 lazy-creates the settings sub-message
+through the arena ctor `FUN_142d474e0`, then calls the 18-field parser.
 
-## What to watch next
+**What closed at pass 268** (`.text` `0x142d50600`–`0x142d5a1b0`, the
+back half): the parse recursions `FUN_142d50820` (18,547 B, the
+settings-doc sub-parser) and `FUN_142d529e0`; the generated
+**`mutable_` accessor band** `FUN_142d57840`–`FUN_142d57e20` (the 267
+"pool fetchers" — each sets a has-bit and lazy-allocates the
+sub-message); the **file-init master** `FUN_142d57ea0` (the
+startup-library CHECK gates, then 30 default-instance constructions into
+`_DAT_1442a2f10.._f98` and the shutdown registration); the
+**descriptor-pool master** `FUN_142d58960` (the ×26-called "pool master"
+of pass 267 — it builds the 46-char path
+`"game/Core/Utilities/Protobuf/CustomGame.proto"`, looks it up in the
+`FUN_14241a570` DescriptorPool with the `"CHECK failed: file != NULL: "`
+guard, then registers 24 messages with their offsets, default instances
+and name strings into the BSS pair table `_DAT_1442a2ff8..3198`); the
+**`.proto` callback** `FUN_142d59950` (the `FUN_140f5e410` TLS-guard
+wrapper, 24 defaults registrations, and the message-factory insert with
+`"Type is already registered: "` from
+`'D:\Madness\production\Worker\2_25_0_1\3rdparty\protobuf\src\google\protobuf\message.cc'`
+line 0x127 — the 3rd-party source path); the **shutdown walker**
+`FUN_142d59d20` (49 default instances → vtable slot 5); and the two
+**serializer bands** — the CodedOutputStream serializers
+(`FUN_142d53670`–`d54bf0`, has-bit-gated field writers with the inlined
+five-type unknown-field tail) and the byte-buffer serializers
+(`FUN_142d54cf0`/`FUN_142d55390`/`FUN_142d56fa0`, writing tags directly
+with the varint encoders and recursing per sub-message). After
+`FUN_142d59d20` there is no pb content — the tier ends at
+`0x142d5a1b0`, where the kind-id row-object library opens (see
+`CODE_MAP.md` §B).
 
-The pb sub-message band (`FUN_142d57xx`/`d58xx`, including the
-`FUN_142d58960` pool master called ×26 in this pass), the two parse
-recursions, and the forward namer are the named-ahead evidence; the
-Contentful response side (the actual HTTP GET loop and the entries
-consumption) should land near the `FUN_142d33e30` handle pair's
-completion. The pass-267 record carries the full zone map with
-addresses.
+## What is still open
+
+The Contentful response side (the actual HTTP GET loop and the entries
+consumption) is still ahead of the cursor, near the `FUN_142d33e30`
+handle pair's completion; the FreeType cache/base tail (T-231) is also
+still unplaced. The pass-267 and pass-268 records carry the full zone
+maps with addresses.
