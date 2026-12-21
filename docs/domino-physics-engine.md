@@ -1,17 +1,18 @@
 # The Domino physics engine (open) — and the cloth solver it closed
 
 This page is the findings account of the physics tier that opens at
-`0x142cadf60` (pass 263) and of the two subsystems that closed inside it at
-pass 265: the cloth/soft-body solver and — the page's headline — the
-identification of the engine itself. The tier is the game's own in-house
-3D physics engine, and at pass 265 it told us its name in its own words:
-**Domino**.
+`0x142cadf60` (pass 263) and of the subsystems that closed inside it:
+the cloth/soft-body solver (265), the identification of the engine itself
+as **Domino** (265), the constrained-Delaunay tier (266), the nine-type
+joint census (266), and the jointed-chain instance subsystem (266). The
+tier is the game's own in-house 3D physics engine.
 
 The engine is still open at the time of this page (read through
-`0x142d042b0`, pass 265). The evidence pointers are to the pass records in
+`0x142d236c0`, pass 266). The evidence pointers are to the pass records in
 `ranges/`: pass 263 (`0x142ca4a20-0x142cca460.md`), pass 264
-(`0x142ccad80-0x142ce67a0.md`), and pass 265
-(`0x142ce82e0-0x142d042b0.md`).
+(`0x142ccad80-0x142ce67a0.md`), pass 265
+(`0x142ce82e0-0x142d042b0.md`), and pass 266
+(`0x142d04f00-0x142d236c0.md`).
 
 ## The name
 
@@ -65,7 +66,7 @@ record) are the physics half of that partnership.
 
 ## What the engine is, so far
 
-Three passes have read the belt from `0x142cadf60` to `0x142d042b0`. In
+Four passes have read the belt from `0x142cadf60` to `0x142d236c0`. In
 reading order:
 
 - **263** — the world and its broadphase: the schema/config head, the
@@ -80,10 +81,14 @@ reading order:
   (the 103,656-B single-entry `FUN_142cdbf60`), and the opening of the
   cloth solver at `0x142ce0740`.
 - **265** — the closures and the name: the cloth solver closed whole; the
-  constrained-Delaunay triangulation tier read whole in-range; the
-  `dmHullBuilder` convex-decomposition read whole; the second soft-body
-  instance tier opened; and the per-type joint solve bodies begun (types
-  1–5 of 9 read).
+  constrained-Delaunay front-ends read; the `dmHullBuilder`
+  convex-decomposition read whole; the second soft-body instance tier
+  opened; and the per-type joint solve bodies begun (types 1–5 of 9 read).
+- **266** — the solver tier completes: the joint census closed (types 6–9
+  plus a tenth family), the Delaunay tier closed whole with its solver
+  core, the instance subsystem completed, the ragdoll pose consumers read,
+  five of six manifold bodies read, and a character-controller sweep
+  opened.
 
 The engine's own allocator stack is distinctive and worth naming: beside
 the arena pair of 264 (`func_0x000142cadee0`/`cadf00`) and the
@@ -134,12 +139,13 @@ outer-product constant bands `_DAT_143110d50..7c` for the per-joint
 inertia frames. No vendor string, no version tag — an in-house solver,
 now under the Domino name with the rest of the engine.
 
-## The Delaunay triangulation tier (read whole in-range at pass 265)
+## The Delaunay triangulation tier (closed whole at pass 266)
 
 Immediately after the cloth factory, the belt turns to computational
 geometry: a complete constrained-triangulation tier, read from its
-predicates to its driver in pass 265 (`0x142ceb9c0`–`0x142cf3f80`,
-only the solver core `FUN_142d19ce0` remains ahead):
+predicates to its driver across passes 265–266
+(`0x142ceb9c0`–`0x142d19ce0`). Pass 265 read the front half; pass 266
+read the solver core and closed the tier:
 
 - Exact-integer orientation predicates (`FUN_142ceca20` family) doing
   64×64→128-bit products with 256-bit add/sub chains (`FUN_142cedae0`) —
@@ -189,21 +195,61 @@ Every warning string in the engine lives in this builder and its simplex
 seed — which is why two passes of pure-solver code read as stringless:
 the engine only speaks when its cook fails.
 
+## What closed at pass 266
+
+- **The nine-type joint census (264's forecast) closed.** Types 6–9 were
+  read (`FUN_142d04f00`, `FUN_142d07170`, `FUN_142d08360`,
+  `FUN_142d09c50`), plus the type-3 init `FUN_142d0d670` (the 264
+  `func_0x000142d0d620` name). The grammar is uniform across all nine:
+  the `_DAT_142f88c18` dt² soft-constraint scale, the
+  `_DAT_142fa62f0` mass-inverse, the `_DAT_142f817a0..ac` frame
+  conjugation, the equal-and-opposite impulse split, and the
+  0/1/2/3/4 limit-state ladder. And the band carries a **tenth family**
+  the dispatch does not name: `FUN_142d0a4c0` (54,065 B) with its solve
+  `FUN_142d0b9d0` — a two-anchor distance/pulley-style body with four
+  anchor rows, the second-largest joint body of the belt after the
+  ragdoll.
+- **The ragdoll pose consumers were read.** The pose solve/init/limit
+  bodies (`FUN_142d0df80` through `FUN_142d11430`), the skinned-pose
+  scatter `FUN_142d11840` (per-row kind byte, quaternion bind-pose
+  blend, 16-bit skin-index list — the ragdoll output written into the
+  render pose rows), and the skin-graph builder `FUN_142d11c70` (an
+  arena-allocated connected-component DFS that reorders the skin graph
+  the scatter walks). This is the physics half of the Domino
+  foot-IK/ragdoll partnership the config rows described.
+- **The soft-body #2 / jointed-chain instance subsystem completed.**
+  All seven 265-named bodies are now read: init `FUN_142d1a090` (the
+  doc walk sizing ×0x1f0 contact rows, ×0xb0 body rows, ×0x60/×0x30
+  state rows), free `FUN_142d1a1b0`, the joint-solve walk
+  `FUN_142d1a220` (57,105 B — the per-constraint, per-skin-vertex XPBD
+  solve with its stiffness/compliance constant bands), the contact
+  apply `FUN_142d1b8e0`, and the warm start `FUN_142d1bec0`. The
+  subsystem is closed end-to-end: document → init → per-frame solve →
+  contact/warm-start → skinned-pose scatter.
+- **Five of the six manifold solve bodies were read** (the
+  `FUN_142cfd280` dispatch arms): sphere-sphere `FUN_142d21a30`,
+  sphere-vs-static `FUN_142d21b80`, segment-segment `FUN_142d21dd0`
+  (the Gram-matrix closest-point core), convex-vs-plane-set
+  `FUN_142d22680`, and convex-vs-convex `FUN_142d22920` with its
+  face/edge arms. The 265 "clip kernels" resolved into one shared
+  Sutherland–Hodgman-style polygon clipper `FUN_142d1eaf0` (×8
+  callers), per-kind fronts, and the >4-vertex contact reducer
+  `FUN_142d21060` that caps every manifold at four points.
+- **A character-controller sweep opened** at `FUN_142d1c790`
+  (inference, labelled in the record): a ≤20-outer × ≤64-inner
+  move-and-collide loop with LOCK-guarded global iteration counters
+  (`_DAT_1442a1fe0..1ff0`), de-penetrating through the 265 joint-frame
+  trio — the kinematic-controller grammar. It is the only body in the
+  pass that consumes the joint-frame pair outside the joint belt.
+
 ## What is still open
 
-The tier continues past `0x142d042b0`. Named ahead (all recorded in the
-265 record's watch list): the joint solve bodies 6–9 (types 1–5 of the
-9-type census are read; the 264 dispatch names
-`func_0x000142d026d0`/`d03a60`/`d0d620` and the `FUN_142d07170`+ bodies
-are ahead), the ragdoll pose consumers `FUN_142d11840`/`d11c70`, the
-Delaunay solver core `FUN_142d19ce0`, the six per-kind manifold solve
-bodies (`FUN_142d21a30`+), the clip kernels
-(`FUN_142d1e9e0`/`d20fc0`/`d1d170`), and the jointed-chain instance
-subsystem (`FUN_142d1a090`+). The second soft-body instance tier (opened
-at `0x142cf35a0` with its tick, pair-submit, transform-batch, publish and
-manifold belt) will close when its named-ahead bodies are read. The
-engine's end boundary has not been found: nothing non-physics has
-appeared since `0x142cadf60`.
+The tier continues past `0x142d236c0`. Named ahead (the 266 record's
+watch list): the manifold solve body #6 `FUN_142d25530` (the last
+`FUN_142cfd280` arm), the character-controller sweep belt's continuation
+(the `func_0x000142d24000+` bodies sighted as `FUN_142d1c790`'s
+callees), and the tier's end boundary. Nothing non-physics has appeared
+since `0x142cadf60`.
 
 When the tier closes, this page should gain the end address and a
 closing revision of the frame contract (which phase drives which master),
