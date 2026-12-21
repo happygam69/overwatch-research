@@ -1,18 +1,20 @@
-# The Domino physics engine (open) — and the cloth solver it closed
+# The Domino physics engine (closed whole at pass 267) — and the cloth solver it closed
 
-This page is the findings account of the physics tier that opens at
-`0x142cadf60` (pass 263) and of the subsystems that closed inside it:
+This page is the findings account of the physics tier that opened at
+`0x142cadf60` (pass 263) and closed whole at `0x142d256xx` (pass 267):
 the cloth/soft-body solver (265), the identification of the engine itself
 as **Domino** (265), the constrained-Delaunay tier (266), the nine-type
-joint census (266), and the jointed-chain instance subsystem (266). The
-tier is the game's own in-house 3D physics engine.
+joint census (266), the jointed-chain instance subsystem (266), the
+six-body manifold/clip belt (266–267), and the character-controller
+sweep front (267). The tier is the game's own in-house 3D physics
+engine.
 
-The engine is still open at the time of this page (read through
-`0x142d236c0`, pass 266). The evidence pointers are to the pass records in
-`ranges/`: pass 263 (`0x142ca4a20-0x142cca460.md`), pass 264
+The evidence pointers are to the pass records in `ranges/`: pass 263
+(`0x142ca4a20-0x142cca460.md`), pass 264
 (`0x142ccad80-0x142ce67a0.md`), pass 265
-(`0x142ce82e0-0x142d042b0.md`), and pass 266
-(`0x142d04f00-0x142d236c0.md`).
+(`0x142ce82e0-0x142d042b0.md`), pass 266
+(`0x142d04f00-0x142d236c0.md`), and pass 267
+(`0x142d23be0-0x142d50300.md`).
 
 ## The name
 
@@ -242,15 +244,40 @@ the engine only speaks when its cook fails.
   trio — the kinematic-controller grammar. It is the only body in the
   pass that consumes the joint-frame pair outside the joint belt.
 
-## What is still open
+## What closed at pass 267 — the tier ends
 
-The tier continues past `0x142d236c0`. Named ahead (the 266 record's
-watch list): the manifold solve body #6 `FUN_142d25530` (the last
-`FUN_142cfd280` arm), the character-controller sweep belt's continuation
-(the `func_0x000142d24000+` bodies sighted as `FUN_142d1c790`'s
-callees), and the tier's end boundary. Nothing non-physics has appeared
-since `0x142cadf60`.
+Pass 267 delivered all three of the 266 watch items and nothing else
+physics, so the Domino tier is **closed whole**: `0x142cadf60`–
+`0x142d256xx`, passes 263–267, ~2.3 MB of `.text`.
 
-When the tier closes, this page should gain the end address and a
-closing revision of the frame contract (which phase drives which master),
-and the records will carry the per-pass evidence as they already do.
+- **The manifold census closed 6/6.** The watch item `FUN_142d25530`
+  resolved as a 141-byte trampoline that seeds a local frame and calls
+  `FUN_142d23be0` (22,935 B, the pass's #3 largest) — the
+  trimesh-vs-trimesh contact front: the kind dispatch on `+6`
+  (face/edge/vertex, the same 1/2/3 grammar as the 266 master), the
+  20-vertex reference-body walk with the `movmskps == 0xf` inside
+  tests, the `0x101` packed-edge-id staging, and the deep-contact
+  vs-mesh fallback `FUN_142d24f70` (up to 32 candidate rows per body,
+  the `-NAN` poison on unwritten contact normals).
+- **The sweep front helpers read** (T-NEW-266a closed): the
+  `func_0x000142d24000+` names resolve to the in-range boolean clip
+  tester `FUN_142d24b80` (the `auVar9`-style product-of-signs inside
+  tests) and the vertex-in-triangle projector `FUN_142d24da0`, plus
+  the segment re-dispatch `FUN_142d245e0` — the three case-3 arms of
+  the 266 character-controller master `FUN_142d23be0` shares with
+  `FUN_142d236c0`.
+- **The tier end boundary is `0x142d256xx`**: the last physics body is
+  the sweep/manifold band; the next entry `FUN_142d25790` (at
+  `0x142d25790`) is the first of a new tier — a schema-doc engine whose
+  member rows carry the `0xd80000000000000` packed-tag namespace of
+  pass 195 and whose name hashing is the FNV-1a-32 of the
+  `0x142159220` band (see the pass-267 record for that tier's map).
+
+The frame contract closes with the tier: the 263 world/broadphase/GJK
+layer feeds the 264 cook products (hull, ragdoll, cloth) to the
+per-frame masters — the joint census (264–266), the cloth solver (265),
+the jointed-chain XPBD walk and its instance subsystem (265–266), the
+Delaunay tier (265–266), the six-body manifold belt (266–267), and the
+sweep/character-controller front (266–267) — with the skinned-pose
+scatter as the render-side output. No physics content appears after
+`0x142d256xx` in the corpus.
