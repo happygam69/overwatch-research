@@ -301,3 +301,9 @@ system without reconstructing it from abbreviation-heavy records.
   the mixed-radix FFT/convolution framework), the Wwise-private allocator, and the
   event/music/RTPC core with its curve engine and music-queue transition executor.
 - `cumulative-synthesis.md` — long-form per-tier reading map (moved from SYNTHESIS.md at the 2026-12-02 slimming).
+- [`zstd2-tier.md`](zstd2-tier.md) — the second embedded zstd instance, the
+  full compressor-side library (`0x142e6b9b0`–`0x142ebae20`, closed whole over
+  passes 273–275): the frame/entropy front, the mls kernel grid with the six
+  hash primes, the complete 27-head strategy grid, the btopt/btultra price DP,
+  LDM and the serializers; identified by constants, by the corpus-named
+  `ZSTD_count_2segments`, and by structure.
