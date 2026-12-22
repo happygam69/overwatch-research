@@ -307,3 +307,14 @@ system without reconstructing it from abbreviation-heavy records.
   hash primes, the complete 27-head strategy grid, the btopt/btultra price DP,
   LDM and the serializers; identified by constants, by the corpus-named
   `ZSTD_count_2segments`, and by structure.
+
+- [`bnl-browser-tier.md`](bnl-browser-tier.md) — the BNL_Browser/BNL_Scene
+  out-of-process browser tier (`0x142ec3ba0`–`0x142efb550`, closed whole over
+  passes 275–276, **the read's final named tier**): the client marshalling belt
+  and `{fn,ctx,dtor}` task queue, the 0x20-row JSON wire grammar, the two
+  `"type"`-id dispatchers, the BlizzardBrowser.exe service launch with its
+  CefClient-grammar command line, the watchdog state machine with exponential
+  backoff, the SDDL-mutex Shmem IPC kernel with its pid-block allocator, and the
+  frame-shmem/IME tier; closing with the second CRT tail (memcpy as the
+  corpus's most-referenced function) and the atexit teardown registrar belt
+  that ends the binary.

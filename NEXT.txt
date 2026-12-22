@@ -1,11 +1,9 @@
 # scripts/pass_next.py output - generated, rerun after pass_measure --update; do not edit
-== next pass ==
-chunks  2218..2225 (8)  chunks/chunk_2218.txt .. chunks/chunk_2225.txt
-bytes   1,093,203 post-strip (max 1,100 KiB = 1,126,400 B; +33,197 B headroom; chunk_2226 (+145,975 B) would cross)
-text    0x142ec9700-0x142f006e1
-measure python scripts/pass_measure.py 2218 2225
-gaps    python scripts/gap_report.py 2218 2225
-index   python scripts/pass_index.py 2218 2225  # measure + gaps + strscan tally + vt census + fam + max refs (read-only)
-record  ranges/0x142ec9700-0x142f006e1.md
-next    state.json.next_chunk becomes 2226 after --update
-note    start 2218 agrees with state.json.next_chunk
+# NOTE (terminal state, 2026-12-22): written by scripts/pass276_terminal_next.py because
+# pass_next.py dies with "state.json next_chunk 2228 is outside 0..2227" once the corpus
+# is fully consumed. There is no next pass.
+== read complete ==
+chunks  2228/2228 read (0000..2227); state.json next_chunk = 2228 = chunk count
+text    0x140001000-0x142f2c360  (all 42,864,695 B of .text consumed)
+pass    276 was the final pass: ranges/0x142ec9700-0x142f2c360.md
+next    none - corpus ends here
