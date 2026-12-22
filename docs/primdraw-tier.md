@@ -149,5 +149,7 @@ The tier's fragment bodies — `FUN_141e43910`, `FUN_141e44dc0`,
 `func_0x000141e4b760/4b300/4b9a0/4b530` key-hash query family — live one
 chunk ahead of the cursor and are the next pass's first read target
 (thread T166-2). The `0x14206a2b0/14206a4a0` camera far band is thread T166-1,
+*(Closed 2026-12-22 thread audit: T166-2 CLOSED at passes 166–167 — CODE_MAP row 166–167: "the PrimDraw/uber-shader debug-draw tier + the render-manager middle (T165-1/T166-2 CLOSED)"; ranges/0x141e41550-0x141e6ec20.md)*
 and the scene/package render-cache producer `FUN_141ff40f0` (thread T163-2)
 is still further ahead.
+*(Closed 2026-12-22 thread audit: T166-1 CLOSED at pass 167 (ranges/0x141e41550-0x141e6ec20.md:831); T163-2 CLOSED at pass 169 — "the element-pool near-family", far half carried in T167-2's belt (ranges/0x141e93aa0-0x141ec16e0.md:1082); CODE_MAP row 168–174: T167-1…T174-1 CLOSED)*

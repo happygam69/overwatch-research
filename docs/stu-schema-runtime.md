@@ -47,6 +47,7 @@ mirrors.
   per-type register stubs at `0x1422013xx..0x14224exxx` (summed by the counter
   masters `FUN_1421dc0f0`-family and `FUN_1421dd570` into `_DAT_1441e4690/4660/
   4680`). Those stub bodies are the open tail of the subsystem (next passes).
+  *(Closed 2026-12-22 thread audit: read at pass 193 — the record's front names "0x1422013xx–0x14224exxx register stubs' first belt" and reads it — ranges/0x1421e93f0-0x1422142c0.md)*
 
 ### Immutable STUs and the S-box handle pack
 

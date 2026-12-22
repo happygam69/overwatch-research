@@ -110,6 +110,7 @@ the same contract on both sides of the DOM.
 The main open question left by the belt is a consumer, not a mechanism: which widget
 consumes the 19-property DOM object that `FUN_140b29e00` writes (thread T62-1,
 `crossref.py 1421571e0`). The mechanisms are all read.
+*(Closed 2026-12-22 thread audit: crossref.py 0x1421571e0 = def chunk 1577, namers FUN_140b29e00 x17, FUN_140b0bc10 x8 plus the 0x140d02–0x140d0e entity-view walkers; pass 190 reads it as "the doc-pair resolve (0xc)" (36 callers) — no single widget: it is the shared doc-pair resolver — ranges/0x14213a310-0x142168660.md)*
 
 ## Evidence
 

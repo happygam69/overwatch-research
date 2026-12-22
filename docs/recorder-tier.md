@@ -95,3 +95,4 @@ the corpus (`func_0x…` class, `0x142f84xxx` device band). The recorded-file fo
 muxer, and the 'Finalize job' worker are therefore conclusions-in-waiting; the control
 flow that drives them is complete. Pass 64's record carries this as **T64-1**
 (`crossref.py 142f840f8` is the cheapest next query).
+*(Still open 2026-12-22 thread audit: read complete at 276 — crossref.py 0x142f840f8 = 4 chunks / 5 functions (the trio + hotfix-band namers); dumpva.py 0x142f840f8 24 resolves vt+0x88..+0xb0 to 0x1405959b0/14055dfe0/140595990/1405952f0/140595e90 — the encode-side arms are func_0x class, never decompiled; the muxer/format verdicts stay conclusions-in-waiting)*

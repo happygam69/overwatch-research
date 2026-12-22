@@ -149,6 +149,7 @@ roster size. The pass-43 record's parenthetical "= 62" is an arithmetic slip: th
 text writes and compares the literal `0x13e` (318) at `+0x345`/`+0x1a28`/`+0x1a2c`, never
 `0x3e` (Correction 59). Whether `0x13e` is also a
 hero-table size is still open (T43-7); do not quote 62 as the number of playable heroes.
+*(Closed 2026-12-22 thread audit: T43-7 closed at the pass-57 re-read — 0x13e is the "none" sentinel (ledger 59); "the hero table has 13 entries, so '62+' is dead" (the 13-entry quick-swap table DAT_14304c240) — ranges/0x140849a10-0x140874660.md)*
 
 The team-assembly path:
 
@@ -220,8 +221,10 @@ pass 43's screen code.
 - The exact meaning of the `0x13e` sentinel is open (T43-7). It is 318; the chunk text
   writes the full literal, not a low byte. If it is a hero-table size, cross-check it
   against the pass-42 hero banks before using it.
+  *(Closed 2026-12-22 thread audit: T43-7 closed — 0x13e is the "none" sentinel, not a roster size; the hero table has 13 entries, "62+" is dead — pass-57 re-read closure in ranges/0x140849a10-0x140874660.md)*
 - The network side of abilities is the bitstream, not a separate schema. The ability
   ids/events are catalogued in `CODE_MAP.md`, but the wire format remains open.
+  *(Closed 2026-12-22 thread audit: the entity-view record half is now bit-exact — bit-width ladder tables + write-side twins, passes 72–74; a global plaintext schema still does not exist, so "the bitstream" stands only for the ability/event namespace — ranges/0x140ca1f80-0x140cc20c0.md)*
 
 ## Evidence
 
@@ -241,4 +244,5 @@ pass 43's screen code.
 
 Open threads: T43-7 (hero-select sentinel 0x13e), T43-3 (settings-field GUID catalogue), T41-3
 (entity-root chain), T41-6/T41-7 (`FUN_142044820` bank objects, observer block fn-ptrs).
+*(Closed 2026-12-22 thread audit: T43-7 closed at 57 (sentinel, 13-entry table); T43-3 closed at 47 (T44-1, the settings-field def belt); T41-3's 0x1e2421a4798a328 ladder read at passes 177–180 (CODE_MAP coverage); T41-6/T41-7 dormant, never re-sighted)*
 See `CODE_MAP.md` §"Open threads".

@@ -96,6 +96,7 @@ code labels, not coverage.
   cull-data build tier, whose consumer belt (`FUN_141f34160`'s four-way size
   ladder) was already read in-range at pass 172. The range max's one forward
   consumer, `FUN_141f48060` @1447, is in the same belt.
+  *(Closed 2026-12-22 thread audit: T172-1 read at pass 173 — the four 'Building … Inst Cull Data' builders FUN_141f44650 are chunk 1446's opening belt; CODE_MAP row 168–174: T167-1…T174-1 CLOSED — ranges/0x141f44650-0x141f6a1d0.md)*
 
 ## Why this matters
 
@@ -113,3 +114,4 @@ This page was added at pass 172, which ends at `0x141f43ab0` in chunk `1445`
 `.text`). The instance-cull-data build tier is open; the render-graph node family
 (`FUN_141f573e0/141f57b90/141f57d10/141f578f0`) sits inside the next belt
 (`0x141f44650`–`0x141f6a1d0`).
+*(Closed 2026-12-22 thread audit: that belt is pass 173's record — T172-1 read whole (the four inst-cull builders + the render-graph node family) — ranges/0x141f44650-0x141f6a1d0.md)*

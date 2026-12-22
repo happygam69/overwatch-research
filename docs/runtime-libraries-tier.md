@@ -39,6 +39,7 @@ prebuilt entropy tables from a dictionary blob into the frame state. Cases 5 and
 (the `-0x2d04ad{a,b}` DEFLATE-family members with their 3-lane inflate cores and the
 `0x2492492492492493` division-by-3 reciprocals) remain open; their container identity
 is the outstanding thread.
+*(Still open 2026-12-22 thread audit: T-208 remainder — the codec-B/C identity "stays as the 208 record left it" (pass-210 record ranges/0x1424a16e0-0x1424c9100.md); no later pass named the -0x2d04ad{a,b} DEFLATE-family container)*
 
 Why the client carries this belt is answered two tiers later: the Battle.net
 telemetry/patching clients of passes 204–205 consume exactly these codecs, and the
@@ -124,6 +125,7 @@ ladder. Here the file-side machinery is read whole for the first time.
   (`FUN_14249e6c0`). The parse master `FUN_14249e840` validates the file with two
   16-byte digests and checks its magic string through a pointer whose target page is
   image-gated in this snapshot (open thread: `img.py export 0x143472218`).
+  *(Closed 2026-12-22 thread audit: dumpva.py 0x143472218 → pointer 0x1430a4624 → the 2-byte page "PA" (inside the NI/NL/NO/NZ/OM/PA/PE… 4-byte-stride run); the "EN"-class guess is dead — the checked magic is "PA" (inference: format tag, not a locale))*
 - **Repair and download**: corrupt blocks are re-read and verified through a
   sort (an introsort port with a median-of-9 pivot and an explicit block-priority
   ladder `1/8/7/2/10/6/5/9/3`), failures log the verbatim `"read_file.decode.

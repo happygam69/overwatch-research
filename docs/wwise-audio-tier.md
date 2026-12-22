@@ -123,6 +123,7 @@ container magics and grammars are exact. The record is
 `ranges/0x142897990-0x1428c1e10.md`.
 
 ## The embedded allocator (open, pass 234)
+*(Closed 2026-12-22 thread audit: pass 236 confirmed from the consumer side — every heap operation in the API/node/command range goes through the quad; the allocator *is* the SoundEngine's heap — pass-236 record ranges/0x1428c2fc0-0x1428ef410.md)*
 
 At `0x142876c80`, between the FDNReverb params tail and AkMeter, a self-contained
 allocator opens: 0x18-stride size bins, 0x80 alignment round-up, `+0x28` chunk headers
@@ -139,6 +140,7 @@ operation in the API/node/command range goes through this quad and its free twin
 the allocator *is* the SoundEngine's heap.
 
 ## The SoundEngine core (open; API/command half read whole, passes 234–236)
+*(Closed 2026-12-22 thread audit: pass 237 landed the HIRC node/bank/prepare data tier — the Wwise .bnk parser (BKHD/DIDX/DATA/HIRC/STMG/STID/PLAT/INIT/ENVS/FNVS) and the per-HIRC-type loaders, T-236-1's first two-thirds whole — ranges/0x1428ef620-0x14291a2c0.md)*
 
 From `0x14287b860` the event/music half of the SoundEngine begins. What has been read
 through `0x1428978e0` (pass 234):
@@ -194,6 +196,7 @@ node-kind resolver `FUN_142951250` whose 0x403/0x503/0x1820/0x2103 constants eve
 action walker consults, the action tier, device init) — all named by the consumers read
 in pass 236, all ahead of the cursor (T-234-2/T-236-1 in `CODE_MAP.md`). The records
 for the state of this half are `ranges/0x14286da30-0x1428978e0.md` and
+*(Closed 2026-12-22 thread audit: pass 237 read that half — the HIRC node/bank/prepare tier with the .bnk section grammar (BKHD/DIDX/DATA/HIRC/…), T-234-2/T-236-1 closed by it and the passes after — ranges/0x1428ef620-0x14291a2c0.md)*
 `ranges/0x1428c2fc0-0x1428ef410.md`.
 
 ## The mastering/partner belt and the Dolby Atmos renderer (closed whole, passes 243–247)

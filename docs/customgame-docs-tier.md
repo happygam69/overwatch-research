@@ -66,6 +66,7 @@ content-addressed path (`'/%s/%d/%s/'` with a `'%04llx'` hash), and
 `FUN_142d37130` names `'manifest.json'` — the client is the
 news/announcement fetcher, and its response side (the HTTP GET loop and
 the entries-array consumption) is still ahead of the cursor.
+*(Still open 2026-12-22 thread audit: the read completed at 276 — pass 267 read the client half (URL master FUN_142d37b00 builds '%s/v3/content_types/%s/entries'), but pass 275 still lists "the Contentful response side" OPEN; it is a CODE_MAP §B residual data-side thread, closeable by dumpva.py/crossref.py — ranges/0x142d23be0-0x142d50300.md)*
 
 The rank service travels in the same compilation unit: the member
 namespace of the generated messages is
@@ -153,4 +154,5 @@ The Contentful response side (the actual HTTP GET loop and the entries
 consumption) is still ahead of the cursor, near the `FUN_142d33e30`
 handle pair's completion; the FreeType cache/base tail (T-231) is also
 still unplaced. The pass-267 and pass-268 records carry the full zone
+*(Still open 2026-12-22 thread audit: partly placed — pass 231/232 read the HarfBuzz shaper half (ranges/0x14281de60-0x14284a850.md); the FT cache/base tail and the S3/Contentful response pages stay CODE_MAP §B residual data-side threads, closeable by dumpva.py/crossref.py with no reading)*
 maps with addresses.

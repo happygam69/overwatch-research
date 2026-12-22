@@ -68,6 +68,7 @@ TACT/CASC container band (passes 209–212) with which it interleaves. The plaus
 homes (a content cache, a telemetry queue, a replay store) remain unconfirmed; the
 cheapest next query is a corpus-wide cross-reference of `sqlite3_open` once the
 surrounding tiers are read.
+*(Still open 2026-12-22 thread audit: no client-side open ever sighted — crossref.py sqlite3_open = 0 chunks (no plaintext name in the corpus; the belt's sqlite3_open is FUN_14252b230, its only caller the in-belt FUN_14252e7d0); the consumer question stays open with the read complete)*
 
 ## The two LZ4 copies
 
@@ -80,6 +81,7 @@ parser with its price/trace table, and a full wrapper set. Its presence is hard
 evidence that at least two subsystems linked the library statically; which engine
 subsystem pulls this copy is an open thread with a one-query answer
 (cross-reference the block decoder's callers).
+*(Closed 2026-12-22 thread audit: crossref.py 0x1426201d0 (the block decoder) = 2 chunks / 3 functions — FUN_1424d7470 (chunk 1747, the TACT/CASC BLTE codec band) plus the in-belt twins; the second LZ4 copy serves the TACT/CASC container tier — ranges/0x14261f3a0-0x142646a00.md)*
 
 The tier that follows — the `pm_dxgi` / `pm_api` / `pm_dx12` graphics platform
 (`0x14262c7b0`+) — is described in the pass records and will get its own page when

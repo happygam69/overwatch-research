@@ -172,3 +172,4 @@ lifecycle far members (`FUN_140e8b390/8ae60/…`) land in the next pass
 (chunks 0782–0789); the far-window reach of `FUN_140e6da00` (38 stamps,
 19.76 MB to `0x142145a90`, the furthest recorded) points into the
 `0x14214xxxx` list/link family.
+*(Closed 2026-12-22 thread audit: T88-1 CLOSED at pass 89 — the 0x140e8f560–0x140e92xxx instance-member band read in full (ranges/0x140e87e60-0x140ead6e0.md); the 0x142145a90 list/link family fell inside pass 189's band 0x14213a310–0x142168660)*

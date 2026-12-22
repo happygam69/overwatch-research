@@ -136,6 +136,7 @@ the drawing side:
 The cmark engine itself is closed; the texture-format/image tier, the EEDC
 loader and the S3 client remain open ahead of the cursor (pass 272 end:
 `0x142e4a780`).
+*(Still open 2026-12-22 thread audit: split verdict — the EEDC loader read at pass 273 (the runtime-object master builder FUN_142e4d920, ranges/0x142e4cc60-0x142e75220.md); the S3 builders and the Contentful response side remain OPEN (pass-275 record) and are CODE_MAP §B residual data-side threads)*
 
 ## Where the evidence lives
 

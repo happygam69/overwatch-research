@@ -65,6 +65,7 @@ belt forward to the animation tier that closed at pass 150
 (`animation-runtime.md`): the ragdoll solver of 264 and the pose
 consumers still ahead (`FUN_142d11840`/`FUN_142d11c70`, named in the 265
 record) are the physics half of that partnership.
+*(Closed 2026-12-22 thread audit: both read at pass 266 — "FUN_142d11840 (10,428 B, callers=1 — the 265 watch item, now read)" and FUN_142d11c70 (419 B) likewise — ranges/0x142d04f00-0x142d236c0.md)*
 
 ## What the engine is, so far
 

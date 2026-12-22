@@ -212,6 +212,7 @@ records which page the player is looking at. Only `CONNECTING_TO_BNET` /
 `+0x720` suggest the error surface is shared with the UI text namespace
 (pass 56), i.e. auth errors are rendered from the same localized tag table as
 everything else — an open thread, not a conclusion.
+*(Closed 2026-12-22 thread audit: confirmed — pass 64 mapped result-text tables (codes 4–0x34 → 0xde… pages, incl. the queue/hotfix pair 0xde000000000cb2c/0xcafe), placing the 0xde… namespace as the shared localized text-tag surface — ranges/0x140b47d80-0x140b7aa80.md)*
 
 ## What the second (full) read changed
 

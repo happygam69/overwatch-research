@@ -99,3 +99,4 @@ and this jemalloc), and the pass-155 engine band already reads je-malloc *metric
 (`FUN_141cd91c0`), so the metrics' source is this embed. Which family serves which
 subsystem at runtime is still open (the three alloc fronts' call-site census is a
 far-band task; see `SYNTHESIS.md` ledger 120/121).
+*(Still open 2026-12-22 thread audit: partly answered — pass 236 proved the Wwise runtime carries its own dlmalloc-shaped allocator (the SoundEngine's heap) and ledger 122 counts four families; the mimalloc/jemalloc/CRT call-site census was never run to 276)*

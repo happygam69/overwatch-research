@@ -37,6 +37,7 @@ Every family is the same five-piece kit:
 1. a **pool host** — a small object whose `+0x10` member is the pool and
    `+0xa8` the lock, initialised by `func_0x0001426940c0(host+2, cookie,
    rowsize, 1, 0x80, 8)` (the `0x142694` band, still ahead of the
+   *(Closed 2026-12-22 thread audit: read at pass 221 — record ranges/0x142671260-0x14269ebf0.md covers the 0x142694 band (26 in-record mentions; the pool-host/clock belt incl. FUN_1426949e0))*
    cursor);
 2. a **kind dispatcher** `(host, ushort kind_id)` — a switch over the
    family's ids; each arm runs the `func_0x000142dfc730()` guard check,

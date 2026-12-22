@@ -6,6 +6,7 @@ runtime is a single large service-oriented application: one global app object ow
 handle tables, and nearly every feature talks through an event bus. The read has followed
 that runtime from the bootstrap at `0x14053f6b0` to the hero-select UI at `0x140874660`
 and is still open.
+*(Closed 2026-12-22 thread audit: read completed at pass 276 — 2,228/2,228 chunks, 119,757/119,757 functions, .text 0x140001000–0x142f2c360 — CODE_MAP.md §B: "THE READ IS COMPLETE @276")*
 
 This page gives the shape and the recurring idioms. The per-tier detail is in the pass
 records linked below; [`ui-windows.md`](ui-windows.md) and [`hero-tier.md`](hero-tier.md)
@@ -174,15 +175,20 @@ read the weapon-loadout engine and the highlight-file format.)
   `state.json`'s totals: 23,415 files / 6,486,312 `size=` against 119,757 functions /
   42,864,695 B `.text`). The next range
   is chunks `0403`–`0410`, `.text` `0x140875440`–`0x1408a6750` (see `NEXT.txt`).
+  *(Closed 2026-12-22 thread audit: cursor reached 0x142f2c360 at pass 276; NEXT.txt records the terminal state, state.json.next_chunk = 2228 = the chunk count — CODE_MAP.md §B)*
 - **The protocol.** Command ids, event ids and message ids are catalogued, but the wire
   format is known only as "the bitstream". There is no plaintext schema.
+  *(Closed 2026-12-22 thread audit: the entity-view record half was decoded bit-exact — per-field bit-width ladder tables 0x143872ac0–0x143872ce0 with write-side twins; no global plaintext schema exists — pass-74 record ranges/0x140ca1f80-0x140cc20c0.md)*
 - **Obfuscated bodies.** Several large functions are read structurally only: the
   overlapping-instruction dispatchers, some window giants, and the anti-tamper bodies.
+  *(Closed 2026-12-22 thread audit: read complete at 276 — dispatchers, window giants and anti-tamper bodies all fell inside read chunks; the FNV-1a anti-tamper gates were catalogued at passes 63/64/75/79; the "structural-only" descriptions stand as written — CODE_MAP.md §B)*
 - **Undumped bodies.** `func_0x…` names have no decompiled body in this corpus. The
   registrar/decryptors, the render tier, the time/random helpers and the
   `0x140f49xxx`/`0x140f1exxx`/`0x140d2xxxx`/`0x140d5xxxx` families are in this class.
+  *(Still open 2026-12-22 thread audit: corpus-complete at 276 — func_0x… bodies were never decompiled into the corpus, so nothing further is readable from this repo; the class is permanent, e.g. recorder arms 0x14055dfe0/0x140595990)*
 - **Gaps.** The corpus is missing functions in places. `scripts/gap_report.py` is the
   authority; do not assume a gap is padding. The open holes are tracked in
+  *(Closed 2026-12-22 thread audit: zero un-accounted holes at 276 — the final pass's 26 gaps are IAT stub tables, 17 offcut + 9 hole, pdata_gaps.py-verified — CODE_MAP.md §C standing note)*
   `CODE_MAP.md` under "Open threads".
 
 ## Evidence

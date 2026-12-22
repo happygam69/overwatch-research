@@ -68,10 +68,14 @@ the net-view fingerprint the client checks against the server's.
 
 - the far-window helper band `0x140cc2…`–`0x140cf4…` that this tier's window hosts
   point into (the next passes' front);
+  *(Closed 2026-12-22 thread audit: read at passes 75–77 — pass-75 half-corrected T74-1 (the band's front is the net-message protocol tier, not entity-view helpers), the far-window helpers follow from FUN_140cf5ca0 — ranges/0x140cc2290-0x140cd2be0.md)*
 - the 0x84-stride sub-object family (`FUN_140cb0640`);
+*(Still open 2026-12-22 thread audit: T74-2 dormant — "0x84-stride rows — not sighted" (pass-76 record), never re-sighted through 276; crossref.py 0x140cb0640 now returns only the def chunk 0663 + FUN_140cc1f60 x1)*
 - whether the two checksum tables are one polynomial in two sizes;
+*(Closed 2026-12-22 thread audit: one polynomial, two identical copies — dumpva.py 0x14310fa40 128 and 0x143110360 128 are byte-identical 1024-B tables; entries 0x00000000/0x77073096/0xee0e612c = the standard reflected CRC-32 table, so the "CRC-16-class" guess is dead — T73-3/T74-3 resolved by query)*
 - the render-material band `0x142cb…` this tier consumes but whose bodies live far
   away (`FUN_142cbd1b0` and siblings).
+  *(Closed 2026-12-22 thread audit: the 0x142cb… band read at pass 263 as the Domino collision-material vocabulary — materialId rows, FUN_142cbae00 writes material ids into 0x100-B manifold rows — ranges/0x142ca4a20-0x142cca460.md)*
 
 The vtable band for this object family extends `0x14310ef40`–`0x143110858` (the
 `0x1431107e0..0x14311080c` block is the sixth Newton/rsqrt constant row catalogued),

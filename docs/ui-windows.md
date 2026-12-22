@@ -160,6 +160,7 @@ same list API.
 
 The settings-field GUID catalogue is still open (T43-3). The get/set family at
 `0x140912xxx`–`0x140916xxx` is the next region to read; pass 43 saw about 100 field GUIDs
+*(Closed 2026-12-22 thread audit: T43-3 closed at pass 47 — T44-1 CLOSED, the settings-field def belt 0x1409124b0–0x140917120 (~80 functions) with the decoded field-id set (0x6896/0x6161/0x4de8/0x540a/0xd0cc/0xe211/0x6346/0x65c9) and 8 error pages — ranges/0x1408f95e0-0x1409237a0.md)*
 consumer-side.
 
 **Kill feed and scoreboard.** `FUN_1408551d0` is the 35,000-B match-event/kill-feed screen.

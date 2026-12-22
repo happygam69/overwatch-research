@@ -160,12 +160,16 @@ rather than in an init function.
 
 - The **selector-byte table** behind `func_0x140c973e0` (T90-1) — eight getters, ~200
   in-range call sites, no definition in the corpus.
+  *(Closed 2026-12-22 thread audit: T90-1 answered on shape — crossref.py 140c973e0 = 10 chunks / 37 functions / 46 hits, a per-callsite selector getter used all over the UI/HUD/provider tiers, not a table with one owner — pass-91 record ranges/0x140ed4df0-0x140efa390.md)*
 - The nine-member **path-evaluator family** (`FUN_140ec5cc0` … `6020`, `FUN_140ecad00`,
   `FUN_140ecd440`) shares an 8-arm depth switch at `0x140ecb0e0` but its entry point is
   unnamed (T90-3).
+  *(Still open 2026-12-22 thread audit: T90-3 dormant — carried with no new evidence through the 2026-12-02 audit, never re-sighted to 276; the bodies are read, the entry point stays unnamed)*
 - The four sub-array families in `FUN_140ecdc80` (T90-4) and the `+0x31860` single-byte
   class tag (T90-7).
+  *(Closed 2026-12-22 thread audit: T90-4 answered — the four sub-arrays are four independent region/volume candidate families (box/sphere/cone/cylinder predicates by stride), not LOD levels — pass-91 record ranges/0x140ed4df0-0x140efa390.md. T90-7 left dormant, never re-sighted)*
 - The `+0x1e10` id→row map still has no writer (T89-2).
+*(Still open 2026-12-22 thread audit: T89-2 dormant — read side closed at pass 90, but no writer was sighted anywhere in the completed read; cheapest remaining query: crossref.py 18317a531d116c0c (the bucket-table builder) per the pass-89 record)*
 
 ## Evidence
 

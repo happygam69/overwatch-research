@@ -72,6 +72,7 @@ plaintext names "Pastel", "Paired", "Viridis", "Plasma", "Twilight",
 "Spectral" and "Greys" appear in the body — matplotlib's named colormap set,
 which is ImPlot's `AddColormap` catalogue. The plot API (axes, series, ticks)
 sits ahead of the cursor.
+*(Closed 2026-12-22 thread audit: read at pass 157 — the record names the ImPlot core among the pass's read belts (ranges/0x141dbeef0-0x141de50d0.md); CODE_MAP row 151–161: the Dear ImGui tier CLOSED at 155–157)*
 
 ## Why it is here
 

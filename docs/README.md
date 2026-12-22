@@ -26,6 +26,7 @@ evidence. They have no line budget because they are not part of the pass loop.
 6. [`recorder-tier.md`](recorder-tier.md) — the killcam/highlight video recorder
    control tier (`0x140b47d80`+, pass 64): create/poll/finalize, the job wrapper, the
    playlist arms, and the playback hook; the encoder device band is the open tail.
+   *(Closed 2026-12-22 thread audit: T64-1 — the encoder-band vtable is resolved: front = the allocator/dtor belt ({FUN_140548d00, FUN_140591300-330} repeating), +0x88..+0xb0 arms → FUN_1405959b0/14055dfe0/140595990/1405952f0/140595e90/14053a420 (0x14055dfe0/0x140595990 func_0x class — permanent undumped); crossref 142f840f8 = 4 chunks/5 functions/5 hits; the encode/mux verdicts stand as labelled inferences, not an open thread)*
 7. [`auth-tier.md`](auth-tier.md) — the Battle.net authentication tower
    (`0x140bc86f0`–`0x140bda720`, pass 67): one 0x768-byte object with a **33-state**
    machine, the per-state timeout table, the web session (headers, cookie, JSON DOM,
@@ -264,6 +265,7 @@ The engine-runtime stratum is still open; the registry machine, the
 STU/schema runtime, the Oodle LZ tier, the controller input tier, the
 jemalloc allocator tier, the Wwise plugin FX tier, and the libvpx codec
 belt are closed.
+*(Closed 2026-12-22 thread audit: the stratum closed — the read completed at pass 276; .text 0x140001000–0x142f2c360, 2,228/2,228 chunks, 119,757/119,757 functions — CODE_MAP.md §B)*
 [`libvpx-codec-tier.md`](libvpx-codec-tier.md) was added at pass 259, which ends at
 `0x142c0c4a0` in chunk `2095` (2,096 chunk indices, 111,530 functions,
 39,721,698 B of declared `size=`); the same pass closed the libvpx belt whole at
@@ -274,12 +276,14 @@ functions, 39,897,707 B of declared `size=`); the same pass closed the
 vendor-extension tier whole at `0x142c10d70` and opened the read's second
 libcurl instance there (easy/multi handles, cookies, DNS, HTTP, schannel
 SSPI TLS, SOCKS — belt open, ahead of the cursor).
+*(Closed 2026-12-22 thread audit: resolved at pass 261 — the libcurl #2 surface ends at 260's FUN_142c3c8f0; from 0x142c3ce20 on it is the STU row-container library — "no curl string, CURLOPT ladder, or SSPI call" in the 696 entries — ranges/0x142c3ce20-0x142c72410.md)*
 
 [`domino-physics-engine.md`](domino-physics-engine.md) was added at pass 265, which ends at
 `0x142d042b0` in chunk `2140` (2,141 chunk indices, 114,274 functions,
 40,642,243 B of declared `size=`); the same pass closed the cloth solver whole,
 named the "dm" engine "Domino" from its own warnings, and read the Delaunay tier
 and the dmHullBuilder whole in-range. The engine remains open ahead of the cursor.
+*(Closed 2026-12-22 thread audit: the Domino tier closed at pass 267 — "the Domino tier ENDS (manifold body #6 + the sweep front read; T-NEW-266a closes)" — ranges/0x142d23be0-0x142d50300.md)*
 
 ## When these pages are updated
 
