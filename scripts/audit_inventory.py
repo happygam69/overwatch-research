@@ -10,7 +10,9 @@ Read-only: verifies `inventory.jsonl` + `inventory_state.json` against the
 records in `ranges/`, their byte-identical copies in `ranges_groups/`, the
 group manifest, `index.json`, and the chunk files. The audit covers:
 
-  * JSONL parsing, closed schema/enums, sequential unique ids, sorted spans
+  * JSONL parsing, closed schema/enums, dense unique ids assigned once per
+    contributing group in address order (never reassigned; line number is not
+    the id because the file is address-sorted), sorted spans
   * occurrence record/group-copy/chunk existence and group-copy byte identity
   * every occurrence address token traceable to its record (literal, short
     form, or record .text coverage); zone/pass from the record itself
@@ -899,9 +901,60 @@ def audit_names(audit, ctx):
 # Entity validation
 # ---------------------------------------------------------------------------
 
+def audit_id_assignment(audit, ctx, entities):
+    """Check ids were allocated in address order per first-contributing group.
+
+    inventory.jsonl is address-sorted, while ids are assigned once at first
+    merge and never reassigned.  A later group's entities can therefore sit
+    before an earlier group's out-of-group anchor in file order, so line number
+    is not an id invariant.  The invariant that survives both rules: ids form a
+    dense 1..N sequence, and within each contributing group (in manifest order)
+    new entities take the next free numbers in address order.
+    """
+    if not ctx.manifest_loaded or not ctx.manifest_names:
+        return
+    if len({e.get('id') for e in entities}) != len(entities):
+        return  # duplicate ids already reported
+    manifest_index = {name: i for i, name in enumerate(ctx.manifest_names)}
+    members_by_group = collections.defaultdict(list)
+    for e in entities:
+        if not isinstance(e.get('id'), str) or not ID_RE.match(e['id']):
+            return  # malformed ids already reported; avoid cascades
+        idxs = []
+        for oi in e['occ_infos']:
+            rec = oi['record']
+            grp = ctx.record_group.get(rec) if isinstance(rec, str) else None
+            if grp in manifest_index:
+                idxs.append(manifest_index[grp])
+        if not idxs or e.get('start_key') is None:
+            return  # unattributed/malformed occurrence already reported
+        gname = ctx.manifest_names[min(idxs)]
+        members_by_group[gname].append(
+            (e['start_key'], e['line_no'], e['id'], e.get('name')))
+    next_num = 1
+    for gname in ctx.manifest_names:
+        members = members_by_group.get(gname)
+        if not members:
+            continue
+        for _start, line_no, rid, name in sorted(
+                members, key=lambda m: (m[0], m[1])):
+            expected = 'INV-%04d' % next_num
+            if rid != expected:
+                audit.error('%s (%r, inventory line %d): id %r != expected %r '
+                            'for its address-order slot within %s (ids are '
+                            'assigned once at first merge and never reassigned; '
+                            'file order is address-sorted, so line number is '
+                            'not the id)'
+                            % (rid, name, line_no, rid, expected, gname))
+            next_num += 1
+
+
 def audit_entities(audit, ctx, raw_rows):
     entities = []
     seen_names = set()
+    seen_ids = set()
+    id_numbers = []
+    all_ids_valid = True
     prev_sort = None
 
     for line_no, row in enumerate(raw_rows, 1):
@@ -922,10 +975,13 @@ def audit_entities(audit, ctx, raw_rows):
 
         if not isinstance(rid, str) or not ID_RE.match(rid):
             audit.error('%s: id must match INV-NNNN (got %r)' % (tag, rid))
-        expected_id = 'INV-%04d' % line_no
-        if rid != expected_id:
-            audit.error('%s: id is %r, expected %r (sequential unique ids in '
-                        'file order)' % (tag, rid, expected_id))
+            all_ids_valid = False
+        elif rid in seen_ids:
+            audit.error('%s: duplicate id %r' % (tag, rid))
+            all_ids_valid = False
+        else:
+            seen_ids.add(rid)
+            id_numbers.append(int(rid[4:]))
 
         name = row.get('name')
         if not isinstance(name, str) or not name.strip():
@@ -1174,8 +1230,26 @@ def audit_entities(audit, ctx, raw_rows):
         entities.append({
             'id': rid, 'name': name, 'kind': kind, 'confidence': confidence,
             'aliases': alias_list, 'row': row, 'occ_infos': occ_infos,
-            'parent': row.get('parent'),
+            'parent': row.get('parent'), 'line_no': line_no,
+            'start_key': start_span.sort_key if start_span else None,
         })
+
+    if all_ids_valid:
+        expected_numbers = list(range(1, len(raw_rows) + 1))
+        if sorted(id_numbers) != expected_numbers:
+            missing_nums = sorted(set(expected_numbers) - set(id_numbers))
+            extra_nums = sorted(set(id_numbers) - set(expected_numbers))
+            parts = []
+            if missing_nums:
+                parts.append('missing ' + ', '.join(
+                    'INV-%04d' % n for n in missing_nums))
+            if extra_nums:
+                parts.append('unexpected ' + ', '.join(
+                    'INV-%04d' % n for n in extra_nums))
+            audit.error('inventory.jsonl: ids are not the dense sequence '
+                        'INV-0001..INV-%04d (%s)'
+                        % (len(raw_rows), '; '.join(parts)))
+    audit_id_assignment(audit, ctx, entities)
 
     # Parent resolution and acyclicity (canonical names only).
     by_name = {e['name']: e for e in entities if e['name']}
@@ -1721,6 +1795,34 @@ def self_check():
     assert tok and err is None and tok.lo == 0x141c23430  # via FUN_ name
     tok, err = resolve_occurrence_token('0x14abcdef0', rec, 'start')
     assert tok is None and err
+
+    # Id allocation: a later group's entity may precede an earlier group's
+    # out-of-group anchor in address-sorted file order without changing ids.
+    class _IdCtx:
+        manifest_loaded = True
+        manifest_names = ['group_01', 'group_02']
+        record_group = {'ranges/a.md': 'group_01',
+                        'ranges/b.md': 'group_02'}
+
+    def _ent(rid, line_no, start_key, rec_rel):
+        return {'id': rid, 'name': rid, 'line_no': line_no,
+                'start_key': start_key,
+                'occ_infos': [{'record': rec_rel}]}
+
+    ok_ids = Audit()
+    audit_id_assignment(ok_ids, _IdCtx(), [
+        _ent('INV-0002', 1, 0x50, 'ranges/b.md'),
+        _ent('INV-0001', 2, 0x100, 'ranges/a.md'),
+        _ent('INV-0003', 3, 0x200, 'ranges/b.md'),
+    ])
+    assert not ok_ids.errors, ok_ids.errors
+    bad_ids = Audit()
+    audit_id_assignment(bad_ids, _IdCtx(), [
+        _ent('INV-0001', 1, 0x50, 'ranges/b.md'),
+        _ent('INV-0002', 2, 0x100, 'ranges/a.md'),
+        _ent('INV-0003', 3, 0x200, 'ranges/b.md'),
+    ])
+    assert bad_ids.errors
     print('check: OK')
     return 0
 

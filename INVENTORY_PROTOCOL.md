@@ -54,7 +54,9 @@ Every entity carries ≥1 occurrence; every occurrence carries:
 - `pass` — from the record's own `# Pass N` heading;
 - `record` — `ranges/<first>-<last>.md`, the historical record;
 - `group_copy` — `ranges_groups/group_NN/<first>-<last>.md` (byte-identical);
-- `zone` — the record's own zone id when it uses one, else `null`;
+- `zone` — the record's own zone id when the occurrence maps to one zone,
+  else `null` (pass-wide or multi-zone occurrences, data-side bands, and
+  records after pass 22 carry no Z-ids);
 - `address_span` — as the record itself writes it (en-dash forms, abbreviated
   short forms like `11ef90`, data-side bands like `0x143b77xx` allowed);
 - `chunks` — `chunk_NNNN.txt` ids the record ties to the construct (its own
@@ -75,6 +77,7 @@ Numbers in notes quote the record. The audit below enforces this mechanically.
  "first_pass":N,"parent":"…" (optional),"occurrences":[…]}
 ```
 
+- `id`: stable `INV-NNNN` assigned once at first merge (see IDs and merging).
 - `name`: canonical — reuse `CODE_MAP.md` / `docs/README.md` tier names for the
   same construct (e.g. "Startup type/object registry machine", "engine and
   runtime below the UI", "screen builder belt"); otherwise coin from the
@@ -126,10 +129,15 @@ into a dedicated, queryable side-file. The records remain the source of truth.
 
 ## IDs and merging
 
-- `INV-NNNN`: assigned once, in address order, at first merge; **never
-  reassigned**. Later groups append new entities with the next free number;
-  `inventory_state.json.name_to_id` is the continuity authority across
-  regenerations.
+- `INV-NNNN`: assigned once, in address order within the contributing group,
+  at first merge; **never reassigned**. Later groups append new entities with
+  the next free number; `inventory_state.json.name_to_id` is the continuity
+  authority across regenerations. Because `inventory.jsonl` stays
+  address-sorted, a later group's entities can precede an earlier group's
+  out-of-group anchor in file order, so **file line number is not the id**:
+  ids form the dense unique sequence INV-0001..INV-N once, and each group's
+  newly contributed entities occupy its next contiguous id block in address
+  order. Never renumber an existing entity to restore id==line order.
 - One construct = one entity. Constructs that continue across group boundaries
   are merged: the canonical system-level merges (registry machine 01→02,
   engine/runtime stratum 02→03) plus its sub-families (registration rows,
@@ -148,8 +156,11 @@ into a dedicated, queryable side-file. The records remain the source of truth.
 2. Merge: the merge pass (`inventory_state.json` records the merge table)
    deduplicates cross-group constructs, assigns ids, writes `inventory.jsonl`
    + `inventory_state.json`.
-3. Audit (must pass before delivery): every line parses; ids sequential and
-   unique; address-sorted; every `parent` resolves; every `record`/`group_copy`
+3. Audit (must pass before delivery): every line parses; ids are the dense
+   unique sequence INV-0001..INV-N (never reassigned; line number is not the
+   id because the file is address-sorted) with each group's new entities
+   taking its next id block in address order; address-sorted; every `parent`
+   resolves; every `record`/`group_copy`
    and every cited `chunk` exists; every occurrence's address tokens are
    traceable into the cited record (literal, abbreviated short form, or inside
    the record's own `.text` coverage); state counts match. Mis-cited
@@ -164,7 +175,7 @@ into a dedicated, queryable side-file. The records remain the source of truth.
 
 ## Coverage snapshot (this file's cut)
 
-group 01 is done (of 20) Next group: `group_02`
+groups 01–02 are done (of 20) Next group: `group_03`
 
 ## What the inventory is not
 
