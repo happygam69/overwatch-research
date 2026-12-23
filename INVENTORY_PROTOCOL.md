@@ -175,7 +175,7 @@ into a dedicated, queryable side-file. The records remain the source of truth.
 
 ## Coverage snapshot (this file's cut)
 
-groups 01–04 are done (of 20) Next group: `group_05`
+groups 01–05 are done (of 20) Next group: `group_06`
 
 ## What the inventory is not
 
