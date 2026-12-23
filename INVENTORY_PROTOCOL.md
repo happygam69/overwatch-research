@@ -13,8 +13,11 @@ unchanged — on any conflict the record wins and the inventory is corrected.
 | file | role |
 |---|---|
 | `inventory.jsonl` | one JSON object per entity (schema below), sorted by first `.text` address |
-| `inventory_state.json` | machine ledger: counts, per-group stats, merge log, coverage, the stable `name->id` map, next group |
-| `INVENTORY_PROTOCOL.md` | this file — the rules for producing the two above |
+| `inventory_state.json` | machine ledger: counts, per-group stats, merge log, coverage, the stable `name->id` map, names-index metadata, next group |
+| `inventory_names.tsv` | queryable side-index of the decoded pool names in the records' post-hoc string inventories (schema below) |
+| `scripts/inventory_names.py` | generator/query tool for `inventory_names.tsv` (records read-only; `--write`, `--check`, `--find`, `--record`, `--kind`, `--section`, `--addr`, `--band`) |
+| `scripts/audit_inventory.py` | read-only audit of `inventory.jsonl`, `inventory_state.json` and `inventory_names.tsv` against the records and manifest |
+| `INVENTORY_PROTOCOL.md` | this file — the rules for producing the files above |
 
 Sources read (never written): `ranges_groups/group_NN/*.md` (byte-identical
 copies of `ranges/*.md`, verified per group; `ranges_groups/manifest.json`
@@ -81,6 +84,46 @@ Numbers in notes quote the record. The audit below enforces this mechanically.
   sort keys only.
 - `parent`: optional canonical name of the containing system/subsystem.
 
+## Names index (`inventory_names.tsv`)
+
+The historical records append a `## Post-hoc string inventory` appendix listing
+the decoded string pool pages their chunks reference. Its decoded pool names
+(`STUAnim*`, `STUConfigVar*`, `STUCriteria*`, class/owner/field annotations,
+decoded text, hash-only placeholders) are the richest discovery signal in the
+early records; the names index elevates them out of occurrence-note paraphrase
+into a dedicated, queryable side-file. The records remain the source of truth.
+
+- **Scope**: every `ranges/*.md` carrying `## Post-hoc string inventory`
+  (currently 36 records: passes 1–37, groups 01–03). This coverage is
+  independent of entity-group completion; rerunning the generator picks up any
+  record with an appendix.
+- **Rows**: one row per named pool page in its three `Pool pages` subsections:
+  - `section=decoded`, `kind=text` — the decoded-text list, `name` = the
+    record's quoted text with enclosing quotes stripped;
+  - `section=annotation`, `kind=class|field|owner` (or `enumtype|enumval|other`
+    where a record uses them) — the owner/field annotations;
+  - `section=unknown`, same annotation kinds — hash-only `Unknown` pages whose
+    names are synthetic placeholders (`STU_<hash>`, `field_<hash>`,
+    `hash_<hash>`).
+  Unnamed `(no annotation)` rows and the `.rdata` plaintext / inline-literal
+  sections stay in the record and are not rows of the names index.
+- **Format**: UTF-8 TSV, header `# addr\tkind\tsection\tname\trecord\tpass`,
+  sorted by address, then record, section, kind, name. `addr` is canonical
+  lowercase `0x` hex; `record` is `ranges/<first>-<last>.md`; `pass` is the
+  record's pass number (the heading-less consolidated pass resolves to 3).
+  Fields use backslash escaping for `\`, tab, CR/LF and control bytes (the
+  `strings_index.tsv` convention).
+- **Query/rebuild**: `python scripts/inventory_names.py --write` regenerates
+  the file from the records; `--find REGEX`, `--record SUBSTR`, `--kind`,
+  `--section`, `--addr` and `--band START END` query it; `--check` compares it
+  byte-for-byte with the records. `scripts/audit_inventory.py` independently
+  verifies every row against the records (header, enums, order, duplicates,
+  exact completeness) and checks `inventory_state.json.names_index` counts.
+- **Joining to entities**: the index is keyed by record/address, not entity;
+  join to `inventory.jsonl` occurrences by `record` (and `pass`) to reach the
+  entities that cite that record. Occurrence notes may keep a short summary,
+  but the side-file is the complete queryable set.
+
 ## IDs and merging
 
 - `INV-NNNN`: assigned once, in address order, at first merge; **never
@@ -115,24 +158,13 @@ Numbers in notes quote the record. The audit below enforces this mechanically.
    clipped to that record's coverage with a continuation occurrence added.
 4. Historical records, `CODE_MAP.md`, `SYNTHESIS.md`, `docs/`, `state.json`
    are **never** modified by the inventory loop. The patch adds exactly
-   `inventory.jsonl`, `inventory_state.json`, `INVENTORY_PROTOCOL.md`.
+   `inventory.jsonl`, `inventory_state.json`, `inventory_names.tsv`,
+   `INVENTORY_PROTOCOL.md`, `scripts/inventory_names.py` and
+   `scripts/audit_inventory.py`.
 
 ## Coverage snapshot (this file's cut)
 
-groups 01–07 done (of 20); 114 of 275 records; `.text` 0x140001000–0x14140e3b0
-(≈ the registry machine whole + the engine/runtime stratum through the
-settings/menu/social, provider-belt, recorder/auth/entity-view, and
-widget-attach/marker tiers, the ProTelemetry/Bleep protobuf tier whole (65
-message classes / 44 `.pb.cc` units), the replay (`.owreplay`) `'prp'` v11
-container tier, and the generated data-schema (STU) descriptor tier's first
-two waves — the registrar API and cascades, the enum builder, the type-object
-system, the reflection walker / default-ctor belt, both container libraries,
-the generated class-vtable library, and the content generations through the
-map/ruleset/unlock flat records); 968 entities (36+73+103+330+247+225+56
-contributed, 102 merged away across 81 merge groups), 2,006 occurrences;
-kinds: 9 systems, 220 subsystems, 274 components, 5 libraries, 140
-implementation families, 320 constructs; confidence: 919 evidence / 40 mixed /
-9 inference. Next group: `group_08` (`inventory_state.json.next_group`).
+group 01 is done (of 20) Next group: `group_02`
 
 ## What the inventory is not
 

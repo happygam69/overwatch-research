@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "generated": "2026-12-23",
+  "inventory_file": "inventory.jsonl",
+  "protocol": "INVENTORY_PROTOCOL.md",
+  "source_group": "ranges_groups/group_01 (byte-identical copies of ranges/*.md; verified)",
+  "counts": {
+    "entities": 29,
+    "occurrences": 136,
+    "by_kind": {
+      "implementation_family": 16,
+      "component": 2,
+      "construct": 8,
+      "subsystem": 2,
+      "system": 1
+    },
+    "by_confidence": {
+      "mixed": 1,
+      "evidence": 28
+    }
+  },
+  "names_index": {
+    "file": "inventory_names.tsv",
+    "generator": "scripts/inventory_names.py",
+    "records": 36,
+    "rows": 12392,
+    "by_section": {
+      "annotation": 1390,
+      "decoded": 1758,
+      "unknown": 9244
+    },
+    "by_kind": {
+      "class": 7946,
+      "field": 2538,
+      "other": 13,
+      "owner": 137,
+      "text": 1758
+    }
+  },
+  "groups": {
+    "group_01": {
+      "status": "done",
+      "records": 17,
+      "record_files": [
+        "ranges/0x140001000-0x1400c2ed0.md",
+        "ranges/0x1400c2f90-0x14010bf30.md",
+        "ranges/0x14010c120-0x14012bcd0.md",
+        "ranges/0x14012bee0-0x140156840.md",
+        "ranges/0x140156950-0x140175867.md",
+        "ranges/0x140175ab0-0x14019d080.md",
+        "ranges/0x14019d180-0x1401d265d.md",
+        "ranges/0x1401d2660-0x1401ef8e0.md",
+        "ranges/0x1401efa00-0x1402039cd.md",
+        "ranges/0x1402039d0-0x1402169b5.md",
+        "ranges/0x140217cf0-0x14024f2ad.md",
+        "ranges/0x14024f2c0-0x14026204e.md",
+        "ranges/0x140262050-0x140275350.md",
+        "ranges/0x140275450-0x140298b11.md",
+        "ranges/0x140298b20-0x1402c16e0.md",
+        "ranges/0x1402c17e0-0x1402e9f70.md",
+        "ranges/0x1402ea070-0x1403220c0.md"
+      ],
+      "text": {
+        "start": "0x140001000",
+        "end": "0x1403220c0"
+      },
+      "chunks": {
+        "first": "chunk_0000.txt",
+        "last": "chunk_0141.txt"
+      },
+      "passes": "1-17 (record 3 is the consolidated pass; 13/14/15 are re-reads)",
+      "entities_contributed": 29,
+      "occurrences": 136
+    }
+  },
+  "merges": [],
+  "merge_note": "No merges: group_01 is the first group, so every entity is new. Cross-group families pre-declared in INVENTORY_PROTOCOL.md (the registry machine and its sub-families: registration rows, builders, wrappers, sorted-inserts, {id,hash} rows, nested-atexit singletons, two-buffer helpers, pre-step bands, CompilerIDFilter shells, output bands, static-root band, the 181-B template, the XOR name-page mechanism; plus the engine/runtime stratum families) merge as later groups contribute occurrences.",
+  "name_to_id": {
+    "DEFLATE (zlib-format) inflate implementation family": "INV-0001",
+    "NVAPI stub layer": "INV-0002",
+    "Win32 API import indirection table": "INV-0003",
+    "NVAPI entry-point wrapper family": "INV-0004",
+    "NVIDIA driver-redirection LoadLibrary shim": "INV-0005",
+    "CRT/C++ static-initialisation sea": "INV-0006",
+    "XOR-40 crypto-object registration family": "INV-0007",
+    "MSVC locale-facet static constructor family": "INV-0008",
+    "Event-registration row family (58-B)": "INV-0009",
+    "XOR name-page mechanism": "INV-0010",
+    "Obfuscated 64-bit constant seeder pair": "INV-0011",
+    "Named-object static constructor family": "INV-0012",
+    "181-B descriptor template": "INV-0013",
+    "12x37-B _onexit registration table": "INV-0014",
+    "Startup type/object registry machine": "INV-0015",
+    "Registration rows": "INV-0016",
+    "{id,hash} rows": "INV-0017",
+    "Builders": "INV-0018",
+    "Sorted-insert builders": "INV-0019",
+    "Nested-atexit type-singleton accessors": "INV-0020",
+    "Pre-step bands (field-type constructors and registry accessors)": "INV-0021",
+    "Two-buffer helpers": "INV-0022",
+    "Schema-tier STU class-name vocabulary": "INV-0023",
+    "CompilerIDFilter shells": "INV-0024",
+    "Registration callback sextets and parallel index bands": "INV-0025",
+    "Copy wrappers": "INV-0026",
+    "CRT init-thunk tables (registry-list push)": "INV-0027",
+    "Generated data-schema (STU) descriptor tier": "INV-0028",
+    "Identified CRT primitives": "INV-0029"
+  },
+  "next_group": "group_02",
+  "coverage": {
+    "records_done": 17,
+    "records_total": 275,
+    "text": {
+      "start": "0x140001000",
+      "end": "0x1403220c0"
+    },
+    "note": "group_01 = passes 1-17 of the registry-machine era (0x1400fbcb0-0x14054ea50 whole, closed at pass 27 per docs/registry-machine.md)."
+  },
+  "notes": [
+    "Pass numbering: ranges/0x14010c120-0x14012bcd0.md carries the heading 'Consolidated pass' (it replaces three interim records); it is ledger pass 3 — chunks 0023-0029 between pass 2 (0014-0022) and pass 4 (0030-0037).",
+    "Confidence roll-up: an entity is 'mixed' when the family/shape is measured (evidence) but the record labels the construct's vendor or semantic identity as an inference (e.g. INV-0001's ISA-L attribution); occurrence status is carried from the record's own labelling.",
+    "Corrections applied from later re-reads/thread audits are quoted inside occurrence notes (pass-14/15 re-reads supersede the older 'lookup table' and 'shutdown table' labels; the 2026-12-22 thread audit closes the CompilerIDFilter payload and FUN_140f80f80 questions).",
+    "Entities whose code lives outside group_01's .text (the identified CRT primitives at 0x141c2343x-0x1426c...) are anchored at the addresses the records write; they will merge into the UCRT-belt entities when later groups reach 0x1426c5620.",
+    "No historical record, CODE_MAP.md, SYNTHESIS.md, docs/ or state.json was modified; the working tree adds inventory.jsonl, inventory_state.json, inventory_names.tsv and their generator/audit scripts (scripts/inventory_names.py, scripts/audit_inventory.py).",
+    "Names index: inventory_names.tsv preserves every named pool page from the records' post-hoc string inventories (36 records, 12,392 rows: 1,758 decoded text, 1,390 owner/field annotations, 9,244 hash-only placeholders) with address/kind/section/name/record/pass; rebuild with scripts/inventory_names.py --write, query with --find/--record/--kind/--section/--addr/--band."
+  ]
+}
