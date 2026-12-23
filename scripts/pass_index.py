@@ -82,6 +82,13 @@ def check():
                                        {1152: [(0x1418f4f71, 'FUN_x', 2)]},
                                        [(1152, 0x1418f4f70, 'FUN_1418f4f70')])
     assert r['def'] == [1152] and r['other_count'] == 1 and len(r['others']) == 1
+    assert pass_measure.zone_id('0x1418f4f70') == 'z0x1418f4f70'
+    assert pass_measure.zone_lines({'runs': [
+        ['0x10', '0x20', 'other', 2],
+        ['0x30', '0x40', 'other', 3],
+        ['0x50', '0x60', 'reg', 1]]}) == [
+            '  id=z0x30  0x30-0x40  other x3',
+            '  id=z0x50  0x50-0x60  reg x1']
     assert fam_scan.scan(0, -1)['n_calls'] == 0
     assert vt_census.num('0x20') == 32 and vt_census.store_offset('puVar1[3]') == 0x18
     print('check: OK')

@@ -131,7 +131,7 @@
 - **Fabrications**: never add `0x826eb8xx`-class constants or offcut-call addresses to a band table (ledgers 20/66/67/87); `func_0x…` = code ahead of the cursor or no body — never "missing"; `PTR_tls_callback_0_` = a Ghidra artefact; `STU_<HEX>` = an own-hash spelled out, carrying no information.
 - **Schema tier** (95–129): a 180–390-B `TLS-guard → vt store → atexit → 1421c7880` body is a **type-singleton accessor** (may be two-stage); `c2d70`'s 1st arg is a per-TU **scratch slot**; every row-type builder's 1st arg = **element/struct size**, 4th = owner hash; `d4f70`'s 6th arg = **count**, 8th = **width|flags** (`0/1/2/4/8` counts, `0x10/0x20/0x40` flags); enum ordinals are **not injective**; `roots:` prints **row bases**; parents/roots can live in **any BSS band incl. past `0x14400000`**; a container library may be **out-of-line**; `&DAT_142f7aa00` = the null type-object sentinel; the `0xc88…` two-qword tags are **FNV-1a-64 name digests** (generator `FUN_1418d46c0`).
 - **Strings**: `strscan` under-reports mixed XOR-8 catalogues and shows schema pages as `'Unknown'` — always pair with `strindex.py` (per-pass ratios live in the records).
-- **Claims**: every fact is evidence or labelled inference; zone boundaries get an address; a `corpus max: NEW` line is a claim until `max refs:` shows no second namer (ledger 48).
+- **Claims**: every fact is evidence or labelled inference; zone boundaries get an address and a stable measure id (`id=z<start-addr>` in `zones:`; cite the id, not an ordinal); a `corpus max: NEW` line is a claim until `max refs:` shows no second namer (ledger 48).
 ## Open threads
 ### A. Far-band watch list — targets in unread chunks; closure = the cursor reaches them
 | thread | target (chunk) | subject |

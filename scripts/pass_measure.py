@@ -13,6 +13,11 @@ those facts as one object plus a `digest` (16 hex) a record may cite instead of 
 block; the digest covers the range facts only, so it does not move when state.json's
 `max_text` does (`corpus_max` is printed alongside but excluded from the hash).
 
+Every printed `zones:` row starts with `id=z<start-address>` (e.g.
+`id=z0x14158f4c0`): a stable, globally unique zone id derived from the run's first
+entry address, independent of narrative numbering and the display filter. `facts()`,
+`--json` and the digest are unchanged; the same id is `'z' + runs[i][0]`.
+
 The block's `largest (text):` / `corpus max:` lines rank functions by the declared `(NNNN B)`
 decompiled-text size and compare the range's biggest against the corpus maximum kept in
 state.json (`--maxscan` seeds/refreshes it; `--init` wipes it, so re-run `--maxscan` after
@@ -304,6 +309,18 @@ def census(counter, top=10, fmt=str):
     return ' '.join('%s x%d' % (fmt(k), v) for k, v in counter.most_common(top))
 
 
+def zone_id(a0):
+    """Stable zone id: 'z' + the zone's first entry address (never a row ordinal)."""
+    return 'z' + a0
+
+
+def zone_lines(m):
+    """Formatted `zones:` rows: stable id, range, class and count of each printed run."""
+    return ['  id=%s  %s-%s  %s x%d' % (zone_id(a0), a0, a1, cls, cnt)
+            for a0, a1, cls, cnt in m['runs']
+            if cnt >= 3 or cls in ('reg', 'record')]
+
+
 def fmt_out(m, corpus=None):
     L = []
     A = L.append
@@ -348,9 +365,7 @@ def fmt_out(m, corpus=None):
           % (min(m['ctxt'])[4:], max(m['ctxt'])[4:], len(m['ctxt'])))
     A('top call targets: %s' % census(m['targets'], 12))
     A('zones:')
-    for a0, a1, cls, cnt in m['runs']:
-        if cnt >= 3 or cls in ('reg', 'record'):
-            A('  %s-%s  %s x%d' % (a0, a1, cls, cnt))
+    L.extend(zone_lines(m))
     return '\n'.join(L)
 
 

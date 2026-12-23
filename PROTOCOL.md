@@ -60,7 +60,11 @@ quoted, never hand-grepped (ledgers 37/38/47/48). The `max refs:` line is the st
 corpus-wide crossref of the range max. `--json` prints those facts as one canonical object
 plus a 16-hex `digest` over the range facts only (`corpus_max` is printed but not hashed, so
 the digest survives a later `--maxscan`), so a record can cite the digest instead of pasting
-the block. Read-only; `--json` cannot be combined with `--update`/`--init`.
+the block. Every printed `zones:` row starts with `id=z<start-address>` (e.g.
+`id=z0x14158f4c0`), a stable id derived from that zone's first entry address; cite it
+instead of a bare ordinal. `facts()`/`--json` are unchanged (same id = `z` +
+`runs[i][0]`), so the digest still verifies. Read-only; `--json` cannot be combined
+with `--update`/`--init`.
 `scripts/crossref.py <symbol>` → corpus-wide cross-reference: the defining entry, every
 function that mentions the symbol with its chunk and hit count, and the compact chunk list;
 a short bare hex run (`143b94`) matches as a prefix, so a band is one query. This is the
@@ -172,7 +176,9 @@ it in `docs/README.md`. The findings pages are not part of the `CODE_MAP.md` lin
 - Every claimed fact is either **evidence** (visible in the text / measured) or
   **inference** (shape-based guess). Label inferences inline; never build a later
   pass on an unlabelled inference.
-- Zone boundaries get an address. If a zone starts at `0x1400ff620`, say so.
+- Zone boundaries get an address. If a zone starts at `0x1400ff620`, say so; cite a
+  zone by its stable measure id (`z<start-address>`, printed as `id=...` in `zones:`),
+  not a bare ordinal, since narrative numbering can differ between records.
 - Numbers must be reproducible: either quoted from `scripts/pass_measure.py` output or
   from `index.json`/`state.json`. Records may cite only scripts that exist in the repo,
   and must quote their output rather than paraphrase. No hand-computed cumulative
