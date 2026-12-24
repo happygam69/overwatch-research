@@ -3,22 +3,22 @@
  "generated": "2026-12-24",
  "inventory_file": "inventory.jsonl",
  "protocol": "INVENTORY_PROTOCOL.md",
- "source_group": "ranges_groups/group_01 + ranges_groups/group_02 + ranges_groups/group_03 + ranges_groups/group_04 + ranges_groups/group_05 + ranges_groups/group_06 + ranges_groups/group_08 (byte-identical copies of ranges/*.md; verified)",
+ "source_group": "ranges_groups/group_01 + ranges_groups/group_02 + ranges_groups/group_03 + ranges_groups/group_04 + ranges_groups/group_05 + ranges_groups/group_06 + ranges_groups/group_08 + ranges_groups/group_09 (byte-identical copies of ranges/*.md; verified)",
  "counts": {
-  "entities": 422,
-  "occurrences": 1502,
+  "entities": 446,
+  "occurrences": 1623,
   "by_kind": {
-   "implementation_family": 40,
-   "component": 237,
-   "construct": 131,
-   "subsystem": 9,
-   "system": 2,
-   "library": 3
+   "component": 252,
+   "construct": 136,
+   "implementation_family": 41,
+   "library": 3,
+   "subsystem": 12,
+   "system": 2
   },
   "by_confidence": {
-   "mixed": 9,
-   "evidence": 411,
-   "inference": 2
+   "evidence": 435,
+   "inference": 2,
+   "mixed": 9
   }
  },
  "names_index": {
@@ -309,10 +309,41 @@
    "passes": "116-135 (20 records, all after pass 22 -- no post-hoc appendix; every record read line by line per its method section; the per-pass census/flag-family scripts pass120_census.py, pass121_census.py and fam_1086_1093.py..fam_1142_1149.py are saved in-repo)",
    "entities_contributed": 21,
    "occurrences": 150
+  },
+  "group_09": {
+   "status": "done",
+   "records": 14,
+   "record_files": [
+    "ranges/0x1418df4c0-0x141920bd0.md",
+    "ranges/0x141920ca0-0x14194ebe0.md",
+    "ranges/0x14194ff80-0x1419861d0.md",
+    "ranges/0x141987190-0x1419beae0.md",
+    "ranges/0x1419becd0-0x1419ede40.md",
+    "ranges/0x1419ee580-0x141a1c6c0.md",
+    "ranges/0x141a1c810-0x141a50c70.md",
+    "ranges/0x141a51120-0x141a86e20.md",
+    "ranges/0x141a873e0-0x141ab1180.md",
+    "ranges/0x141ab2520-0x141adf090.md",
+    "ranges/0x141adf950-0x141b0c520.md",
+    "ranges/0x141b0caa0-0x141b37970.md",
+    "ranges/0x141b37e10-0x141b65690.md",
+    "ranges/0x141b66060-0x141b8dcb0.md"
+   ],
+   "text": {
+    "start": "0x1418df4c0",
+    "end": "0x141b8dcb0"
+   },
+   "chunks": {
+    "first": "chunk_1150.txt",
+    "last": "chunk_1261.txt"
+   },
+   "passes": "136-149 (14 records, all after pass 22 -- no post-hoc appendix; every record read line by line per its method section; pass 146 is a merged record combining the committed and the independent cross-checked reading of one pass_index.py 1229 1236 run; the per-pass roster scripts pass141_roster.py, pass142_roster.py, pass141_write_record.py and fam_1150_1157.py are saved in-repo)",
+   "entities_contributed": 24,
+   "occurrences": 121
   }
  },
  "merges": [],
- "merge_note": "No entity-entity merges in group_08: every cross-group construct sighted in passes 116-135 was absorbed as new occurrences into the existing entities (11 of them: the schema-tier umbrella INV-0028 with one occurrence per record; the container library INV-0394 with 12; the class shells INV-0395 with 7; the walker/adapter belt INV-0396 with 12; the enum family INV-0397 with 11; the interner pairs INV-0398 with 1; the registrar API INV-0399 with 11; the object model INV-0401 with 10; the XOR name-page mechanism INV-0010, the class-name vocabulary INV-0023 and hash family C INV-0075 with 2/2/1). Kept separate on purpose: the statescript node class library, the two-bitset widget family, the view-model wrapper belt, the dirty-bit protocol, the optional-box API, the decode-walker twins, the IsKindOf helpers, the nesting/uniform-array/schema-reuse/byte-stride grammars, the default-apply, the adapter sentinel keys and the four content schemas are the tier's later-generation halves and newly named belts, not merges of the group_01-07 sub-families; the view-model scene-graph dirty-bit protocol (new INV-0412) is not merged into the pass-30 engine-runtime dirty-bit propagation API (INV-0085 -- different tier and mechanism: the parent-chain/slot-bit invalidation of the schema-tier view-model vs the engine runtime's set/clear API). Group_08 contributes 21 new constructs (INV-0402..INV-0422, address order: the STULogicalButton enum 0x141413580, the STUMapType enum 0x141452200, the IsKindOf helpers 0x14146fa60, the in-band record nesting 0x1414a51e0, the decode-walker twins 0x1414bc270, the optional-box API 0x1414de020, the two-bitset widget family 0x1414de5a0, the uniform-array grammar 0x1414ebdf0, the STURagdollMode enum 0x14155a270, the view-model wrapper belt 0x141573f00, the dirty-bit protocol 0x1415743f0, the default-apply 0x141624ab0, the STURankedTier enum 0x141635f20, the adapter sentinel keys 0x14165c5e0, the Wwise sound-bank schema 0x14167eea0, the statistics schema 0x14168f540, the statescript graph schema 0x1416a6690, the statescript class library 0x1416a9460, the schema-reuse ladders 0x1416bc830, the weapon/trace schema 0x141890090, the byte-stride runs 0x141893320); the staging part inventory_parts/group_08.jsonl carries the 21 new entity lines plus 11 continue-lines.",
+ "merge_note": "No entity-entity merges in group_09: every cross-group construct sighted in passes 136-149 was absorbed as new occurrences into the existing entities (29 of them, 70 occurrences; the widest: INV-0399 with 8 -- the schema-API band consumed as owner-getters, scalar/string readers, writer API, error-token generator and type getter; INV-0010 with 8 -- the XOR-8 page bands from the purchase-set names through the player-account P*/m_* vocabulary to the Recast stage names; INV-0028 with 2 closing the 95-137 belt; INV-0046/INV-0013/INV-0389 with 3 each). Kept separate on purpose: the 24 new constructs are the records' own named subsystems and grammars -- the m_source/unlock belt and its filter grammar, the voice schema, teConfigVarValue, AnimGameData, the keyed-set delta-sync engine with its journal/checksum/cascade/account-schema/PUnitTest children, the sweep/navigation tier with the Recast-shaped navmesh pipeline, the model/asset content tier, the animation runtime tier with its three VMs and the FourCC model-chunk format, the video/graphics settings-apply tier, the CRC-64 T-table hash, the SSO string kit, the 0x142388xxx serializer API and the _DAT_144188200 memory-manager singleton; the teConfigVarValue system is not the cvar registrar INV-0073 (a tagged-union value system with its own pools and bitstream), the checksum machine is not INV-0071 (a content-hash kit over the 0x142693xxx bodies), the change journal is not the gameplay event bus INV-0104 (per-field scoped journal entries with history-key subscriptions), the 0x142388xxx serializer API is not INV-0071 (the record's 'T95-8/T32 serializer region', a separate far band), the video/graphics settings-apply tier is not INV-0248/INV-0249 ('the pass-49 video-settings state machine's grammar in a new tier'), the voice schema is not the Wwise sound-bank schema INV-0416, the CRC-64 T-table hash is not INV-0253, and the player-account P*/m_* wire vocabulary is not the STU class-name vocabulary INV-0023. Group_09 contributes 24 new constructs (INV-0423..INV-0446, address order: the m_source/unlock belt 0x1418e8550, the m_sourceTeam filter 0x1418f8440, the voice schema 0x14192aee0, teConfigVarValue 0x14193d100, AnimGameData 0x141944120, the delta-sync engine 0x14194ff80, the change journal 0x1419c8340, the apply cascade 0x1419ce6d0, the checksum machine 0x141a00610, the player-account schema 0x141a8f680, the PUnitTest document 0x141ac0320, the sweep/nav tier 0x141ad8540, the navmesh pipeline 0x141af6a90, the model/asset content tier 0x141b18d30, the animation runtime tier 0x141b1e2d0, the video/graphics settings-apply tier 0x141b29e30, the CRC-64 T-table hash 0x141b3e090, the blend-condition VM 0x141b55840, the FourCC model-chunk format 0x141b5df70, the keyframe event VM 0x141b6b2d0, the SIMD pose kernel 0x141b6d910, the SSO string kit 0x141bb8d40, the serializer API 0x142388a30, the memory-manager singleton 0x144188200); the staging part inventory_parts/group_09.jsonl carries the 24 new entity lines plus 29 continue-lines.",
  "name_to_id": {
   "DEFLATE (zlib-format) inflate implementation family": "INV-0001",
   "NVAPI stub layer": "INV-0002",
@@ -735,17 +766,41 @@
   "Statescript node class library (base-ctor stubs, factory twins, vtable generations)": "INV-0419",
   "STU schema-reuse ladders (one row-hash schema across owners)": "INV-0420",
   "Weapon/projectile/trace schema records": "INV-0421",
-  "STU byte-stride field runs (d4f30 one-byte row tails)": "INV-0422"
+  "STU byte-stride field runs (d4f30 one-byte row tails)": "INV-0422",
+  "m_source/unlock cosmetics-economy schema belt": "INV-0423",
+  "m_sourceTeam string-filter grammar (CAO/AO/BW/SR six-literal table)": "INV-0424",
+  "Voice-line/voice-set playback schema (STUVoiceLine/VoiceSet/VoiceCategory/Stimulus)": "INV-0425",
+  "teConfigVarValue tagged-union config-value system": "INV-0426",
+  "AnimGameData animation state machine and pose blender": "INV-0427",
+  "Keyed-set delta-sync engine (server-to-client state replication)": "INV-0428",
+  "Change journal and history-key subscription protocol": "INV-0429",
+  "Apply/teardown cascade (vt+0xb0 activation pass over the client-state document)": "INV-0430",
+  "Set-version checksum machine (content-hash set versioning)": "INV-0431",
+  "Player-account persistence schema (P* owner rows, m_* field vocabulary)": "INV-0432",
+  "PUnitTest self-test document (delta-sync engine self-test)": "INV-0433",
+  "Sweep/navigation and pathfinding tier (world tables, SIMD sweeps, A*/Dijkstra)": "INV-0434",
+  "Recast-shaped navmesh build pipeline (10-phase budget-limited state machine)": "INV-0435",
+  "Model/asset content-addressing and materialisation tier": "INV-0436",
+  "Animation runtime tier (anim.* cvars, skeleton-pose machinery, blend/pose-math belt)": "INV-0437",
+  "Video/graphics settings-apply tier (quality presets, GPU auto-config, revert packs)": "INV-0438",
+  "CRC-64 T-table content hash (0x14328d4b0, 256-entry)": "INV-0439",
+  "Blend-condition bytecode VM (callback-driven condition evaluator)": "INV-0440",
+  "FourCC model-chunk container format (LCDM/MRCM/MSKL/MOCL/MESD/HTLC/MSTU/CRAF/FSTY)": "INV-0441",
+  "Keyframe event-stream VM (28-opcode)": "INV-0442",
+  "SIMD float-array pose kernel (15-op masked/scalar library)": "INV-0443",
+  "0x20-B SSO string kit (T105-6 string ctor and concat/copy trio)": "INV-0444",
+  "Byte-oriented serializer API (0x142388xxx band)": "INV-0445",
+  "Process-wide memory-manager singleton (_DAT_144188200)": "INV-0446"
  },
- "next_group": "group_09",
+ "next_group": "group_10",
  "coverage": {
-  "records_done": 134,
+  "records_done": 148,
   "records_total": 275,
   "text": {
    "start": "0x140001000",
-   "end": "0x1418ddba0"
+   "end": "0x141b8dcb0"
   },
-  "note": "group_01 = passes 1-17 of the registry-machine era; group_02 = passes 18-31 (the registry tail plus the engine-runtime stratum head); group_03 = passes 32-42 (the gameplay/presentation/replay/social/store strata); group_04 = passes 43-61 (the UI screen tier, hero-record engine, settings/backend, store, cosmetic/aim/roster tiers, markers, script DSL, voice client, view/camera engine and the HUD/UI data-provider belt head); group_05 = passes 62-77: the provider belt completion, the recorder control tier, the social/menu stratum, the Battle.net authentication tower, the Jam session client + Bleep JSON-Schema engine + record-store/trie tier, the AI avoidance-goal and CFPS capture belts, the entity-view runtime tier, the net-message protocol tier, the movement/pose runtime and the query/panel-binding tier; group_06 = passes 78-95: the LOS/vision consumer front and the world-query BVH engine, the hero-entity client animation/pose-graph tier and the collision-shape runtime, the entity-view world-pose service tier, the entity-front/world-anchor stratum (weapon/fire front, angular-interval visibility compiler, per-target scorer, projectile-set service belt, entity-arena/inspect stratum and the FourCC-tagged DOM-value bitstream codec), the radial-placement engine, the widget-side DOM provider belt, the DOM template cache, the widget attach/emit engine + animation-blend family, the in-world overhead-marker widget tier with its solver belt, the client-object accessor/visibility belt and the attach/spawn state machine, the object-cache/handle tier, the entity-view movement/collision runtime, the AABB interval BVH + widget element-list machinery + trail/beam emitter tier, and the ProTelemetry/Bleep protobuf message tier (opens; mid-catalogue at the group boundary).; group_07 = passes 94-115: the ProTelemetry/Bleep protobuf tier closes whole (65 classes / 44 units) with its pb 2.6.1 runtime surface quoted, the replay (.owreplay) 'prp' v11 container + playback engine opens and closes, and the STU generated-schema tier runs from its opening registrar flood through eight generations to the hero/skin view-model band (registrar API located forward at 0x1421c1ca0-0x1421d88c0; the class-vtable library, the enum-builder family, the container libraries and the default-ctor/adapter belts all open in this group and are still in flight at its boundary); group_08 = passes 116-135: the STU schema tier's widget-runtime, statescript and late-content generations -- the flat-record belt's densest era with the enum-ctor waves to the 285-value corpus-giant enum, the two-bitset widget-object family and the view-model container wrapper belt (complete end-to-end, with the scene-graph dirty-bit invalidation protocol), the owner-inline registrar generations #7-#8 over the far-BSS parents, the Wwise sound-bank / statistics / statescript-graph / weapon-trace content schemas, the statescript registrar belt's peak (204 records, d4f70 x909) and the owner-getter API unified as one getTypeByHash surface (the count|flags bitfield and the FNV-1a-64 tag generator pinned from the consuming side); the tier is still in flight at the group boundary (chunk 1150 look-ahead)"
+  "note": "group_01 = passes 1-17 of the registry-machine era; group_02 = passes 18-31 (the registry tail plus the engine-runtime stratum head); group_03 = passes 32-42 (the gameplay/presentation/replay/social/store strata); group_04 = passes 43-61 (the UI screen tier, hero-record engine, settings/backend strata); group_05 = passes 62-77 (the provider/HUD/marker strata and the schema tier's opening generations); group_06 = passes 78-95 (the entity-view/weapon/schema-opening strata); group_07 = passes 94-115 (the schema tier's core generations); group_08 = passes 116-135 (the schema tier's later generations); group_09 = passes 136-149 (the schema belt's close; the keyed-set delta-sync engine whole; the sweep/navigation tier whole with the Recast-shaped navmesh; the model/asset content, animation runtime and video/graphics settings-apply tiers opening)"
  },
  "notes": [
   "Pass numbering: group_06 covers passes 78-95 in 16 records (0x140d17280-0x140f3a330); pass numbers are taken from each record's own heading (pass 81 is a RE-READ IN FULL of the 2026-12-01 first record; pass 82 is revision 2; pass 83 carries a full 2026-12-04 re-read + addendum -- none of them --update).",
@@ -762,6 +817,12 @@
   "No entity-entity merges: every cross-group construct sighted in passes 116-135 was absorbed as new occurrences into the existing entities (the key ones: the schema-tier umbrella INV-0028 with 20 per-record occurrences; the container library INV-0394 through its widget-row instantiation, the wrapper belt's master set and the late row-array/hash-index engine; the class shells INV-0395 incl. the RTTI-named MRECmpImpl/WaiterThread dtor classes; the walker/adapter belt INV-0396 incl. the ledger-36 tag re-read and its FNV-1a-64 generator; the enum family INV-0397 through its giant era; the registrar API INV-0399 with the count|flags bitfield and the owner-getter family; the object model INV-0401 through the far-BSS descriptor bands; the XOR name-page mechanism INV-0010 with the recovered s_* page symbols; the class-name vocabulary INV-0023; hash family C INV-0075 in the row-container hash-index engine). Kept separate on purpose: the statescript node class library (new INV-0419) is not merged into INV-0395 (the records name 'the statescript class library' as its own belt with the 523/729-caller bases and its own vtable generations); the two-bitset widget family (new INV-0408) is not merged into INV-0395/INV-0394 (a named generated-class family with its own base ctor and far-BSS parents, its runtime half tracked by T116-1/T120-1); the view-model wrapper belt (new INV-0411) and the dirty-bit protocol (new INV-0412) are not merged into the container library (the belt is the four-per-row-type wrapper surface, the protocol the invalidation runtime the records call 'the pass's key runtime find'); the statistics/statescript/Wwise/weapon schemas (new INV-0416..0418, INV-0421) are the CODE_MAP-named content schemas, not merges of the vocabulary construct INV-0023.",
   "Confidence roll-up: every group_08 entity is evidence (summaries quote the records; the records' own [inference] labels -- e.g. the -0x5aceff2b ubiquitous-field reading, the MRECmpImpl comparator reading, the byte-stride filter-mask reading, the FNV-1a-64 tag-digest reading -- stay inline in the notes).",
   "The names index is unchanged: group_08 records carry no Post-hoc string inventory appendix (passes 116-135), so scripts/inventory_names.py --write regenerates the same rows and the audit's names_index check is unaffected.",
-  "No historical record, CODE_MAP.md, SYNTHESIS.md, docs/ or state.json was modified; the working tree changes inventory.jsonl, inventory_state.json, inventory_parts/group_08.jsonl and INVENTORY_PROTOCOL.md (coverage snapshot)."
+  "No historical record, CODE_MAP.md, SYNTHESIS.md, docs/ or state.json was modified; the working tree changes inventory.jsonl, inventory_state.json, inventory_parts/group_08.jsonl and INVENTORY_PROTOCOL.md (coverage snapshot).",
+  "Pass numbering: group_09 covers passes 136-149 in 14 records (0x1418df4c0-0x141b8dcb0); pass numbers are taken from each record's own heading; pass 146 is a merged record (the committed reading and the independent cross-checked reading combined, both from one pass_index.py 1229 1236 run, measure digest 201b2fc6cbc6d874); the per-pass roster scripts pass141_roster.py, pass142_roster.py, pass141_write_record.py and fam_1150_1157.py are saved in-repo.",
+  "Id continuity: group_09's 24 new entities take INV-0423..INV-0446 in address order at first merge; three of them are far-band anchors outside the group's .text range (INV-0444 the 0x141bb8xxx string kit at 0x141bb8d40, INV-0445 the 0x142388xxx serializer API at 0x142388a30, INV-0446 the _DAT_144188200 memory-manager singleton at 0x144188200) so inventory.jsonl stays address-sorted with them after the group's .text entities.",
+  "No entity-entity merges: every cross-group continuation was absorbed as occurrences (the key ones: the schema-tier umbrella INV-0028 with one occurrence per record of its last two passes, closing the 95-137 belt at pass 137; the schema sub-families INV-0394/0395/0396/0397/0398/0399 with 2/2/2/2/2/8; the XOR name-page mechanism INV-0010 with 8 page-band occurrences; the TLS-guard INV-0013 and the masked-ptr layer INV-0046 with 3 each (the anti-tamper gates of the content/animation tiers); the bitstream codec INV-0071 with 4 (the write half pinned + the anim codec reuse); hash family C INV-0075, the introsorts INV-0084, the allocator library INV-0055, the hash-table grow INV-0149, the curve store INV-0341, the GUID pool INV-0154 and the sweep/cast API INV-0389 with 2/2/2/2/1/2/3; the cvar registrar INV-0073 and the settings shadow block INV-0179 with the pass-147 anim/video/model config belts; the module-relative registry INV-0192, the JSON DOM INV-0096, the XOR-float tables INV-0253, the uniform-array grammar INV-0409, the chain-walk apply INV-0413, the sentinel keys INV-0415 and the byte-stride runs INV-0422). Kept separate on purpose: the delta-sync engine's change journal is not the gameplay event bus (different mechanism: per-field scoped journal entries with history-key subscriptions over CONCAT44(channel, phase) entries); teConfigVarValue is not the cvar registrar; the set-version checksum machine is not the bitstream codec; the 0x142388xxx serializer API is not the bitstream codec (the record's 'T95-8/T32 serializer region'); the pass-147 video/graphics settings-apply tier is not INV-0248/INV-0249 ('the pass-49... grammar in a new tier'); the voice schema is not the Wwise sound-bank schema INV-0416; the CRC-64 T-table hash is not the XOR-float tables; the player-account P*/m_* wire vocabulary is not the STU class-name vocabulary INV-0023; the animation runtime tier's three VMs are registered as their own components (the docs' 28-opcode keyframe event VM, 15-op SIMD pose kernel and 24-condition layer-object VM), not merged into the pass-137 AnimGameData engine (its runtime half, per the records' own inference, tracked as AnimGameData occurrences).",
+  "Confidence roll-up: every group_09 entity is evidence (summaries quote the records; the records' own [inference] labels -- e.g. the server->client state-sync reading of the delta-sync grammar, the Recast shape-match claim, the P-prefix wire-schema reading, the semantic names of the FourCC chunks, the self-test purpose of the PUnitTest document, the memory-manager identity of _DAT_144188200 (CODE_MAP section B/C, T-NEW-269a) -- stay inline in the notes).",
+  "The names index is unchanged: group_09 records carry no Post-hoc string inventory appendix (passes 136-149), so scripts/inventory_names.py --write regenerates the same rows and the audit's names_index check is unaffected.",
+  "No historical record, CODE_MAP.md, SYNTHESIS.md, docs/ or state.json was modified; the working tree changes inventory.jsonl, inventory_state.json, inventory_parts/group_09.jsonl and INVENTORY_PROTOCOL.md (coverage snapshot)."
  ]
 }
