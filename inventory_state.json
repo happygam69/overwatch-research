@@ -1,24 +1,24 @@
 {
  "version": 1,
- "generated": "2026-12-24",
+ "generated": "2026-12-25",
  "inventory_file": "inventory.jsonl",
  "protocol": "INVENTORY_PROTOCOL.md",
- "source_group": "ranges_groups/group_01 + ranges_groups/group_02 + ranges_groups/group_03 + ranges_groups/group_04 + ranges_groups/group_05 + ranges_groups/group_06 + ranges_groups/group_07 + ranges_groups/group_08 + ranges_groups/group_09 + ranges_groups/group_10",
+ "source_group": "ranges_groups/group_01 + ranges_groups/group_02 + ranges_groups/group_03 + ranges_groups/group_04 + ranges_groups/group_05 + ranges_groups/group_06 + ranges_groups/group_07 + ranges_groups/group_08 + ranges_groups/group_09 + ranges_groups/group_10 + ranges_groups/group_11",
  "counts": {
-  "entities": 499,
-  "occurrences": 1737,
+  "entities": 554,
+  "occurrences": 1875,
   "by_kind": {
-   "implementation_family": 43,
-   "component": 282,
-   "construct": 148,
-   "subsystem": 16,
-   "system": 2,
-   "library": 8
+   "component": 312,
+   "construct": 161,
+   "implementation_family": 44,
+   "library": 8,
+   "subsystem": 27,
+   "system": 2
   },
   "by_confidence": {
-   "mixed": 24,
-   "evidence": 473,
-   "inference": 2
+   "evidence": 515,
+   "inference": 2,
+   "mixed": 37
   }
  },
  "names_index": {
@@ -367,10 +367,37 @@
    "passes": "150-159 (10 records, all after pass 22 -- no post-hoc appendix; every record read line by line per its method section; passes 150-158 each quote one pass_index.py run verbatim and re-verify their >1-KiB gaps with pdata_gaps.py where needed; six consecutive 0-hole gap reports at 154-159)",
    "entities_contributed": 53,
    "occurrences": 114
+  },
+  "group_11": {
+   "status": "done",
+   "records": 10,
+   "record_files": [
+    "ranges/0x141d3c510-0x141d660e0.md",
+    "ranges/0x141d674d0-0x141d957a0.md",
+    "ranges/0x141d95e90-0x141dbe9a0.md",
+    "ranges/0x141dbeef0-0x141de50d0.md",
+    "ranges/0x141de7370-0x141e00e20.md",
+    "ranges/0x141e013a0-0x141e2ce60.md",
+    "ranges/0x141e2d260-0x141e40c10.md",
+    "ranges/0x141e41550-0x141e6ec20.md",
+    "ranges/0x141e6ef10-0x141e93900.md",
+    "ranges/0x141e93aa0-0x141ec16e0.md"
+   ],
+   "text": {
+    "start": "0x141d3c510",
+    "end": "0x141ec16e0"
+   },
+   "chunks": {
+    "first": "chunk_1344.txt",
+    "last": "chunk_1422.txt"
+   },
+   "passes": "160-169 (10 records, all after pass 22 -- no post-hoc appendix; every record read line by line per its method section; every record quotes one pass_index.py run verbatim and re-verifies its >1-KiB gaps with pdata_gaps.py (the pass-164 record resolves the first 5-in-gap-record hole as the anti-tamper fragment-belt variant of ledger 75; passes 165/167/168 carry 0-hole gap reports and pass 169 one offcut); seven of the ten records close or resolve an open thread in-range: T159-2/T160-2 (160-161), T161-1 (162), T162-1/T160-1 6+6/13 (163-164), T163-1/T160-1 (164), T164-1 (165), T165-1/T166-2 (166-167), T167-1/T168-1 (168-169))",
+   "entities_contributed": 55,
+   "occurrences": 138
   }
  },
  "merges": [],
- "merge_note": "No entity-entity merges in group_10: every cross-group construct sighted in passes 150-159 was absorbed as new occurrences into the existing entities (31 occurrences over 16 entities; the widest: INV-0010 with 7 -- the XOR-8 page mechanism's runtime-era bands from the bootstrap catalogue through the identity-string yield of pass 155 to the device/telemetry names of pass 158; INV-0046 with 6 -- the masked-pointer/anti-tamper framework's gate + pointer-encoding families now spanning content-load, factory-registry, input and text-draw; INV-0437 closing the animation tier at 0x141bafdc0; INV-0444 reading the 0x141bb8xxx SSO string library whole). Kept separate on purpose: the 53 new constructs are the records' own named tiers, grammars and subsystems. Notable separations: the lazy-init barrier INV-0469 is not the 0x400-sentinel spinlock INV-0059 (a double-checked-init primitive vs a mutual-exclusion idiom); the hash-C 0x40000-coefficient probe INV-0489 is 'a distinct probe spine' per the pass-158 record (INV-0075 keeps the 0x200000 ladder); the wyhash header map INV-0494 is the pass-159 record's 'hash F (wyhash)' but the inventory's family-F name is already INV-0229 (the exact 0x1001+0x7ed55d16 ladder, which the pass-158 key-table probe matches verbatim and was absorbed there as a continue); the element-stamp recipe INV-0467 shares its two leading constants with the store-row masked service chain INV-0145 but stamps sorted-array members rather than resolving service roots; the layer-object condition VM INV-0448 (24-condition, (op&0x3f)-1) is not the blend-condition VM INV-0440 (~20 opcodes, (op&0x3f)-5) -- docs/animation-runtime.md counts both among the tier's VMs; the console-command subsystem INV-0456 is not the pass-28/29 cvar-reader family INV-0047 (whose 0x141c2xxx entry-point defs turn out to be the anti-tamper factory masters of INV-0462); the reproduction-data JSON writer INV-0485 is the pass-157 record's own 'second JSON writer', not the DOM tier INV-0096 (whose grammar the config-tier loaders consume -- recorded as a continue); the rich-text markup grammar INV-0476 shares its tag vocabulary with INV-0350's pass-79 renderer but lives in the te* path tier and the font engine; the Jam manager INV-0490 is the ProcessController-side half, not the game-side dispatchers INV-0103; the engine bootstrap tier INV-0449 is not the pass-27/28 runtime bootstrap and obfuscation zone INV-0045 (a different belt at a different address); the in-game console front-end INV-0478 is not the console-command subsystem INV-0456 (the pass-151 registry/executor vs the pass-155 ImGui UI + LogFailures + Settings.ini); the central allocator INV-0450 is not the container library INV-0055 (the heap front end over the _DAT_144188200 singleton vs the vector/map library over the func_0x141c23490 pair -- the allocator pair re-sighting is the continue). Group_10 contributes 53 new constructs (INV-0447..INV-0499, address order: the animation layer-object belt 0x141b8ddb0, the layer-object condition VM 0x141bad800, the engine bootstrap tier 0x141bafe70, the central allocator family 0x141baff30, the fatal-error dialog belt 0x141bb0420, the main loop/frame-tick masters 0x141bb05f0, the 60-entry manager table 0x141bb12e0, the tank_* config catalogue 0x141bb2760, the Windows hardware/OS inventory subsystem 0x141bbb060, the console-command subsystem 0x141bbf6c0, the typed settings-option framework 0x141bc19d0, the web-service static configuration belt 0x141bded20, the config runtime library 0x141c21b70, the inline SHA-1 0x141c234f0, the central assert machinery 0x141c24050, the worker/async/factory tier 0x141c24780, the printf engine 0x141c2ba80, the assertion/log-suppression engine 0x141c2cfa0, the crash-reporting tier 0x141c40360, the time library 0x141c4e340, the element-stamp recipe 0x141c4f280, the scanf library 0x141c58f20, the lazy-init barrier 0x141c5c3d0, the inline MD5 0x141c5df50, the math belt 0x141c621f0, the async-IO backend family/teHardDriveSrc 0x141c6a100, the te* utility tier 0x141c6b050, the config-tier JSON loader belt 0x141c6c7b0, the Mersenne Twister 0x141c7a0d0, the rich-text markup grammar 0x141c7cb60, the CityHash64 library 0x141c7ebe0, the console front-end 0x141c80b20, the ImGui/ImPlot tier 0x141c91a60 with the ImGui core, stb_truetype and ImPlot libraries, the localization tracker tier 0x141cd44d0, the SBA allocator + memory metrics 0x141cd8d80, the reproduction JSON writer 0x141cda3e0, the dataflow evaluator 0x141ce4010, the merge-sort library 0x141cf2ca0, the input/window/device tier 0x141cf3aa0, the hash-C variant 0x141cf54b0, the Jam manager 0x141d0e880, the telemetry/statsd client 0x141d12230, the libcurl engine 0x141d1b8a0, the SigV4 signer 0x141d1c650, the wyhash family 0x141d1e940, the teRenderMgr_C startup belt 0x141d285f0, the ADL GPU-telemetry belt 0x141d2b230, the render-device resource belt 0x141d2d400, the font/text-shaping engine 0x141d2fc20, the SSAO cvar belt 0x141d39bd0); the staging part inventory_parts/group_10.jsonl carries the 53 new entity lines plus 16 continue-lines.",
+ "merge_note": "No entity-entity merges in group_11: every cross-group construct sighted in passes 160-169 was absorbed as new occurrences into the existing entities (44 occurrences over 15 entities; the widest: INV-0010 with 10 -- the XOR-8 page mechanism's render-era bands, one per record from the first fully-silent strscan of the read through the CPU-update-manager Unknown pages; then INV-0046 with 8 -- the masked-pointer layer's obfuscation-ladder variants across the draw masters, the anti-tamper fragment belt 0x141e0e00-0x141e1d0d2 and the two new pass-169 ladder classes; INV-0075 with 5 -- the Geo-ladder/hash-C registries from the Enlighten Geo maps through the texture-streaming tables; INV-0498 with 5 -- the glyph/atlas cache objects, the distance-transform atlas and the schema-driven glyph-array loader; INV-0453/INV-0489/INV-0438/INV-0486 with 2-3 each; INV-0229/INV-0439/INV-0470/INV-0479/INV-0495/INV-0497/INV-0465 with 1 each). Two letter-drift labels were resolved by ladder constants, not by the records' own letters: the pass-162 \"Geo hash ladder, a new ladder variant\" and the pass-164/169 \"hash-A family\" labels are the documented hash-C ladder verbatim (k*0x200000+~k -> >>0x18^ *0x109 -> >>0xe^ *0x15 -> >>0x1c^ *0x80000001), the pass-160 \"hash C re-sighted\" light-id probe is the ledger-62 ladder INV-0229 verbatim, and the pass-162 store-image / pass-163 \"hash-A-variant\" ladders are INV-0489's 0x40000-coefficient spine; the notes quote the records' own wording in every case. The one ladder NOT merged on partial evidence: the pass-169 glyph-cache probe (a 0x40000-coefficient x 0x109-follow-on hybrid the record labels \"a new ladder variant\") is registered as its own construct INV-0550 rather than force-fit into either family.",
  "name_to_id": {
   "DEFLATE (zlib-format) inflate implementation family": "INV-0001",
   "NVAPI stub layer": "INV-0002",
@@ -733,7 +760,7 @@
   "Weapon-tier observer/config machines (config builder, 9/10-slot binds, impact records)": "INV-0359",
   "Per-frame query/trace masters and throttled update belt": "INV-0360",
   "Angular-interval visibility compiler (firstAngleSize construct)": "INV-0361",
-  "Net-replication field publisher (component\u2192network field sync)": "INV-0362",
+  "Net-replication field publisher (component→network field sync)": "INV-0362",
   "Class factory ladder and geometry probe set (hull/sphere/segment casts)": "INV-0363",
   "Class-dispatched per-target scorer": "INV-0364",
   "Projectile-set service belt (LOS sweeps, differ/merge cascade, aim geometry)": "INV-0365",
@@ -761,7 +788,7 @@
   "Log-linear (HDR) histogram utility": "INV-0387",
   "ProTelemetry/Bleep protobuf message tier (pb 2.6.1)": "INV-0388",
   "Sweep/cast API (0x141ae/0x141b1 band, 0x560-B sweep object)": "INV-0389",
-  "0x14206\u2026 render-math helper band (projection/nearest-point family)": "INV-0390",
+  "0x14206… render-math helper band (projection/nearest-point family)": "INV-0390",
   "rsqrt Newton-refinement constant blocks": "INV-0391",
   "Shop.common shared-type hub and out-of-band generated bodies (protobuf tier)": "INV-0392",
   "Replay (.owreplay) container and playback engine ('prp' v11, 6-stream loader)": "INV-0393",
@@ -771,7 +798,7 @@
   "STU enum-type builder family (0x30-B enum objects, fill-in-place ctors)": "INV-0397",
   "STU type-object interner and hash-set row-builder pairs (vt+0x80 emit / vt+0x88 FNV-1a-64 fold)": "INV-0398",
   "STU schema-descriptor registrar API (0x1421c1ca0-0x1421d88c0, chunks 1596-1599)": "INV-0399",
-  "Protobuf 2.6.1 C++ runtime library (pb runtime, 0x1423fb\u2026-0x1423ff\u2026)": "INV-0400",
+  "Protobuf 2.6.1 C++ runtime library (pb runtime, 0x1423fb…-0x1423ff…)": "INV-0400",
   "STU type-descriptor object model (descriptor layout, 0x30-B type nodes, per-TU class instances, descriptor BSS bands)": "INV-0401",
   "STULogicalButton 191-value logical-button enum": "INV-0402",
   "STUMapType enum (OffenseDefenseMap/MirroredMap/PVE)": "INV-0403",
@@ -870,22 +897,77 @@
   "AMD ADL GPU-telemetry belt (atiadlxx, Overdrive temperature/power)": "INV-0496",
   "Render-device resource belt (pipeline cache, TXTR registrar, render-thread queue)": "INV-0497",
   "Font/text-shaping engine (SDF rasterise, ICU bidi, Thai/CJK line breaking, caret/selection)": "INV-0498",
-  "SSAO/HBAO cvar belt and lighting-data type registrations": "INV-0499"
+  "SSAO/HBAO cvar belt and lighting-data type registrations": "INV-0499",
+  "Technique/parameter hash-id resolver (FUN_141d32430)": "INV-0500",
+  "Lighting/shadow/draw-command tier (device-init, frame-compile, cascade machinery)": "INV-0501",
+  "Render-state/device-object init master (FUN_141d3e8b0)": "INV-0502",
+  "0xe100000000000XXX slot registration namespace": "INV-0503",
+  "Byte-lane CRC-style hash selector family (state/interval node tables)": "INV-0504",
+  "Deferred frame-list return-address stamp idiom": "INV-0505",
+  "Frame/material draw dispatcher (FUN_141d50db0)": "INV-0506",
+  "Deferred-frame-init master (FUN_141d52a90)": "INV-0507",
+  "Shadow-cascade collection machinery (three banks, projector transforms, bin packer)": "INV-0508",
+  "Post-process/compute-shader tier (technique-node graph, HDR/bloom, named compute packs)": "INV-0509",
+  "Particle/trail runtime tier (two executors, chunk-ring heap, ribbon/trail builders)": "INV-0510",
+  "Chunk-ring allocator family (GPU-upload heap, five grain classes)": "INV-0511",
+  "Bone-pose resolver family (FUN_141ffab90 pose-matrix ask consumers)": "INV-0512",
+  "Canvas 2D context config tier (canvas.* cvars, handle API, slot-0x66 backend pump)": "INV-0513",
+  "teStoreImageMgr encrypted-image CDN store": "INV-0514",
+  "Enlighten (Geomerics) radiosity runtime, game-side wrapper tier": "INV-0515",
+  "Generational slot-map handle grammar ((slot*8|set)<<8|gen / (set<<7|ctr)<<9|gen)": "INV-0516",
+  "FNV-1a-64 row-hash family (0xcbf29ce484222325 inline twins)": "INV-0517",
+  "Device-lost resource-release master (FUN_141da5450)": "INV-0518",
+  "Render-resource and barrier tier (staging textures, deferred barriers, texture pools)": "INV-0519",
+  "Render-command recorder and arena (canvas records, 0x10000-B block pool)": "INV-0520",
+  "Geo::MemoryAllocator and Geo object-wrapper tier (Enlighten Geo maps)": "INV-0521",
+  "\"Tank\" engine PDB build-path strings (D:\\Madness\\production\\Worker\\2_25_0_1)": "INV-0522",
+  "teScreenShot tier (request family, BMP writer, WIC-style PNG/JPG encoders)": "INV-0523",
+  "teVidDevice_DX11 device tier (D3D11 wrapper, create-family, device-lost machine)": "INV-0524",
+  "FNV-1a-32 hex-string tag gates (crash tags, render-graph markers, anti-tamper asserts)": "INV-0525",
+  "Intel vendor workaround chain (blob handshake, DXBC SHDR patch, inline MD5)": "INV-0526",
+  "DXGI/COM error-report master (FUN_141ddcc50, 27-page HRESULT catalogue)": "INV-0527",
+  "Draw-op id family 0x620-0x638 (lighting-quad slot calls into the release master)": "INV-0528",
+  "Scene/package render-cache tier (\"Preloaded Scene (MakeSceneRenderable)\", CRC-64 content hash)": "INV-0529",
+  "teVidDeviceMgr_C adapter/startup tier (pmInstance, prism/libxell.dll, adapter enumeration)": "INV-0530",
+  "Render-thread tier (teRenderMgr_C render thread, anti-tamper draw-master belt)": "INV-0531",
+  "Twelve default-technique render catalogue (DrawDefaultShader belt)": "INV-0532",
+  "Nine named constant-buffer banks (Matrix/DataFlow/World Position/... buffers)": "INV-0533",
+  "Render-manager device-object and resource-load tier (teRenderMgr startup, shader-registry)": "INV-0534",
+  "Resource-link container format ('COSP'/'LOS'/'LOSC' + zlib, PipelineLibrary cache)": "INV-0535",
+  "Shader-registry tier (FNV-1a-64 row hash, motion-vector techniques, video-decode front)": "INV-0536",
+  "Render-pass/draw-item submit helper (FUN_141e28fe0 emit + FUN_141e29130 release pair)": "INV-0537",
+  "PrimDraw/uber-shape debug-draw tier (UBER_SHADER_DEBUG_SHAPE, 13-step shape library)": "INV-0538",
+  "Render-manager middle tier (display-resolution machine, render-graph master, render-pass grid)": "INV-0539",
+  "Display-resolution/mode machine (derived modes, dynamic-resolution updater)": "INV-0540",
+  "Shadow-map subsystem (pool, occlusion tree, cascades, stereo view grid)": "INV-0541",
+  "Render-scene object and render-graph master (0x1620-B object, 57-callee pass orchestrator)": "INV-0542",
+  "Render-context pool and tiled light-culling master (0x4a20-B pools, compute dispatches)": "INV-0543",
+  "Shader-manager tier (create-job pump, resource packs, MD5 key hash, budget machine)": "INV-0544",
+  "Render-pass factory and 29-pass catalogue (0xf x 0x10 pass-type grid)": "INV-0545",
+  "Effect-instance/element-block runtime (streaming buffers, four draw masters, serializer belt)": "INV-0546",
+  "Trail/ribbon arc-length subsystem (four masters, ring advancers, Hermite integrator)": "INV-0547",
+  "teCanvas 2D-draw runtime (streaming buffers, tessellators, display-list scene graph)": "INV-0548",
+  "CPU-update-manager system-node tree (0x5c60-B core, FUN_141c68230 node grammar)": "INV-0549",
+  "Glyph-cache probe hash ladder (0x40000-coefficient x 0x109-follow-on hybrid)": "INV-0550",
+  "Texture-streaming LOD/budget pool (\"teStreamingTextureBudgt LOD Recency pool\")": "INV-0551",
+  "Nibble-opcode sprite-atlas raster decoder (ops 9/0xf/2/0/1/3)": "INV-0552",
+  "XOR-mask vertex/float-matrix table family (_DAT_14328cd40 band)": "INV-0553",
+  "The 12 content-type handle set _DAT_143a2dd68-a2dd98 (lighting tier spine)": "INV-0554"
  },
- "next_group": "group_11",
+ "next_group": "group_12",
  "coverage": {
-  "records_done": 158,
+  "records_done": 168,
   "records_total": 275,
   "text": {
    "start": "0x140001000",
-   "end": "0x141d3c050"
+   "end": "0x141ec16e0"
   },
-  "note": "group_01 = passes 1-17 of the registry-machine era; group_02 = passes 18-31 (the registry tail plus the engine-runtime stratum head); group_03 = passes 32-42 (the gameplay/presentation/replay/social/store strata); group_04 = passes 43-61 (the UI screen tier, hero-record engine, settings/backend strata); group_05 = passes 62-77 (the provider/HUD/marker strata and the schema tier's opening generations); group_06 = passes 78-95 (the entity-view/weapon/schema-opening strata); group_07 = passes 94-115 (the schema tier's core generations); group_08 = passes 116-135 (the schema tier's later generations); group_09 = passes 136-149 (the schema belt's close; the keyed-set delta-sync engine whole; the sweep/navigation tier whole with the Recast-shaped navmesh; the model/asset content, animation runtime and video/graphics settings-apply tiers opening); group_10 = passes 150-159 (the animation tier closes at 0x141bafdc0; the engine-service belt opens: the engine bootstrap tier whole with the central allocator, manager table and tank_* config; the console-command/cvar subsystem and the typed settings-option framework over teConfigVarValue; the Battle.net/BPay/BGS web-service static configuration belt whole with its static-init orchestrator; the shared config runtime library, inline SHA-1 and the central assert/report master; the worker/async/factory tier (job/fiber core, kind system, handle registry, the anti-tamper factory masters) opening at 0x141c24780 and continuing through the fiber-based worker queues; the in-house printf engine; the crash-reporting tier whole (megadump, BlizzardError/CrashMailer/Symbolizer); the Windows hardware/OS inventory subsystem; the engine time library; the te* utility tier (tePosixUtility path library, UTF codecs, trace ring); the embedded Dear ImGui (docking) + stb_truetype + ImPlot tier whole (0x141c91a60-0x141ce19e0); the localization/telemetry config tracker; the SBA small-block allocator with the OSDirect/JeMalloc/SBAPool metrics; the dataflow-graph expression evaluator (the five width-instantiated interpreter giants); the engine input/window/device runtime tier whole; the Jam/ProcessController client; the telemetry/statsd client with the CN/US ingest endpoints; the first embedded libcurl engine + the AWS SigV4 signer; the teRenderMgr_C startup/window belt; the AMD ADL GPU-telemetry belt; the render-device resource belt; the font/text-shaping engine; the SSAO/HBAO cvar belt)"
+  "note": "group_01 = passes 1-17 of the registry-machine era; group_02 = passes 18-31 (the registry tail plus the engine-runtime stratum head); group_03 = passes 32-42 (the gameplay/presentation/replay/social/store strata); group_04 = passes 43-61 (the UI screen tier, hero-record engine, settings/backend strata); group_05 = passes 62-77 (the provider/HUD/marker strata and the schema tier's opening generations); group_06 = passes 78-95 (the entity-view/weapon/schema-opening strata); group_07 = passes 94-115 (the schema tier's core generations); group_08 = passes 116-135 (the schema tier's later generations); group_09 = passes 136-149 (the schema belt's close; the keyed-set delta-sync engine whole; the sweep/navigation tier whole with the Recast-shaped navmesh; the model/asset content, animation runtime and video/graphics settings-apply tiers opening); group_10 = passes 150-159 (the animation tier closes at 0x141bafdc0; the engine-service belt opens: the engine bootstrap tier whole with the central allocator, manager table and tank_* config; the console-command/cvar subsystem and the typed settings-option framework over teConfigVarValue; the Battle.net/BPay/BGS web-service static configuration belt whole with its static-init orchestrator; the shared config runtime library, inline SHA-1 and the central assert/report master; the worker/async/factory tier (job/fiber core, kind system, handle registry, the anti-tamper factory masters) opening at 0x141c24780 and continuing through the fiber-based worker queues; the in-house printf engine; the crash-reporting tier whole (megadump, BlizzardError/CrashMailer/Symbolizer); the Windows hardware/OS inventory subsystem; the engine time library; the te* utility tier (tePosixUtility path library, UTF codecs, trace ring); the embedded Dear ImGui (docking) + stb_truetype + ImPlot tier whole (0x141c91a60-0x141ce19e0); the localization/telemetry config tracker; the SBA small-block allocator with the OSDirect/JeMalloc/SBAPool metrics; the dataflow-graph expression evaluator (the five width-instantiated interpreter giants); the engine input/window/device runtime tier whole; the Jam/ProcessController client; the telemetry/statsd client with the CN/US ingest endpoints; the first embedded libcurl engine + the AWS SigV4 signer; the teRenderMgr_C startup/window belt; the AMD ADL GPU-telemetry belt; the render-device resource belt; the font/text-shaping engine; the SSAO/HBAO cvar belt); group_11 = passes 160-169 (the render stack below the UI: the lighting/shadow/draw-command tier, the post-process/compute and particle/VFX tiers, the canvas config + teStoreImageMgr + Enlighten wrapper + teScreenShot + ImGui platform belt, the teVidDevice_DX11 device tier, the teVidDeviceMgr_C adapter/startup + render-thread tiers, the render-manager device-object/resource-load belt, the PrimDraw debug-draw tier, the render-manager middle (display machine, shadow-map subsystem, render-graph master, tiled light-cull, 29-pass factory), the shader-manager + effect-instance/trail runtime, and the teCanvas 2D-draw runtime whole)"
  },
  "notes": [
   "Pass numbering: group_06 covers passes 78-95 in 16 records (0x140d17280-0x140f3a330); pass numbers are taken from each record's own heading (pass 81 is a RE-READ IN FULL of the 2026-12-01 first record; pass 82 is revision 2; pass 83 carries a full 2026-12-04 re-read + addendum -- none of them --update).",
-  "Id continuity: group_06's 46 new entities take INV-0346..INV-0391 in address order at first merge; three of them are far-band anchors outside the group's .text range (INV-0389 the 0x141ae/0x141b1 sweep/cast API at 0x141adca30, INV-0390 the 0x14206\u2026 render-math helper band at 0x1420666b0, INV-0391 the rsqrt Newton blocks at 0x143115d90) so inventory.jsonl stays address-sorted with them last.",
-  "No entity-entity merges: every cross-group continuation was absorbed as occurrences (the key ones: the store-row/type-table/bucket-table chains into INV-0046/INV-0067/INV-0109; the FNV-1a anti-tamper gates into INV-0048; the bitstream reader/writer census into INV-0071; six introsorts into INV-0084; the 0x5e0-B keyframe-track/timeline band into INV-0277; the name-window registry reclassification into INV-0192; the module-relative name registry and its ring into INV-0192; the 0x142cb\u2026 collider/curve band into INV-0174; the eight singleton-stub waves into INV-0259; the compressed-bitset trie engine + 0x1e10 map into INV-0331; the DAT_14415fbe0/DAT_14416fbe0 curve tables into INV-0341; the entity-view runtime consumer strata into INV-0338; the world-query BVH engine and the 0x450-B sweep record into INV-0343; the event/tracker consumer front into INV-0345; the killcam-track emitters into INV-0266; the overwatch:// scheme sighting into INV-0301). Kept separate on purpose: the pass-91 movement/collision runtime (new INV-0379) is not merged into INV-0342 (different object models: +0x10d0 bit-fenced state object vs the 0xf150-B pose object); the widget-side DOM provider belt (new INV-0370) is not merged into INV-0303 (new 5-param signature, probe slot 0x5b, different service accessor family per the pass-90 record); the trail/beam generator (new INV-0384) is not merged into INV-0289 (different band, 0x578 vs 0x470 sample walks); the AABB interval BVH (new INV-0380) is not merged into the marker-segment BVH of INV-0343 ('the first one the read has met that is not the marker segment runtime').",
+  "Id continuity: group_06's 46 new entities take INV-0346..INV-0391 in address order at first merge; three of them are far-band anchors outside the group's .text range (INV-0389 the 0x141ae/0x141b1 sweep/cast API at 0x141adca30, INV-0390 the 0x14206… render-math helper band at 0x1420666b0, INV-0391 the rsqrt Newton blocks at 0x143115d90) so inventory.jsonl stays address-sorted with them last.",
+  "No entity-entity merges: every cross-group continuation was absorbed as occurrences (the key ones: the store-row/type-table/bucket-table chains into INV-0046/INV-0067/INV-0109; the FNV-1a anti-tamper gates into INV-0048; the bitstream reader/writer census into INV-0071; six introsorts into INV-0084; the 0x5e0-B keyframe-track/timeline band into INV-0277; the name-window registry reclassification into INV-0192; the module-relative name registry and its ring into INV-0192; the 0x142cb… collider/curve band into INV-0174; the eight singleton-stub waves into INV-0259; the compressed-bitset trie engine + 0x1e10 map into INV-0331; the DAT_14415fbe0/DAT_14416fbe0 curve tables into INV-0341; the entity-view runtime consumer strata into INV-0338; the world-query BVH engine and the 0x450-B sweep record into INV-0343; the event/tracker consumer front into INV-0345; the killcam-track emitters into INV-0266; the overwatch:// scheme sighting into INV-0301). Kept separate on purpose: the pass-91 movement/collision runtime (new INV-0379) is not merged into INV-0342 (different object models: +0x10d0 bit-fenced state object vs the 0xf150-B pose object); the widget-side DOM provider belt (new INV-0370) is not merged into INV-0303 (new 5-param signature, probe slot 0x5b, different service accessor family per the pass-90 record); the trail/beam generator (new INV-0384) is not merged into INV-0289 (different band, 0x578 vs 0x470 sample walks); the AABB interval BVH (new INV-0380) is not merged into the marker-segment BVH of INV-0343 ('the first one the read has met that is not the marker segment runtime').",
   "Confidence roll-up: every group_06 entity is evidence (summaries quote the records; the records' own [inference] labels -- e.g. the blend-stack VM's animation-blend-graph reading, the directional/off-screen-indicator reading of the visibility compiler's rect emit, the HDR histogram's use, the collision-entity cache's 128-bit key -- stay inline in the notes).",
   "The names index is unchanged: group_06 records carry no Post-hoc string inventory appendix (passes 78-95), so scripts/inventory_names.py --write regenerates the same rows and the audit's names_index check is unaffected.",
   "No historical record, CODE_MAP.md, SYNTHESIS.md, docs/ or state.json was modified; the working tree changes inventory.jsonl, inventory_state.json, inventory_parts/group_06.jsonl and INVENTORY_PROTOCOL.md (coverage snapshot).",
@@ -909,6 +991,8 @@
   "No entity-entity merges: every cross-group continuation was absorbed as occurrences (the key ones: INV-0046 with 6 gate/pointer-encoding sightings across passes 152-159; INV-0010 with 7 page-band sightings; INV-0437 closing the animation tier at pass 150; INV-0048 corrected by the T64-5 closure -- the FNV-1a 'gate globals' live inline at call sites and FUN_141c24170 is the central assert/report master INV-0461; INV-0444's SSO string library read whole at 0x141bb8ad0-0x141bba790; INV-0426's typed-value factory objects = the anti-tamper factory masters' object shapes; INV-0229's exact ladder re-sighted as the pass-158 input-map hash probe; INV-0439's CRC-64 table re-sighted as the case-insensitive name-hash family; INV-0096's grammar closing its consumer side at the config-tier loaders).",
   "Confidence roll-up: 44 of the 53 new entities are evidence (summaries quote the records' own findings and strscan pages); 9 are mixed where the records' own labelled inferences carry the framing (the engine bootstrap tier's manager-table reading, the layer-object belt's '4th blend-controller instantiation', the condition VM's 'third VM' count, the option framework's aggregate-consumer inference, the printf engine's 'in-house CRT printf', the SHA-1/MD5 consumer inferences, the element-stamp recipe's 'one framework, two stamp recipes', the dataflow evaluator's push-dirty reading).",
   "The names index is unchanged: group_10 records carry no Post-hoc string inventory appendix (passes 150-159), so scripts/inventory_names.py --write regenerates the same rows and the audit's names_index check is unaffected.",
-  "No historical record, CODE_MAP.md, SYNTHESIS.md, docs/ or state.json was modified; the working tree changes inventory.jsonl, inventory_state.json, inventory_parts/group_10.jsonl and INVENTORY_PROTOCOL.md (coverage snapshot)."
+  "No historical record, CODE_MAP.md, SYNTHESIS.md, docs/ or state.json was modified; the working tree changes inventory.jsonl, inventory_state.json, inventory_parts/group_10.jsonl and INVENTORY_PROTOCOL.md (coverage snapshot).",
+  "Id continuity: group_11's 55 new entities take INV-0500..INV-0554 in address order at first merge; INV-0500 (the technique/parameter resolver FUN_141d32430) is a far-band anchor outside the group's .text range (the body lives in the pass-159 record, unnamed there; group_11 names it from its consumers), and INV-0553/INV-0554 (the XOR-mask table band and the content-type handle set) are data-side anchors, so inventory.jsonl stays address-sorted with them last.",
+  "Group_11 merges resolved by constants: the records' own letter labels drift (the pass-159/161 \"hash C\" is the ledger-62 family INV-0229; the pass-162 \"Geo hash ladder\" and the pass-164/169 \"hash-A family\" are hash C INV-0075 verbatim; the \"store-image ladder\" is INV-0489's 0x40000 spine) -- every merge in this group was made on exact ladder-constant matches, and each note quotes the record's own wording."
  ]
 }
