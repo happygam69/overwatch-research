@@ -64,7 +64,10 @@ the block. Every printed `zones:` row starts with `id=z<start-address>` (e.g.
 `id=z0x14158f4c0`), a stable id derived from that zone's first entry address; cite it
 instead of a bare ordinal. `facts()`/`--json` are unchanged (same id = `z` +
 `runs[i][0]`), so the digest still verifies. Read-only; `--json` cannot be combined
-with `--update`/`--init`.
+with `--update`/`--init`. `--update` is forward-only and refuses ranges overlapping
+recorded passes or already-counted chunks below `state.json.next_chunk`; `--init A B`
+rebuilds the ledger as pass A–B and requires confirmation (`yes` interactively or
+`--yes`/`--force`) before wiping an existing pass history.
 `scripts/crossref.py <symbol>` → corpus-wide cross-reference: the defining entry, every
 function that mentions the symbol with its chunk and hit count, and the compact chunk list;
 a short bare hex run (`143b94`) matches as a prefix, so a band is one query. This is the

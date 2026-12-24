@@ -16,6 +16,7 @@ unchanged — on any conflict the record wins and the inventory is corrected.
 | `inventory_state.json` | machine ledger: counts, per-group stats, merge log, coverage, the stable `name->id` map, names-index metadata, next group |
 | `inventory_names.tsv` | queryable side-index of the decoded pool names in the records' post-hoc string inventories (schema below) |
 | `scripts/inventory_names.py` | generator/query tool for `inventory_names.tsv` (records read-only; `--write`, `--check`, `--find`, `--record`, `--kind`, `--section`, `--addr`, `--band`) |
+| `scripts/inv_find.py` | read-only entity-name lookup over `inventory.jsonl` (`python scripts/inv_find.py [-i] [--all] [--json] REGEX`) |
 | `scripts/audit_inventory.py` | read-only audit of `inventory.jsonl`, `inventory_state.json` and `inventory_names.tsv` against the records and manifest |
 | `INVENTORY_PROTOCOL.md` | this file — the rules for producing the files above |
 
@@ -127,6 +128,25 @@ into a dedicated, queryable side-file. The records remain the source of truth.
   entities that cite that record. Occurrence notes may keep a short summary,
   but the side-file is the complete queryable set.
 
+## Finding existing entities (`scripts/inv_find.py`)
+
+Merge-vs-new decisions start by checking whether the canonical inventory
+already contains the construct. `scripts/inv_find.py REGEX` searches every
+entity's canonical `name` and `aliases` (use `-i` for case-insensitive, `--all`
+to search every field, `--json` for full entities):
+
+```
+python scripts/inv_find.py 'XOR.*name'          # names + aliases
+python scripts/inv_find.py -i 'nvapi'           # case-insensitive
+python scripts/inv_find.py --all '0x140d17280'  # every field
+```
+
+It prints one tab-separated row per matching entity, sorted by id:
+`id  name  kind  parent  aliases` (missing parent is `-`; aliases join with
+`; `). Exit status is 0 for matches, 1 for none, 2 for a bad regex or unreadable
+`inventory.jsonl`. It is read-only; `inventory_state.json.name_to_id` stays
+the derived canonical-name authority.
+
 ## IDs and merging
 
 - `INV-NNNN`: assigned once, in address order within the contributing group,
@@ -154,8 +174,9 @@ into a dedicated, queryable side-file. The records remain the source of truth.
 
 1. Records are read-only; outputs go to staging `inventory_parts/group_NN.jsonl` (+ summary).
 2. Merge: the merge pass (`inventory_state.json` records the merge table)
-   deduplicates cross-group constructs, assigns ids, writes `inventory.jsonl`
-   + `inventory_state.json`.
+   deduplicates cross-group constructs with `scripts/inv_find.py` name/alias
+   lookups before classifying a staged construct as new, assigns ids, writes
+   `inventory.jsonl` + `inventory_state.json`.
 3. Audit (must pass before delivery): every line parses; ids are the dense
    unique sequence INV-0001..INV-N (never reassigned; line number is not the
    id because the file is address-sorted) with each group's new entities
@@ -170,12 +191,12 @@ into a dedicated, queryable side-file. The records remain the source of truth.
 4. Historical records, `CODE_MAP.md`, `SYNTHESIS.md`, `docs/`, `state.json`
    are **never** modified by the inventory loop. The patch adds exactly
    `inventory.jsonl`, `inventory_state.json`, `inventory_names.tsv`,
-   `INVENTORY_PROTOCOL.md`, `scripts/inventory_names.py` and
-   `scripts/audit_inventory.py`.
+   `INVENTORY_PROTOCOL.md`, `scripts/inventory_names.py`,
+   `scripts/audit_inventory.py` and `scripts/inv_find.py`.
 
 ## Coverage snapshot (this file's cut)
 
-groups 01–05 are done (of 20) Next group: `group_06`
+groups 01–06 are done (of 20) Next group: `group_07`
 
 ## What the inventory is not
 

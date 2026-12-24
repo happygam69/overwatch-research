@@ -7,6 +7,11 @@ usage (from work/flood/):
   python scripts/pass_measure.py --init A B          # rebuild state.json from chunks A..B
   python scripts/pass_measure.py --maxscan           # rank the whole corpus by text size, seed state.json
 
+`--update` is forward-only: it refuses a range that overlaps any recorded pass or
+already-counted chunks below `state.json.next_chunk` (including an `--init` baseline).
+`--init A B` rebuilds the ledger from chunks A..B as a single pass; if state.json
+already has history it requires confirmation (an interactive `yes`, or `--yes`/`--force`).
+
 Output is the reproducible 'headline numbers' block for the pass record: quote it
 verbatim; hand-typed numbers in records are not acceptable (PROTOCOL.md). `--json` prints
 those facts as one object plus a `digest` (16 hex) a record may cite instead of pasting the
@@ -391,6 +396,58 @@ def write_state(state):
             os.unlink(tmp)
 
 
+def pass_entry(m, lo, hi, unmatched):
+    """The state.json per-pass row for one measured range."""
+    return {
+        'chunks': [lo, hi], 'range': '%s-%s' % (m['first'], m['last']),
+        'files': m['files'], 'sum_size': m['sum_size'],
+        'classes': dict(m['classes']),
+        'regs': len(m['reg_hashes']), 'reg_distinct': len(set(m['reg_hashes'])),
+        'records': len(m['records']), 'record_unmatched': len(unmatched),
+    }
+
+
+def counted_conflict(state, lo, hi):
+    """Why an --update over chunks lo..hi would double-count, or None."""
+    for i, p in enumerate(state.get('passes', [])):
+        chunks = p.get('chunks') or []
+        if len(chunks) == 2 and lo <= chunks[1] and chunks[0] <= hi:
+            if chunks == [lo, hi]:
+                return ('chunks %d-%d are already recorded as pass %d in state.json; '
+                        'refusing to double-count totals (run without --update to '
+                        're-measure, or --init to rebuild)' % (lo, hi, i + 1))
+            return ('chunks %d-%d overlap pass %d (%d-%d) in state.json; refusing to '
+                    'double-count totals (run without --update to re-measure, or '
+                    '--init to rebuild)'
+                    % (lo, hi, i + 1, chunks[0], chunks[1]))
+    nxt = state.get('next_chunk')
+    if isinstance(nxt, int) and lo < nxt:
+        return ('chunks %d-%d overlap already-counted chunks below state.json '
+                'next_chunk=%d (including any --init baseline not listed in passes); '
+                'refusing to double-count totals (run without --update to re-measure, '
+                'or --init to rebuild)' % (lo, hi, nxt))
+    return None
+
+
+def confirm_init_wipe(state, argv):
+    """Refuse a destructive --init unless the user confirms it."""
+    passes = state.get('passes') or []
+    if not (passes or state.get('totals') or state.get('reg_hashes')):
+        return
+    if any(f in argv for f in ('--yes', '-y', '--force', '-f', '--confirm')):
+        return
+    detail = ('%d recorded pass%s' % (len(passes), '' if len(passes) == 1 else 'es')
+              if passes else 'the cumulative ledger')
+    msg = ('pass_measure: --init would wipe %s and all cumulative totals in state.json'
+           % detail)
+    try:
+        ans = input(msg + '; type "yes" to continue: ')
+    except (EOFError, OSError, KeyboardInterrupt):
+        ans = ''
+    if ans.strip().lower() not in ('y', 'yes'):
+        sys.exit(msg + '; refusing without confirmation (re-run with --yes or pipe "yes")')
+
+
 def maxscan():
     """Rank the whole corpus by declared text size and store the maximum."""
     if not os.path.exists(STATE):
@@ -419,7 +476,7 @@ def main():
     argv = sys.argv[1:]
     if '--maxscan' in argv:
         return maxscan()
-    rest = [a for a in argv if not a.startswith('--')]
+    rest = [a for a in argv if not a.startswith('-')]
     lo, hi = int(rest[0]), int(rest[1])
     if '--init' in argv:
         mode = 'init'
@@ -427,13 +484,13 @@ def main():
         mode = 'update' if '--update' in argv else 'measure'
     if '--json' in argv and mode != 'measure':
         sys.exit('pass_measure: --json is read-only; run --update/--init as a separate call')
-    if mode == 'update' and os.path.exists(STATE):
-        for i, p in enumerate(load_state().get('passes', [])):
-            if p.get('chunks') == [lo, hi]:
-                sys.exit('pass_measure: chunks %d-%d are already recorded as pass %d in '
-                         'state.json; refusing to double-count totals (run without '
-                         '--update to re-measure, or --init to rebuild)'
-                         % (lo, hi, i + 1))
+    old_state = load_state() if os.path.exists(STATE) else None
+    if mode == 'init' and old_state is not None:
+        confirm_init_wipe(old_state, argv)
+    if mode == 'update' and old_state is not None:
+        conflict = counted_conflict(old_state, lo, hi)
+        if conflict:
+            sys.exit('pass_measure: ' + conflict)
 
     m = measure(lo, hi)
     if '--json' in argv:
@@ -445,12 +502,11 @@ def main():
         return
     state = {'passes': [], 'totals': collections.Counter(), 'reg_hashes': set(),
              'max_text': None}
-    if os.path.exists(STATE) and mode != 'init':
-        s = load_state()
-        state['reg_hashes'] = set(s.get('reg_hashes', []))
-        state['passes'] = s.get('passes', [])
-        state['totals'] = collections.Counter(s.get('totals', {}))
-        state['max_text'] = s.get('max_text')
+    if old_state is not None and mode != 'init':
+        state['reg_hashes'] = set(old_state.get('reg_hashes', []))
+        state['passes'] = old_state.get('passes', [])
+        state['totals'] = collections.Counter(old_state.get('totals', {}))
+        state['max_text'] = old_state.get('max_text')
 
     # record-hash match against all known registration hashes (cross-pass)
     known = state['reg_hashes'] | set(m['reg_hashes'])
@@ -463,14 +519,7 @@ def main():
 
     # merge into state
     state['reg_hashes'] = sorted(set(state['reg_hashes']) | set(m['reg_hashes']))
-    if mode == 'update':
-        state['passes'].append({
-            'chunks': [lo, hi], 'range': '%s-%s' % (m['first'], m['last']),
-            'files': m['files'], 'sum_size': m['sum_size'],
-            'classes': dict(m['classes']),
-            'regs': len(m['reg_hashes']), 'reg_distinct': len(set(m['reg_hashes'])),
-            'records': len(m['records']), 'record_unmatched': len(unmatched),
-        })
+    state['passes'].append(pass_entry(m, lo, hi, unmatched))
     t = state['totals']
     t['files'] += m['files']
     t['sum_size'] += m['sum_size']

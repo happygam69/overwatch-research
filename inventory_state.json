@@ -1,22 +1,22 @@
 {
  "version": 1,
- "generated": "2026-12-23",
+ "generated": "2026-12-24",
  "inventory_file": "inventory.jsonl",
  "protocol": "INVENTORY_PROTOCOL.md",
- "source_group": "ranges_groups/group_01 + ranges_groups/group_02 + ranges_groups/group_03 + ranges_groups/group_04 + ranges_groups/group_05 (byte-identical copies of ranges/*.md; verified)",
+ "source_group": "ranges_groups/group_01 + ranges_groups/group_02 + ranges_groups/group_03 + ranges_groups/group_04 + ranges_groups/group_05 + ranges_groups/group_06 (byte-identical copies of ranges/*.md; verified)",
  "counts": {
-  "entities": 345,
-  "occurrences": 1086,
+  "entities": 391,
+  "occurrences": 1239,
   "by_kind": {
-   "component": 188,
-   "construct": 111,
-   "implementation_family": 35,
-   "library": 1,
-   "subsystem": 8,
+   "component": 222,
+   "construct": 119,
+   "implementation_family": 37,
+   "library": 2,
+   "subsystem": 9,
    "system": 2
   },
   "by_confidence": {
-   "evidence": 334,
+   "evidence": 380,
    "inference": 2,
    "mixed": 9
   }
@@ -200,10 +200,43 @@
    "passes": "62-77 (no post-hoc appendix; all records after pass 22)",
    "entities_contributed": 41,
    "occurrences": 121
+  },
+  "group_06": {
+   "status": "done",
+   "records": 16,
+   "record_files": [
+    "ranges/0x140d17280-0x140d3dd60.md",
+    "ranges/0x140d3dfa0-0x140d67540.md",
+    "ranges/0x140d67af0-0x140d84290.md",
+    "ranges/0x140d844a0-0x140d9c1f0.md",
+    "ranges/0x140d9c280-0x140db10d0.md",
+    "ranges/0x140db2e30-0x140dc7700.md",
+    "ranges/0x140dc7ce0-0x140de7050.md",
+    "ranges/0x140de7350-0x140e0ced0.md",
+    "ranges/0x140e0dc10-0x140e3ce90.md",
+    "ranges/0x140e3d190-0x140e60740.md",
+    "ranges/0x140e61700-0x140e87ba0.md",
+    "ranges/0x140e87e60-0x140ead6e0.md",
+    "ranges/0x140ead780-0x140ed42c0.md",
+    "ranges/0x140ed4df0-0x140efa390.md",
+    "ranges/0x140efa660-0x140f147b0.md",
+    "ranges/0x140f17280-0x140f3a330.md"
+   ],
+   "text": {
+    "start": "0x140d17280",
+    "end": "0x140f3a330"
+   },
+   "chunks": {
+    "first": "chunk_0694.txt",
+    "last": "chunk_0822.txt"
+   },
+   "passes": "78-95 (no post-hoc appendix; all records after pass 22; pass 81 is a full in-place re-read of the 2026-12-01 record, pass 82 a revision-2 full read, pass 83 a 2026-12-04 full re-read with addendum)",
+   "entities_contributed": 46,
+   "occurrences": 153
   }
  },
  "merges": [],
- "merge_note": "No entity-entity merges in group_05: every cross-group construct sighted in passes 62-77 was absorbed as new occurrences into the existing group_01/02/03/04 entities (the belt INV-0303 with its completion milestones; the stub belt INV-0259 with four more waves and the FUN_140d11570 registrar answer to T61-1; the store-row chain INV-0145 with the fourth variant; the handle table INV-0109; the per-session type table INV-0067; hash families A/C/F INV-0057/0075/0229 at their new canonical anchors; the masked-pointer layer INV-0046 with new salts and the 8th session-root-magic sighting; the window-cache/name-window family INV-0192; the hotfix verifier INV-0060 with its two applier walkers; the clip pipeline INV-0266 + share-code serializer INV-0279 consumed by the pass-64 recorder; the JamMessage runtime INV-0103 sighted from the Jam session client and the net-message tier; the [VC] voice client INV-0193 with its tracker layer; the anti-tamper traps INV-0048 (second/third sightings naming the guarded subsystems); the GUID slot registry INV-0154; the bitstream codec INV-0071 with the width-ladder net-view codec; the JSON DOM INV-0096 as the Bleep validator's parser; the event-tag IPC INV-0068 with the DOM-object provider shift; the demo magic INV-0147; the BattlePass page-name table INV-0304 second instance; the serializer reader family INV-0079; the introsort family INV-0084; and the stratum INV-0044 carried by pass 70's boundary line only, since the pass-62+ records replaced the closing stratum line with per-tier boundary states). The near-merge candidates were kept separate on purpose: the world-side overhead-row engine is the named counterpart of the layout-side row engine (one pipeline, two named halves per CODE_MAP's convention row), the recorder control tier is anticipated as a distinct tier by INV-0266's own summary, and the net-message protocol tier is the Jam library's client-side sibling per the pass-75 record. Group_05 contributes 41 new constructs; the staging part inventory_parts/group_05.jsonl carries the new entities plus {continue: INV-NNNN, occurrences: [...]} directives recording every absorbed occurrence, so the merge is reproducible from the part file alone.",
+ "merge_note": "No entity-entity merges in group_06: every cross-group construct sighted in passes 78-95 was absorbed as new occurrences into the existing group_01-05 entities (26 of them: the masked-chain layers INV-0046/INV-0067/INV-0109 with the hardened container idiom and the TLS-slot refcount answer; the anti-tamper gates INV-0048 grown to ten inline sightings; the bitstream codec INV-0071 through the FourCC-tagged DOM-value tier's x104/x53 census; six more introsorts into INV-0084; hash families A/C into INV-0057/INV-0075 incl. the 128-bit-key cache and the +0x1e10 map reader; the DOM tag namespaces into INV-0068; the name-window/module-relative name registry reclassification into INV-0192; eight singleton stub waves into INV-0259; the 0x5e0-B timeline band read whole into INV-0277; the hit-row schema correction into INV-0307; the world-iterator quartet into INV-0308; the XOR-float table completion into INV-0253; the CRT-math identifications into INV-0282; the trie engine halves into INV-0331; the second curve table + consumers into INV-0341; the entity-view consumer strata into INV-0338; the world-query BVH engine into INV-0343; the event/tracker consumer front into INV-0345; the 0x14238… reader family into INV-0079; the collider/curve band into INV-0174; the killcam-track emitters into INV-0266; the overwatch:// scheme into INV-0301). The near-merge candidates were kept separate on purpose (see notes). Group_06 contributes 46 new constructs (INV-0346..INV-0391); the staging part inventory_parts/group_06.jsonl carries the 46 new entity lines plus 26 continue-lines.",
  "name_to_id": {
   "DEFLATE (zlib-format) inflate implementation family": "INV-0001",
   "NVAPI stub layer": "INV-0002",
@@ -549,24 +582,70 @@
   "Entity-view movement/pose runtime (velocity control, swept collision, 0xf150-B pose object)": "INV-0342",
   "World-query/LOS + VFX-attach walker tier (0x31580-B VFX-query object)": "INV-0343",
   "Entity-panel/widget linkage tier (0x88-row registries, observer panels, media gate)": "INV-0344",
-  "Event/tracker manager (0x8e8-B, timed retire, query/selection engine)": "INV-0345"
+  "Event/tracker manager (0x8e8-B, timed retire, query/selection engine)": "INV-0345",
+  "LOS/vision consumer and eye-state placement tier": "INV-0346",
+  "Query-definition bitstream codec and DOM serializer tier": "INV-0347",
+  "Blend-stack VM and pose-graph engine (hero-entity client animation)": "INV-0348",
+  "Particle/VFX definition tier (text format, keyframe tracks, particle pool)": "INV-0349",
+  "Rich-text renderer and text-to-record parser (colour tags, string cache)": "INV-0350",
+  "Collision-shape runtime (ingest, graph deserializer, distance, sweep walker)": "INV-0351",
+  "Physics-filter and damage/range calculator": "INV-0352",
+  "Entity-view world-pose service getter family": "INV-0353",
+  "Collision-shape service face (shape query/copy, weapon-fire state machine)": "INV-0354",
+  "Per-tile segment emitter and neighbour-id collector": "INV-0355",
+  "World-state service belt (reset, overlay rows, observer attach)": "INV-0356",
+  "Widget-class ctor belt and view-object service tail": "INV-0357",
+  "Entity-front weapon/fire state machine and eye/impact resolver": "INV-0358",
+  "Weapon-tier observer/config machines (config builder, 9/10-slot binds, impact records)": "INV-0359",
+  "Per-frame query/trace masters and throttled update belt": "INV-0360",
+  "Angular-interval visibility compiler (firstAngleSize construct)": "INV-0361",
+  "Net-replication field publisher (component→network field sync)": "INV-0362",
+  "Class factory ladder and geometry probe set (hull/sphere/segment casts)": "INV-0363",
+  "Class-dispatched per-target scorer": "INV-0364",
+  "Projectile-set service belt (LOS sweeps, differ/merge cascade, aim geometry)": "INV-0365",
+  "Entity-arena/inspect stratum (arena-update, snapshot and widget zones)": "INV-0366",
+  "FourCC-tagged DOM-value bitstream codec (17 value kinds)": "INV-0367",
+  "Widget binding and lifecycle tier (subscription octet, observer fan-out)": "INV-0368",
+  "World-space radial-placement engine": "INV-0369",
+  "Widget-side DOM provider belt (DOM-bound 5-param providers)": "INV-0370",
+  "Easing/interp function library (4-arg float curves)": "INV-0371",
+  "DOM template cache and property-id emitter registry": "INV-0372",
+  "Widget attach/emit engine and animation-blend family": "INV-0373",
+  "In-world overhead-marker widget tier": "INV-0374",
+  "Cubic/quartic solver and ray-intersection math belt": "INV-0375",
+  "Attach/spawn state machine (generic attach pipeline)": "INV-0376",
+  "Client-object accessor and visibility/region resolver belt": "INV-0377",
+  "Object-cache and handle tier (clock-eviction key cache, TLS-slot refcount)": "INV-0378",
+  "Entity-view movement/collision runtime": "INV-0379",
+  "DOM element table (3-key, 64 buckets) and priority provider table": "INV-0380",
+  "AABB interval BVH (SAH insert, four-case rotate)": "INV-0381",
+  "Arc-length path sampler": "INV-0382",
+  "Widget element-list machinery (slot-reconcile master, 0xfc0-B element rows)": "INV-0383",
+  "Trail/beam path emitter tier (sampler/constraint device tier)": "INV-0384",
+  "Virtual-list row-position cache": "INV-0385",
+  "Spatial query-callback class and funnel/LOD point picker": "INV-0386",
+  "Log-linear (HDR) histogram utility": "INV-0387",
+  "ProTelemetry/Bleep protobuf message tier (pb 2.6.1)": "INV-0388",
+  "Sweep/cast API (0x141ae/0x141b1 band, 0x560-B sweep object)": "INV-0389",
+  "0x14206… render-math helper band (projection/nearest-point family)": "INV-0390",
+  "rsqrt Newton-refinement constant blocks": "INV-0391"
  },
- "next_group": "group_06",
+ "next_group": "group_07",
  "coverage": {
-  "records_done": 76,
+  "records_done": 92,
   "records_total": 275,
   "text": {
    "start": "0x140001000",
-   "end": "0x140d16d70"
+   "end": "0x140f3a330"
   },
-  "note": "group_01 = passes 1-17 of the registry-machine era; group_02 = passes 18-31 (the registry tail plus the engine-runtime stratum head); group_03 = passes 32-42 (the gameplay/presentation/replay/social/store strata); group_04 = passes 43-61 (the UI screen tier, hero-record engine, settings/backend, store, cosmetic/aim/roster tiers, markers, script DSL, voice client, view/camera engine and the HUD/UI data-provider belt head); group_05 = passes 62-77: the provider belt completion (the overhead-UI row engine both sides + the refresh cascade, docs/provider-belt.md), the killcam/highlight recorder control tier (docs/recorder-tier.md), the social/menu stratum (party frames, team/queue HUD, store-catalog/map-browser, career/hero-stats, friends/battle-pass/emblem), the Battle.net authentication tower (docs/auth-tier.md), the Jam session client + Bleep JSON-Schema engine + record-store/trie tier, the AI avoidance-goal and CFPS capture belts, the entity-view runtime tier (docs/entity-view-runtime.md, passes 72-74), the net-message protocol tier, the movement/pose runtime and the query/panel-binding tier with the event/tracker manager."
+  "note": "group_01 = passes 1-17 of the registry-machine era; group_02 = passes 18-31 (the registry tail plus the engine-runtime stratum head); group_03 = passes 32-42 (the gameplay/presentation/replay/social/store strata); group_04 = passes 43-61 (the UI screen tier, hero-record engine, settings/backend, store, cosmetic/aim/roster tiers, markers, script DSL, voice client, view/camera engine and the HUD/UI data-provider belt head); group_05 = passes 62-77: the provider belt completion, the recorder control tier, the social/menu stratum, the Battle.net authentication tower, the Jam session client + Bleep JSON-Schema engine + record-store/trie tier, the AI avoidance-goal and CFPS capture belts, the entity-view runtime tier, the net-message protocol tier, the movement/pose runtime and the query/panel-binding tier; group_06 = passes 78-95: the LOS/vision consumer front and the world-query BVH engine, the hero-entity client animation/pose-graph tier and the collision-shape runtime, the entity-view world-pose service tier, the entity-front/world-anchor stratum (weapon/fire front, angular-interval visibility compiler, per-target scorer, projectile-set service belt, entity-arena/inspect stratum and the FourCC-tagged DOM-value bitstream codec), the radial-placement engine, the widget-side DOM provider belt, the DOM template cache, the widget attach/emit engine + animation-blend family, the in-world overhead-marker widget tier with its solver belt, the client-object accessor/visibility belt and the attach/spawn state machine, the object-cache/handle tier, the entity-view movement/collision runtime, the AABB interval BVH + widget element-list machinery + trail/beam emitter tier, and the ProTelemetry/Bleep protobuf message tier (opens; mid-catalogue at the group boundary)."
  },
  "notes": [
-  "Pass numbering: group_05 covers passes 62-77 in 16 records (0x140b135a0-0x140d16d70); pass numbering is taken from each record's own heading (the pass-72 record documents the user override that applied the 5-chunk intent at the real resume point 0647-0651).",
-  "Id continuity: group_05's 41 new entities take INV-0305..INV-0345 in address order at first merge (inventory.jsonl stays address-sorted, so file line number is not the id -- the group_05 entities interleave after and before the out-of-group anchors such as INV-0196 (0x140d1xxxx), INV-0197 (0x143851c90) and INV-0304's data-side span).",
-  "No entity-entity merges: every cross-group continuation was absorbed as occurrences; each candidate was checked against the record evidence (the row-engine pair is two named halves of one pipeline per CODE_MAP; the recorder control tier is INV-0266's anticipated successor; the net-message tier is the Jam library's client-side sibling per the pass-75 record; the BattlePass page-name table second instance is byte-shape-identical to INV-0304's eight page names).",
-  "Confidence roll-up: every group_05 entity is evidence (summaries quote the records; the records' own [inference] labels -- e.g. the radial-slot allocator's purpose, the masker's streamer-mode role, the event-accumulator's combat-log shape -- stay inline in the notes and aliases where the record wrote them).",
-  "The names index is unchanged: group_05 records carry no Post-hoc string inventory appendix (passes 62-77), so scripts/inventory_names.py --write regenerates the same rows and the audit's names_index check is unaffected.",
-  "No historical record, CODE_MAP.md, SYNTHESIS.md, docs/ or state.json was modified; the working tree changes inventory.jsonl, inventory_state.json, inventory_parts/group_05.jsonl and INVENTORY_PROTOCOL.md (coverage snapshot)."
+  "Pass numbering: group_06 covers passes 78-95 in 16 records (0x140d17280-0x140f3a330); pass numbers are taken from each record's own heading (pass 81 is a RE-READ IN FULL of the 2026-12-01 first record; pass 82 is revision 2; pass 83 carries a full 2026-12-04 re-read + addendum -- none of them --update).",
+  "Id continuity: group_06's 46 new entities take INV-0346..INV-0391 in address order at first merge; three of them are far-band anchors outside the group's .text range (INV-0389 the 0x141ae/0x141b1 sweep/cast API at 0x141adca30, INV-0390 the 0x14206… render-math helper band at 0x1420666b0, INV-0391 the rsqrt Newton blocks at 0x143115d90) so inventory.jsonl stays address-sorted with them last.",
+  "No entity-entity merges: every cross-group continuation was absorbed as occurrences (the key ones: the store-row/type-table/bucket-table chains into INV-0046/INV-0067/INV-0109; the FNV-1a anti-tamper gates into INV-0048; the bitstream reader/writer census into INV-0071; six introsorts into INV-0084; the 0x5e0-B keyframe-track/timeline band into INV-0277; the name-window registry reclassification into INV-0192; the module-relative name registry and its ring into INV-0192; the 0x142cb… collider/curve band into INV-0174; the eight singleton-stub waves into INV-0259; the compressed-bitset trie engine + 0x1e10 map into INV-0331; the DAT_14415fbe0/DAT_14416fbe0 curve tables into INV-0341; the entity-view runtime consumer strata into INV-0338; the world-query BVH engine and the 0x450-B sweep record into INV-0343; the event/tracker consumer front into INV-0345; the killcam-track emitters into INV-0266; the overwatch:// scheme sighting into INV-0301). Kept separate on purpose: the pass-91 movement/collision runtime (new INV-0379) is not merged into INV-0342 (different object models: +0x10d0 bit-fenced state object vs the 0xf150-B pose object); the widget-side DOM provider belt (new INV-0370) is not merged into INV-0303 (new 5-param signature, probe slot 0x5b, different service accessor family per the pass-90 record); the trail/beam generator (new INV-0384) is not merged into INV-0289 (different band, 0x578 vs 0x470 sample walks); the AABB interval BVH (new INV-0380) is not merged into the marker-segment BVH of INV-0343 ('the first one the read has met that is not the marker segment runtime').",
+  "Confidence roll-up: every group_06 entity is evidence (summaries quote the records; the records' own [inference] labels -- e.g. the blend-stack VM's animation-blend-graph reading, the directional/off-screen-indicator reading of the visibility compiler's rect emit, the HDR histogram's use, the collision-entity cache's 128-bit key -- stay inline in the notes).",
+  "The names index is unchanged: group_06 records carry no Post-hoc string inventory appendix (passes 78-95), so scripts/inventory_names.py --write regenerates the same rows and the audit's names_index check is unaffected.",
+  "No historical record, CODE_MAP.md, SYNTHESIS.md, docs/ or state.json was modified; the working tree changes inventory.jsonl, inventory_state.json, inventory_parts/group_06.jsonl and INVENTORY_PROTOCOL.md (coverage snapshot)."
  ]
 }
