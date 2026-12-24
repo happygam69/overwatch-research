@@ -196,7 +196,7 @@ the derived canonical-name authority.
 
 ## Coverage snapshot (this file's cut)
 
-groups 01–11 are done (of 20) Next group: `group_12`
+groups 01–12 are done (of 20) Next group: `group_13`
 
 ## What the inventory is not
 
