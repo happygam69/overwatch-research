@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""Build inventory_parts/group_17.jsonl from the historical records of group_17.
+
+Group_17 = passes 226-238, ranges 0x142731b60-0x1429425c0 (13 records).
+New entities take INV-0795.. (next free after group_16's INV-0794) in
+address order at first merge; cross-group constructs are emitted as
+{"continue": "INV-NNNN", ...} directives. Every occurrence quotes/paraphrases
+its record; address spans use the record's own forms (en-dash); chunks come
+from the record's own chunk headings.
+"""
+import json
+import os
+
+from g17_common import ENTITIES, CONTINUES
+
+from g17_entities_a import build_a
+from g17_entities_b import build_b
+from g17_entities_c import build_c
+from g17_entities_d import build_d, build_continues
+
+build_a()
+build_b()
+build_c()
+build_d()
+build_continues()
+
+# assign ids in address order of the entity-level start span
+def start_key(e):
+    s = e['address_span']['start'][2:]
+    prefix = ''
+    for ch in s:
+        if ch in '0123456789abcdef':
+            prefix += ch
+        else:
+            break
+    return int(prefix, 16)
+
+ENTITIES.sort(key=start_key)
+NEXT_ID = 795  # group_16 contributed INV-0757..INV-0794
+for i, e in enumerate(ENTITIES):
+    e['id'] = 'INV-%04d' % (NEXT_ID + i)
+
+PART = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                    'inventory_parts', 'group_17.jsonl')
+with open(PART, 'w', encoding='utf-8') as f:
+    for e in ENTITIES:
+        f.write(json.dumps(e, ensure_ascii=False) + '\n')
+    for c in CONTINUES:
+        f.write(json.dumps(c, ensure_ascii=False) + '\n')
+
+print('wrote %s: %d new entities (INV-0795..INV-%04d), %d continue directives'
+      % (PART, len(ENTITIES), NEXT_ID + len(ENTITIES) - 1, len(CONTINUES)))

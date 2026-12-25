@@ -51,10 +51,10 @@ def build_c(entity, continue_with, occ, chunks):
 
     # INV-0400: the pb runtime gets its defining bodies (206-208)
     continue_with('INV-0400', [
-        occ(201, '0x1423fb…–0x1423ff…',
+        occ(201, '0x1423fbxxx–0x1423ffxxx',
             'The 201 record\'s T-200 carried set gains named defs behind the cursor: FUN_14241cb10 (enum-out-of-range -> unknown fields), the 0x142436… RegisterExtension family (FUN_1424361f0), the 0x142448… descriptor.pb option handles (FUN_142448440/4a0/470/4d0/89d0) added to the already-open 0x1423fb…-0x1423ff… band.',
             zone=None),
-        occ(202, '0x1423fb…–0x1423ff…',
+        occ(202, '0x1423fbxxx–0x1423ffxxx',
             'T-200 carried again (the 202 record): "the protobuf runtime defs (0x1423fb…-0x1423ff…, FUN_14241cb10, the 0x142436… RegisterExtension family, the 0x142448… option handles — now including FUN_142448500 the ServiceOptions handle) stay behind the cursor (chunks ~1704+)".',
             zone=None),
         occ(205, '0x1423fb560–0x1423fc210',
@@ -109,7 +109,7 @@ def build_c(entity, continue_with, occ, chunks):
 
     # INV-0446: _DAT_144188200 re-sightings
     continue_with('INV-0446', [
-        occ(201, '0x14235b170–0x14235b8a0',
+        occ(201, '0x144188200',
             'The field_options release FUN_142357b80 "frees the raw ExtensionSet row via _DAT_144188200+0x40" — the allocator singleton\'s vt+0x40 free in the pb extension mechanism.',
             zone=None),
         occ(204, '0x1423c1af0–0x1423c1c80',
