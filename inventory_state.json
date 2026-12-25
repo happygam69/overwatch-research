@@ -3,21 +3,21 @@
  "generated": "2026-12-26",
  "inventory_file": "inventory.jsonl",
  "protocol": "INVENTORY_PROTOCOL.md",
- "source_group": "ranges_groups/group_01 + ranges_groups/group_02 + ranges_groups/group_03 + ranges_groups/group_04 + ranges_groups/group_05 + ranges_groups/group_06 + ranges_groups/group_07 + ranges_groups/group_08 + ranges_groups/group_09 + ranges_groups/group_10 + ranges_groups/group_11 + ranges_groups/group_12 + group_13 + group_14 + group_15 + group_16 + group_17 + group_18",
+ "source_group": "ranges_groups/group_01 + ranges_groups/group_02 + ranges_groups/group_03 + ranges_groups/group_04 + ranges_groups/group_05 + ranges_groups/group_06 + ranges_groups/group_07 + ranges_groups/group_08 + ranges_groups/group_09 + ranges_groups/group_10 + ranges_groups/group_11 + ranges_groups/group_12 + group_13 + group_14 + group_15 + group_16 + group_17 + group_18 + group_19",
  "counts": {
-  "entities": 833,
-  "occurrences": 2750,
+  "entities": 842,
+  "occurrences": 2806,
   "by_kind": {
    "implementation_family": 48,
-   "component": 513,
+   "component": 516,
    "construct": 170,
-   "subsystem": 73,
+   "subsystem": 78,
    "system": 2,
-   "library": 27
+   "library": 28
   },
   "by_confidence": {
-   "mixed": 40,
-   "evidence": 791,
+   "mixed": 41,
+   "evidence": 799,
    "inference": 2
   }
  },
@@ -594,10 +594,40 @@
    "passes": "239-250 (12 records, all after pass 22 -- no post-hoc appendix; every record read line by line per its method section; every record quotes one pass_index.py run verbatim and re-verifies its >1-KiB gaps with pdata_gaps.py (239/240/241/244/245/246/247/248/250 zero holes/offcuts clean outright, 242 two clean passes, 243 one pdata-resolved ledger-75 offcut, 249 one pdata-resolved ledger-75 hole artifact)); each pass closes or opens a numbered thread: the per-voice criterion/randomisation tier whole (239, T-238-1 bulk CLOSED), the device/spatialiser tier + the T-235-2 priority/kill engine (240, T-239-1 bulk CLOSED), the mixing core + AkSoundSeedWind (241, T-240-1 CLOSED), the SoundSeedWoosh/StereoDelay/streaming-device/SynthOne/TimeStretch/ToneGen/Tremolo wave + the Vorbis decoder opens (242, T-241-1 CLOSED), the Vorbis tail + ATVIQuadDelay/MasteringSuite/McDSP-FutzBox (243, T-242-1 CLOSED), the McDSP Limiter + the Dolby Atmos renderer opens (244, T-243-1 ANSWERED), the Atmos DSP core (245, T-244-1 ANSWERED), the Atmos re-render tier (246, T-245-1 ANSWERED), the Atmos parameter tier closes the plugin + the Enlighten solve core opens (247, T-246-1 ANSWERED), the Enlighten solve runtime (248, T-247-1 bulk), the Enlighten task/dispatch tier (249, T-247-1 named set delivered), and the Enlighten hlrt object model + update engine + analytic kernels (250, T-247-1 narrowed to the GeoCore root band))",
    "entities_contributed": 8,
    "occurrences": 96
+  },
+  "group_19": {
+   "status": "done",
+   "records": 13,
+   "record_files": [
+    "ranges/0x142b10c90-0x142b393f0.md",
+    "ranges/0x142b39520-0x142b4bde0.md",
+    "ranges/0x142b4e520-0x142b567b0.md",
+    "ranges/0x142b5d360-0x142b69020.md",
+    "ranges/0x142b6a550-0x142b73cd0.md",
+    "ranges/0x142b74380-0x142b91fa0.md",
+    "ranges/0x142b92730-0x142bc5cb0.md",
+    "ranges/0x142bc5dd0-0x142be61e0.md",
+    "ranges/0x142be69e0-0x142c0c4a0.md",
+    "ranges/0x142c0c630-0x142c3cbf0.md",
+    "ranges/0x142c3ce20-0x142c72410.md",
+    "ranges/0x142c72570-0x142ca4880.md",
+    "ranges/0x142ca4a20-0x142cca460.md"
+   ],
+   "text": {
+    "start": "0x142b10c90",
+    "end": "0x142cca460"
+   },
+   "chunks": {
+    "first": "chunk_2042.txt",
+    "last": "chunk_2126.txt"
+   },
+   "passes": "251-263 (13 records, all after pass 22 -- no post-hoc appendix; every record read line by line per its method section; every record quotes one pass_index.py run verbatim and re-verifies its >1-KiB gaps with pdata_gaps.py (251/252/253/255/257/261/262 zero holes/offcuts clean outright, 254 one pdata-resolved ledger-75 hole artifact, 256 one pdata-resolved ledger-75 giant artifact, 258 the cleanest class + 98.8% the read's densest fill, 259 one pdata-resolved ledger-75 hole, 260 two pdata-resolved ledger-75 holes + one offcut, 263 four pdata-resolved ledger-75 holes)); each pass closes or opens a numbered thread: the Enlighten belt closes whole (251, T-247-1 CLOSED) and the libvpx VP8/VP9 belt opens (251, T-251-1), the encoder mid tier + the vpx_dsp SSE2 kernel band (252), the fwd-txfm rd arm band incl. the corpus max FUN_142b567b0 571,552 B (253), the encoder-DSP band (254), the decoder DSP idct_add set + the loop-filter tier (255), the loop-filter drivers + the VP8 decoder + the VP9 readers (256), the VP8 encoder whole (257), the 0x142be... transform/quant cluster closed (258, T-256-2 CLOSED), the VP8 RD/token/bitstream tier + the belt CLOSES (259, T-251-1 CLOSED), the vendor-extension tier whole + libcurl #2 opens (260), the row/vector container instantiation tier opens (261), the container tier closes whole + the BNetCommon pb tier opens (262), and the locale belt whole + the Domino physics engine opens with the container closure confirmed (263)",
+   "entities_contributed": 9,
+   "occurrences": 56
   }
  },
  "merges": [],
- "merge_note": "No entity-entity merges in group_18: every cross-group construct sighted in passes 239-250 was absorbed as new occurrences into the existing entities (14 continued entities; the widest are the SoundEngine subsystem INV-0816 (the criterion/device/mixing tier closures, T-234-2 CLOSED), the plugin FX tier INV-0817 (the second and third plugin waves), the source-codec belt INV-0819 (the Wwise-internal raw Vorbis decoder whole) and the Enlighten wrapper subsystem INV-0515 (the vendor solve core beneath it); the rest are single-sight idiom/consumer continuations: INV-0029 (the UCRT workhorses at their densest), INV-0793 (the Debug-CRT /GS flavour + the CPU-probe spike), INV-0013 (the closing magic-statics), INV-0084 (the Vorbis merge sort + the Enlighten SAH sort), INV-0055 (the 3rd/4th 27-prime tables), INV-0062 (the Enlighten worker/queue machinery), INV-0484 (the Oodle-heap guard pair), INV-0498 (the carried T-231 lines), INV-0689 (the two-integration distinction at the device tier) and INV-0522 (the Jenkins + dev2 build roots).",
+ "merge_note": "No entity-entity merges in group_19: every cross-group construct sighted in passes 251-263 was absorbed as new occurrences into the existing entities (17 continued entities, 31 occurrences; the widest are INV-0029 (the CRT workhorses at their densest, four passes), INV-0444 (the container tier's SSO string primitives), INV-0498 (the carried T-231 FT-tail lines, five passes), INV-0450 (the container tier's allocator pair), INV-0055 (the murmur3-fmix64 house idiom), INV-0084 (the collation + adapter sorts), INV-0062 (the libvpx row-threaded encode + the physics job fan), INV-0013 (the dmBody/dmFixture magic-statics), INV-0793 (the delayload fragment), INV-0522 (the Worker\\2_25_0_1 BNetCommon stamp), INV-0492 (the two-instance distinction), INV-0728 (the three-belt pb consumer census), INV-0400 (the enriched T93-5 consumer map), INV-0833 (the root-band closure) and INV-0174 (the 0x142cbxxxx far-band anchor re-identified as the Domino physics tier).",
  "name_to_id": {
   "\"Tank\" engine PDB build-path strings (D:\\Madness\\production\\Worker\\2_25_0_1)": "INV-0522",
   "0x1408bfxxx hero-record row API": "INV-0218",
@@ -1839,15 +1869,42 @@
   "the DolbyWwiseFX/DolbyWwiseFXParams object model + the DGTFProcessorFXVSA714HP/8144HP/DGTFProcessorFXVSAHPImpl<12,0>/<17,1>/DGTFAllocatorWwise class family + the 12/17-channel bed + the dvlim crossfade-limiter framework + the FFT framework + the object-audio render machinery + the 36-term direction kernel + the STFT/MCLT filter-bank tier + the loudness/dynamics kit + the MDCT framework + the multi-resolution render-kernel grid + the 3-plane/5-plane render masters + the channel/pan/config tier + the parameter/config-page tier (the \"s_1_1_4_\" version row + the \"full\\n3608723181,0\\n\" literal)": "INV-0832",
   "Enlighten SDK 3.10.r.0 _blizzard solve core (the vendor enlightenapi/libsrc belt, 247-250)": "INV-0833",
   "the embedded Enlighten solve core whole (passes 247-250, the belt 0x142aae5f0-0x142b10ad0+; a second, separately-compiled Enlighten instance beside the pass-162/170 teEnlighten* wrapper tier)": "INV-0833",
-  "the GeoArray tier + the endian/validator belt (GEIW/GEOSC/GESH/GESG/GERD/GEVS datablock grammar) + the material system + the probe-set SH solver twins + the named task tier (SolveEntireProbeSetTask/FreezeEntireProbeSetTask/UpdateProbeBounceBuffer/DoProbeInterpolationTask) + the octree tier + the 256-direction SH basis + the named GetProbeInterpolants/IsProbeCulled/SolveProbeTaskL1/L2 API + the four L1/L2 plain+temporal solvers + the input-lighting decode family (half-float/RGBE8/RGB9E5/float32) + the nine-per-format cube-map gather giants + SolveIrradianceTask/SolveCubeMapTask/SolveBounceBufferTask/FreezeIrradianceTask/DoResampleBounce + the MeshSimp output classes + the GEMS/GEMF/BODY container + the hlrt (enlighten3hlrt) object model + the sorted-GUID instance registries + the worker thread + the eleven visibility-cull kernels + the seven light integrators + the Sutherland-Hodgman solid-angle form-factor kernel": "INV-0833"
+  "the GeoArray tier + the endian/validator belt (GEIW/GEOSC/GESH/GESG/GERD/GEVS datablock grammar) + the material system + the probe-set SH solver twins + the named task tier (SolveEntireProbeSetTask/FreezeEntireProbeSetTask/UpdateProbeBounceBuffer/DoProbeInterpolationTask) + the octree tier + the 256-direction SH basis + the named GetProbeInterpolants/IsProbeCulled/SolveProbeTaskL1/L2 API + the four L1/L2 plain+temporal solvers + the input-lighting decode family (half-float/RGBE8/RGB9E5/float32) + the nine-per-format cube-map gather giants + SolveIrradianceTask/SolveCubeMapTask/SolveBounceBufferTask/FreezeIrradianceTask/DoResampleBounce + the MeshSimp output classes + the GEMS/GEMF/BODY container + the hlrt (enlighten3hlrt) object model + the sorted-GUID instance registries + the worker thread + the eleven visibility-cull kernels + the seven light integrators + the Sutherland-Hodgman solid-angle form-factor kernel": "INV-0833",
+  "Enlighten GeoCore/GeoBase root band (GeoString/GeoVariant/GeoRGBXTexture/IffReader/IffWriter, RB-tree kit, CPU probe, 251)": "INV-0834",
+  "the GeoCore/GeoBase serialisation kit (pass 251 zones 1-3)": "INV-0834",
+  "the GeoCore heap pair FUN_142b17d60/142b17da0 + the error printer FUN_142b17e90 + the CPU probe FUN_142b18060 + the IffReader/IffWriter pair + the GeoVariant 13-type union + the GeoRGBXTexture RTXE/BODY reader/writer + the RB-tree template trio (std::map/set kit) + the ring-buffer/task-queue allocator base + the avalanche GUID hash": "INV-0834",
+  "Embedded libvpx VP8+VP9 codec belt (fused build, 0x142b1a900-0x142c08dc0)": "INV-0835",
+  "the embedded libvpx VP8/VP9 codec belt (passes 251-259, T-251-1 CLOSED at 259)": "INV-0835",
+  "the vpx codec-API tier + the VP9 decoder whole + the VP9 encoder whole + the VP8 decoder whole + the VP8 encoder whole (one fused link, one heap gate, one rtcd dispatch table, one error raise)": "INV-0835",
+  "Corpus-maximum fdct32x32 rd AVX2 kernel (FUN_142b567b0, 571,552 B)": "INV-0836",
+  "the corpus max function (state.json.max_text, read @253)": "INV-0836",
+  "the largest single function of the whole 119,757-entry corpus": "INV-0836",
+  "GPU vendor-extension tier (AMD AGS/ADL SDK + Intel INTC driver-extension loader, 259-260)": "INV-0837",
+  "the vendor-extension tier (passes 259-260, belt 0x142c08fc0-0x142c10d70)": "INV-0837",
+  "the AMD GPU Services (AGS) SDK + the ADL2_* resolver + the Intel igdext64.dll loader": "INV-0837",
+  "Embedded libcurl HTTP client engine (second instance, 260)": "INV-0838",
+  "libcurl instance #2 (pass 260, belt 0x142c10d70-0x142c36b30+; curl surface ends 0x142c3c8f0)": "INV-0838",
+  "the second full libcurl static link: easy/multi handles, cookies, DNS cache, HTTP engine, schannel SSPI TLS, SOCKS4/5+GSS-API, curl mprintf": "INV-0838",
+  "Row/vector container instantiation tier (C++ vector<T> operator surface, 0x142c3ce20-0x142ca1bc0, 261-262)": "INV-0839",
+  "the row/vector container instantiation tier (passes 261-262, belt 0x142c3ce20-0x142ca1bc0; closure confirmed 263)": "INV-0839",
+  "the C++ std::vector<T>/row-class operator surface: ~60 resize twins, ~45+57 assign twins, the deep-equal operator== cascade, the per-row reset/dtor wave, the POD resize primitives, the uninit-copy pairs": "INV-0839",
+  "BNetCommon Protobuf generated-message tier + presence-field store/subscription engine (262)": "INV-0840",
+  "the BNetCommon pb tier (opens @0x142ca1d40, pass 262; in-range portion 0x142ca1d40-0x142ca4880)": "INV-0840",
+  "Presence.pb.cc + Authentication.pb.cc + the presence-field value-store/subscription engine (the murmur3-fmix64 keyed registry)": "INV-0840",
+  "Locale/message-format belt (collation weights, ICU plural categories, |-grammar formatter, 263)": "INV-0841",
+  "the game's own locale/message-format belt (pass 263, span 0x142ca4a20-0x142cadd00, read whole in-range)": "INV-0841",
+  "the murmur3-fmix64 keyed locale caches + the UTF-8/16 codec kit + the collation/case-map masters + the |-grammar message formatter with its 10-keyword handler table": "INV-0841",
+  "Domino (\"dm\") 3D physics engine (opens @0x142cadf60, 263)": "INV-0842",
+  "the embedded \"dm\" 3D physics engine (pass 263 opens @0x142cadf60; named Domino at pass 265 per docs/domino-physics-engine.md)": "INV-0842",
+  "the \"dmBody\"/\"dmFixture\" reflection schemas + the obfuscated world-slot table + the dynamic AABB-tree broadphase + the contact/island solve pipeline + the GJK simplex kernels + the mesh-cook/hull-build pipeline": "INV-0842"
  },
- "next_group": "group_19",
+ "next_group": "group_20",
  "coverage": {
-  "records_done": 249,
+  "records_done": 262,
   "records_total": 275,
   "text": {
    "start": "0x140001000",
-   "end": "0x142b10ad0"
+   "end": "0x142cca460"
   },
   "note": "group_01 = passes 1-17 of the registry-machine era; group_02 = passes 18-31 (the registry tail plus the engine-runtime stratum head); group_03 = passes 32-42 (the gameplay/presentation/replay/social/store strata); group_04 = passes 43-61 (the UI screen tier, hero-record engine, settings/backend strata); group_05 = passes 62-77 (the provider/HUD/marker strata and the schema tier's opening generations); group_06 = passes 78-95 (the entity-view/weapon/schema-opening strata); group_07 = passes 94-115 (the schema tier's core generations); group_08 = passes 116-135 (the schema tier's later generations); group_09 = passes 136-149 (the schema belt's close; the keyed-set delta-sync engine whole; the sweep/navigation tier whole with the Recast-shaped navmesh; the model/asset content, animation runtime and video/graphics settings-apply tiers opening); group_10 = passes 150-159 (the animation tier closes at 0x141bafdc0; the engine-service belt opens: the engine bootstrap tier whole with the central allocator, manager table and tank_* config; the console-command/cvar subsystem and the typed settings-option framework over teConfigVarValue; the Battle.net/BPay/BGS web-service static configuration belt whole with its static-init orchestrator; the shared config runtime library, inline SHA-1 and the central assert/report master; the worker/async/factory tier (job/fiber core, kind system, handle registry, the anti-tamper factory masters) opening at 0x141c24780 and continuing through the fiber-based worker queues; the in-house printf engine; the crash-reporting tier whole (megadump, BlizzardError/CrashMailer/Symbolizer); the Windows hardware/OS inventory subsystem; the engine time library; the te* utility tier (tePosixUtility path library, UTF codecs, trace ring); the embedded Dear ImGui (docking) + stb_truetype + ImPlot tier whole (0x141c91a60-0x141ce19e0); the localization/telemetry config tracker; the SBA small-block allocator with the OSDirect/JeMalloc/SBAPool metrics; the dataflow-graph expression evaluator (the five width-instantiated interpreter giants); the engine input/window/device runtime tier whole; the Jam/ProcessController client; the telemetry/statsd client with the CN/US ingest endpoints; the first embedded libcurl engine + the AWS SigV4 signer; the teRenderMgr_C startup/window belt; the AMD ADL GPU-telemetry belt; the render-device resource belt; the font/text-shaping engine; the SSAO/HBAO cvar belt); group_11 = passes 160-169 (the render stack below the UI: the lighting/shadow/draw-command tier, the post-process/compute and particle/VFX tiers, the canvas config + teStoreImageMgr + Enlighten wrapper + teScreenShot + ImGui platform belt, the teVidDevice_DX11 device tier, the teVidDeviceMgr_C adapter/startup + render-thread tiers, the render-manager device-object/resource-load belt, the PrimDraw debug-draw tier, the render-manager middle (display machine, shadow-map subsystem, render-graph master, tiled light-cull, 29-pass factory), the shader-manager + effect-instance/trail runtime, and the teCanvas 2D-draw runtime whole); group_12 = passes 170-179 (the Enlighten/SHProxyVolume solve-worker tier whole with its core-data LAMP/LPRO/LSVL format, ImGui debug visualisation and two-layer temporal-upscaler (the 7-pipeline compute path + the DLSS/SL/XeSS/FSR vendor wrappers and their proxy dll tier); the teVidDevice_Prism device/swap-chain tier whole with the 12-pool generational-handle machine, InitializeWindow/DestroyWindow, the deferred-retire rings and the SL interposer loader; the teMoviePlayer media/codec + model-instance/occlusion-draw tiers whole (the 0x144 checksum gate, the SIMD skinning master, the AVX row-copy family); the render-manager scene-assembly continuation (the instance-cull-data build tier, the light-cull/occlusion-query render-graph nodes, the technique-state change engine and render-state block machine); the teDrawContext_Prism command-list tier with its 47-case interpreter; the VMA-shaped GPU heap allocator + heap-stats JSON kit; the fifteen-panel GPU-stats overlay; the generational-handle draw tier; the IK/skeleton-update and two-generation rasterizer cores; the resource-content streaming tier whole (TACT/CASC/HTTP/hotfix four-backend mount, 64-slot resource registry, base/patch manifest merge, the trg CNG-CBC hot-fix block, the load-request scheduler); and the scene-object/attach runtime tier first two-thirds (the transform-math core, the attach/state machines, the physics/constraint step, the 162-KB scene-graph tick master and its per-object/child-update halves, the component swap-in pair, the 0x14203xxx sub-step family and the state-apply belt; the tier continues at 0x142044960+ into group_13)"
  },
@@ -1917,6 +1974,11 @@
   "No entity-entity merges in group_18: every cross-group construct sighted in passes 239-250 was absorbed as new occurrences into the existing entities (14 continued entities; the key continuations are the SoundEngine subsystem INV-0816 extended by the criterion/device/mixing tiers (T-234-2 CLOSED at 241), the plugin FX tier INV-0817 extended by the second and third plugin waves (7 + 4 more families), the source-codec belt INV-0819 extended by the Wwise-internal raw Vorbis decoder (the 'B'-magic RFC-3533 grammar, closed at 243), the Enlighten wrapper subsystem INV-0515 extended by the vendor solve core beneath it, the CRT primitives INV-0029 with the belt's densest UCRT consumers, the UCRT belt INV-0793 with the Debug-CRT /GS flavour + the x200 CPU-probe spike, the 181-B TLS-guard idiom INV-0013 with the belt's closing magic-statics, the introsort family INV-0084 with the Vorbis merge sort + the Enlighten SAH sort, the 27-prime hash family INV-0055 with its 3rd/4th tables, the thread pools INV-0062 with the Enlighten worker/queue machinery, the SBA allocator INV-0484 with the Oodle-heap guard pair, the font engine INV-0498 with the carried T-231 lines, the 191 WWise belt INV-0689 with the two-integration distinction held at the device tier, and the build-path roots INV-0522 gaining the C:\\Jenkins\\ws\\wwise_v2022.1 + the c:\\dev2\\enlighten roots).",
   "Confidence roll-up: 7 of the 8 new entities are evidence (their summaries quote the records' own findings and string/constant evidence -- the IAkPluginMemAlloc.h/AkVBAP/AkSinkCoreAudio SDK paths, the \"AK::IOThread\" and \"AK_MSCoreAudioThread\" thread names, the dvlim/GEIW/GEOSC/GESH/GESG/GERD/GEVS/GEMS/GEMF/BODY magic + assert-string families, the GeoArray.inl enlightensdk-3.10.r.0_blizzard path, the named Enlighten task APIs, the s_1_1_4_ version row); 1 is mixed (the Dolby Atmos renderer, whose Debug-CRT \"non-ship build\" reading is the record's own labelled inference while the vendor identity, version and extent are evidence).",
   "The names index is unchanged: group_18 records carry no Post-hoc string inventory appendix (passes 239-250), so scripts/inventory_names.py --write regenerates the same rows and the audit's names_index check is unaffected.",
-  "No historical record, CODE_MAP.md, SYNTHESIS.md, docs/ or state.json was modified; the working tree changes inventory.jsonl, inventory_state.json and INVENTORY_PROTOCOL.md (coverage snapshot only); inventory_parts/group_18.jsonl is new (built by scripts/g18_entities_{a,b,c,d}.py via scripts/inventory_part_group18.py)."
+  "Pass numbering: group_19 covers passes 251-263 in 13 records (0x142b10c90-0x142cca460); pass numbers are taken from each record's own heading.",
+  "Id continuity: group_19's 9 new entities take INV-0834..INV-0842 in address order at first merge; the part carries the libvpx belt whole (the subsystem entity + the corpus-maximum kernel as its own component), the Enlighten GeoCore/GeoBase root band as the solve core's closing tier, the GPU vendor-extension tier, the second libcurl instance, the row/vector container instantiation tier, the BNetCommon pb + presence-field tier, the locale/message-format belt and the Domino (\"dm\") physics engine opening, all with in-range anchors, so inventory.jsonl stays address-sorted; INV-0834's span (0x142b10c90) precedes some earlier-group far-band anchors in file order -- line number is not the id.",
+  "No entity-entity merges in group_19: every cross-group construct sighted in passes 251-263 was absorbed as new occurrences into the existing entities (17 continued entities, 31 occurrences; the widest are the CRT primitives INV-0029 with the belt's mem* pair at its densest (four passes), the SSO string kit INV-0444 with the container tier's string primitives (three passes), the carried T-231 FT-tail lines INV-0498 (five passes), the central allocator INV-0450 with the container tier's allocator pair, the container/allocator library INV-0055 with the murmur3-fmix64 house idiom, the introsort family INV-0084 with the collation + adapter sorts, the thread pools INV-0062 with the libvpx row-threaded encode + the physics job fan, the 181-B TLS-guard idiom INV-0013 with the dmBody/dmFixture magic-statics, the UCRT belt INV-0793 with the delayload fragment + the POD-resize mem* reuse, the build-path strings INV-0522 with the Worker\\2_25_0_1 BNetCommon stamp, the first libcurl INV-0492 with the two-instance distinction, the pb SDK belt INV-0728 with the three-belt consumer census, the pb runtime INV-0400 with the enriched T93-5 consumer map, the Enlighten solve core INV-0833 with the root-band closure, and the 0x142cbxxxx far-band anchor INV-0174 re-identified as the Domino physics tier).",
+  "Confidence roll-up: 8 of the 9 new entities are evidence (their summaries quote the records' own findings and string/constant evidence -- the verbatim VPX assert catalogue, the 0x9d 0x01 0x2a/0x49 0x83 0x42 sync codes, the cpi->/td->/ctx-> strings, the ADL2_*/_INTC_* name walls, the curl magic 0xc0dedbad/0xbab1e + the Netscape header verbatim, the vector law + the SSO sentinel, the Presence.pb.cc/Authentication.pb.cc assert paths, the \"dmBody\"/\"dmFixture\" field-name tables); 1 is mixed (the Domino physics engine, whose \"dynamics-module namespace\" reading and docs-side Domino naming are the record's own labelled inference while the field-name tables, the packed-handle grammar and the structural whole are evidence).",
+  "The names index is unchanged: group_19 records carry no Post-hoc string inventory appendix (passes 251-263), so scripts/inventory_names.py --write regenerates the same rows and the audit's names_index check is unaffected.",
+  "No historical record, CODE_MAP.md, SYNTHESIS.md, docs/ or state.json was modified; the working tree changes inventory.jsonl, inventory_state.json and INVENTORY_PROTOCOL.md (coverage snapshot only); inventory_parts/group_19.jsonl is new (built by scripts/g19_entities_{a,b,c}.py via scripts/inventory_part_group19.py, pre-validated by scripts/g19_validate_part.py)."
  ]
 }
