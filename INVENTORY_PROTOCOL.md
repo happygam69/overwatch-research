@@ -196,7 +196,9 @@ the derived canonical-name authority.
 
 ## Coverage snapshot (this file's cut)
 
-groups 01–19 are done (of 20) Next group: `group_20`
+groups 01–20 are done (of 20 — **ALL**; the final group closed the inventory
+over the complete read: 275/275 records, `.text` `0x140001000`–`0x142f2c360`).
+There is no next group.
 
 ## What the inventory is not
 
