@@ -3,21 +3,21 @@
  "generated": "2026-12-26",
  "inventory_file": "inventory.jsonl",
  "protocol": "INVENTORY_PROTOCOL.md",
- "source_group": "ranges_groups/group_01 + ranges_groups/group_02 + ranges_groups/group_03 + ranges_groups/group_04 + ranges_groups/group_05 + ranges_groups/group_06 + ranges_groups/group_07 + ranges_groups/group_08 + ranges_groups/group_09 + ranges_groups/group_10 + ranges_groups/group_11 + ranges_groups/group_12 + group_13 + group_14 + group_15 + group_16 + group_17",
+ "source_group": "ranges_groups/group_01 + ranges_groups/group_02 + ranges_groups/group_03 + ranges_groups/group_04 + ranges_groups/group_05 + ranges_groups/group_06 + ranges_groups/group_07 + ranges_groups/group_08 + ranges_groups/group_09 + ranges_groups/group_10 + ranges_groups/group_11 + ranges_groups/group_12 + group_13 + group_14 + group_15 + group_16 + group_17 + group_18",
  "counts": {
-  "entities": 825,
-  "occurrences": 2654,
+  "entities": 833,
+  "occurrences": 2750,
   "by_kind": {
    "implementation_family": 48,
-   "component": 507,
+   "component": 513,
    "construct": 170,
    "subsystem": 73,
    "system": 2,
-   "library": 25
+   "library": 27
   },
   "by_confidence": {
-   "mixed": 39,
-   "evidence": 784,
+   "mixed": 40,
+   "evidence": 791,
    "inference": 2
   }
  },
@@ -565,10 +565,39 @@
    "passes": "226-238 (13 records, all after pass 22 -- no post-hoc appendix; every record read line by line per its method section; every record quotes one pass_index.py run verbatim and re-verifies its >1-KiB gaps with pdata_gaps.py (226/227/230/231 zero holes/offcuts clean outright, 228 one pdata-resolved ledger-75 giant, 229 one offcut artifact, 232/233 one pdata-verified stub/offcut each, 234-238 five consecutive fully-clean reports); each pass closes or opens a numbered thread: the Oodle newLZF/LZB/LRM body (226), the finisher/quantum/SuffixTrie2/newlzhc tail (227, T-224 CLOSED then corrected by 228), the TANS/arrays tail + the DS4 SDK + jemalloc opens (228, ledger 119/120), jemalloc 5.2.0 closes + FreeType opens (229), the FreeType driver belt (230), WinFNT/PCF/BDF/sfnt/rasterizer + zlib 1.1.4 + HarfBuzz 1.3.1 opens (231), the HB shaper machinery closes + NGX + the Wwise plugin FX tier opens (232), the FFT/convolution kernels + six FX families (233), AkFDNReverb closes the FX belt + the dlmalloc heap + the SoundEngine core opens (234), the Ogg/Opus/Vorbis source-codec belt + AkParametricEQ/PeakLimiter/PitchShifter + AkRoomVerb opens (235), AkRoomVerb closes the FX tier for good + Init/Term + the command interpreter (236), the .bnk/HIRC data tier (237), and the CAkLEngine render core + the VBAP/conversion-matrix engine (238))",
    "entities_contributed": 31,
    "occurrences": 126
+  },
+  "group_18": {
+   "status": "done",
+   "records": 12,
+   "record_files": [
+    "ranges/0x142942680-0x14296d9d0.md",
+    "ranges/0x14296daf0-0x142995a40.md",
+    "ranges/0x142996100-0x1429affc0.md",
+    "ranges/0x1429b0380-0x1429d5430.md",
+    "ranges/0x1429d5fc0-0x1429f84a0.md",
+    "ranges/0x142a02d10-0x142a36e00.md",
+    "ranges/0x142a36e30-0x142a6b980.md",
+    "ranges/0x142a6b9f0-0x142aa0ae0.md",
+    "ranges/0x142aa0b20-0x142ac0c40.md",
+    "ranges/0x142ac25a0-0x142ad96b0.md",
+    "ranges/0x142adab70-0x142af5500.md",
+    "ranges/0x142af5ba0-0x142b10ad0.md"
+   ],
+   "text": {
+    "start": "0x142942680",
+    "end": "0x142b10ad0"
+   },
+   "chunks": {
+    "first": "chunk_1959.txt",
+    "last": "chunk_2041.txt"
+   },
+   "passes": "239-250 (12 records, all after pass 22 -- no post-hoc appendix; every record read line by line per its method section; every record quotes one pass_index.py run verbatim and re-verifies its >1-KiB gaps with pdata_gaps.py (239/240/241/244/245/246/247/248/250 zero holes/offcuts clean outright, 242 two clean passes, 243 one pdata-resolved ledger-75 offcut, 249 one pdata-resolved ledger-75 hole artifact)); each pass closes or opens a numbered thread: the per-voice criterion/randomisation tier whole (239, T-238-1 bulk CLOSED), the device/spatialiser tier + the T-235-2 priority/kill engine (240, T-239-1 bulk CLOSED), the mixing core + AkSoundSeedWind (241, T-240-1 CLOSED), the SoundSeedWoosh/StereoDelay/streaming-device/SynthOne/TimeStretch/ToneGen/Tremolo wave + the Vorbis decoder opens (242, T-241-1 CLOSED), the Vorbis tail + ATVIQuadDelay/MasteringSuite/McDSP-FutzBox (243, T-242-1 CLOSED), the McDSP Limiter + the Dolby Atmos renderer opens (244, T-243-1 ANSWERED), the Atmos DSP core (245, T-244-1 ANSWERED), the Atmos re-render tier (246, T-245-1 ANSWERED), the Atmos parameter tier closes the plugin + the Enlighten solve core opens (247, T-246-1 ANSWERED), the Enlighten solve runtime (248, T-247-1 bulk), the Enlighten task/dispatch tier (249, T-247-1 named set delivered), and the Enlighten hlrt object model + update engine + analytic kernels (250, T-247-1 narrowed to the GeoCore root band))",
+   "entities_contributed": 8,
+   "occurrences": 96
   }
  },
  "merges": [],
- "merge_note": "No entity-entity merges in group_17: every cross-group construct sighted in passes 226-238 was absorbed as new occurrences into the existing entities (14 continued entities; the widest are the Oodle library INV-0794 (three occurrences covering the 226 body, the 227 tail and the 228 ledger-119 boundary correction), the font engine INV-0498 (the FreeType rasteriser half + the HarfBuzz shaper half), the WWise belt INV-0689 (the second 2022.1 integration) and the input tier INV-0091 (the Sony pad SDK); the rest are single-sight idiom/consumer continuations: INV-0484 (the JeMalloc metrics resolved against the identified 5.2.0 belt), INV-0522 (the D:\\DEV\\Prometheus build tree), INV-0001 (the FreeType-internal zlib 1.1.4), INV-0013 (the Wwise magic-statics), INV-0084 (the Oodle sort set), INV-0029 (the CRT workhorses from their biggest consumer), INV-0062 (the AudioMgr JobMgr), INV-0055 (the 27-prime rehash family), INV-0488 (the Wwise delayed-import consumers) and INV-0691 (the 191 belt's stream tier distinguished from the 2022.1 belt's own).",
+ "merge_note": "No entity-entity merges in group_18: every cross-group construct sighted in passes 239-250 was absorbed as new occurrences into the existing entities (14 continued entities; the widest are the SoundEngine subsystem INV-0816 (the criterion/device/mixing tier closures, T-234-2 CLOSED), the plugin FX tier INV-0817 (the second and third plugin waves), the source-codec belt INV-0819 (the Wwise-internal raw Vorbis decoder whole) and the Enlighten wrapper subsystem INV-0515 (the vendor solve core beneath it); the rest are single-sight idiom/consumer continuations: INV-0029 (the UCRT workhorses at their densest), INV-0793 (the Debug-CRT /GS flavour + the CPU-probe spike), INV-0013 (the closing magic-statics), INV-0084 (the Vorbis merge sort + the Enlighten SAH sort), INV-0055 (the 3rd/4th 27-prime tables), INV-0062 (the Enlighten worker/queue machinery), INV-0484 (the Oodle-heap guard pair), INV-0498 (the carried T-231 lines), INV-0689 (the two-integration distinction at the device tier) and INV-0522 (the Jenkins + dev2 build roots).",
  "name_to_id": {
   "\"Tank\" engine PDB build-path strings (D:\\Madness\\production\\Worker\\2_25_0_1)": "INV-0522",
   "0x1408bfxxx hero-record row API": "INV-0218",
@@ -1786,15 +1815,39 @@
   "the device thread fn + the \"AK BusTask Graph\"/\"VoiceGraph\"/\"ProcessVoices WhenAll\" pipelines + the per-voice positioning pass + the dry/wet bus mix master": "INV-0824",
   "Wwise SpatialAudio registry and VBAP/conversion-matrix engine (AkVBAP.h, pass 238)": "INV-0825",
   "the SpatialAudio/game-object registry + the VBAP/conversion-matrix engine (pass 238 zones 3-6)": "INV-0825",
-  "the rdtsc-seeded SpatialAudio objects + the MurmurHash3-fmix32 game-object registry + the master conversion-matrix builder FUN_142930180 (the 238 range max) + the AkVBAP.h source path": "INV-0825"
+  "the rdtsc-seeded SpatialAudio objects + the MurmurHash3-fmix32 game-object registry + the master conversion-matrix builder FUN_142930180 (the 238 range max) + the AkVBAP.h source path": "INV-0825",
+  "Wwise per-voice criterion/randomisation tier (action runners, switch-container engine, RTPC randomiser, envelope kernel, 239)": "INV-0826",
+  "the per-voice criterion & randomisation tier (pass 239, T-238-1 bulk)": "INV-0826",
+  "the action-tier state bodies + game-object/aux registry kit + switch-container/custom-criterion engine + pending-pool state machine + RTPC/randomiser engine + running-event/voice management + criterion-tree resolvers + MIDI varint reader": "INV-0826",
+  "Wwise device/spatialiser tier (multi-position + VBAP/convex-hull engine, sink-plugin devices, envelope runners, 240)": "INV-0827",
+  "the device/spatialiser tier (pass 240, T-239-1 bulk)": "INV-0827",
+  "the MIDI/sample feed pair + the game-object listener-slot kit + the sound-source state machine + the multi-position installers + the RTPC/aux randomisation engine + the sink-plugin base + the batch envelope runners + the T-235-2 virtual-voice priority/kill engine + the sink device + the notification observer belt": "INV-0827",
+  "Wwise mixing core and source-codec tail (AkMatrixMixer/mix-bus kernels, AkAudioSrc resampler, AkSoundSeedWind, 241)": "INV-0828",
+  "the sink-endpoint/codec-kernel continuation + the AkSoundSeedWind source plugin (pass 241, T-240-1)": "INV-0828",
+  "the sink device reset/prepare/post trio + the render-thread loop body + the AkMatrixMixer kernel family + the mix-bus giants + the resample/interpolation kernels + the int16 SRC readers + the int16<->float convert belt + the master voice-mix + the +0x34 kind dispatcher octave 2 + the AkSoundSeedWind plugin whole-to-tail": "INV-0828",
+  "Wwise first-party source/FX plugin wave and streaming-source device tier (SoundSeed pair, StereoDelay, SynthOne, TimeStretch/PhaseVocoder, ToneGen, Tremolo, \"AK::IOThread\" + buddy-bank, 242)": "INV-0829",
+  "the first-party source/FX plugin belt's next band + the streaming-source device tier (pass 242)": "INV-0829",
+  "the AkSoundSeedWind 2/4-ch render tails + the AkSoundSeedWoosh plugin whole + the delay-family kernels + the AkStereoDelayFX whole + the CAkStreamMgr-shaped stream-device state machine + the \"AK::IOThread\" bootstrap + the banked two-level buddy allocator + AkSynthOne whole + AkTimeStretch + the AkPhaseVocoderDoneRight phase-lock core + the PVDR peak heap + AkToneGen + AkTremoloFX": "INV-0829",
+  "Wwise Vorbis decoder whole + the ATVIQuadDelay/Mastering Suite/McDSP FutzBox plugin wave (243)": "INV-0830",
+  "the Vorbis decoder tail (T-242-1) + the ATVI/MasteringSuite/McDSP plugin wave (pass 243)": "INV-0830",
+  "the Vorbis IMDCT/huffman/bark-map/X-sort tables + the residue-value kernel family + the AVX-512 floor-apply pair + the ATVIQuadDelay plugin whole (9 SDK paths) + the Mastering Suite whole (the audiomaster module belt: compressor/limiter/filter/soft-limiter + the RBJ biquad cookbook) + the McDSP FutzBox partner plugin (the first Partners\\ tree) + the 164-arm preset dispatch": "INV-0830",
+  "Wwise-partner McDSP Limiter plugin (five LimiterProcess*FloatImpl DSP kernels, 244)": "INV-0831",
+  "the McDSP Limiter plugin whole (pass 244, T-243-1 move 1)": "INV-0831",
+  "the third Partners\\McDSP\\ plugin: McDSPLimiterFX + the mono/stereo/surround-5.1/surround-7.1/multichannel LimiterProcess*FloatImpl kernels + the 600-row interpolation-table limiter law + the 0x22610-B multichannel object": "INV-0831",
+  "Dolby Atmos renderer plugin whole (DolbyAtmosPlugin_v114 v1.1.4, DGTF* object model, Debug-CRT build, 244-247)": "INV-0832",
+  "the Dolby Atmos renderer (passes 244-247, the plugin belt 0x142a02d10-0x142aae580; closes at 0x142aae580)": "INV-0832",
+  "the DolbyWwiseFX/DolbyWwiseFXParams object model + the DGTFProcessorFXVSA714HP/8144HP/DGTFProcessorFXVSAHPImpl<12,0>/<17,1>/DGTFAllocatorWwise class family + the 12/17-channel bed + the dvlim crossfade-limiter framework + the FFT framework + the object-audio render machinery + the 36-term direction kernel + the STFT/MCLT filter-bank tier + the loudness/dynamics kit + the MDCT framework + the multi-resolution render-kernel grid + the 3-plane/5-plane render masters + the channel/pan/config tier + the parameter/config-page tier (the \"s_1_1_4_\" version row + the \"full\\n3608723181,0\\n\" literal)": "INV-0832",
+  "Enlighten SDK 3.10.r.0 _blizzard solve core (the vendor enlightenapi/libsrc belt, 247-250)": "INV-0833",
+  "the embedded Enlighten solve core whole (passes 247-250, the belt 0x142aae5f0-0x142b10ad0+; a second, separately-compiled Enlighten instance beside the pass-162/170 teEnlighten* wrapper tier)": "INV-0833",
+  "the GeoArray tier + the endian/validator belt (GEIW/GEOSC/GESH/GESG/GERD/GEVS datablock grammar) + the material system + the probe-set SH solver twins + the named task tier (SolveEntireProbeSetTask/FreezeEntireProbeSetTask/UpdateProbeBounceBuffer/DoProbeInterpolationTask) + the octree tier + the 256-direction SH basis + the named GetProbeInterpolants/IsProbeCulled/SolveProbeTaskL1/L2 API + the four L1/L2 plain+temporal solvers + the input-lighting decode family (half-float/RGBE8/RGB9E5/float32) + the nine-per-format cube-map gather giants + SolveIrradianceTask/SolveCubeMapTask/SolveBounceBufferTask/FreezeIrradianceTask/DoResampleBounce + the MeshSimp output classes + the GEMS/GEMF/BODY container + the hlrt (enlighten3hlrt) object model + the sorted-GUID instance registries + the worker thread + the eleven visibility-cull kernels + the seven light integrators + the Sutherland-Hodgman solid-angle form-factor kernel": "INV-0833"
  },
- "next_group": "group_18",
+ "next_group": "group_19",
  "coverage": {
-  "records_done": 237,
+  "records_done": 249,
   "records_total": 275,
   "text": {
    "start": "0x140001000",
-   "end": "0x1429425c0"
+   "end": "0x142b10ad0"
   },
   "note": "group_01 = passes 1-17 of the registry-machine era; group_02 = passes 18-31 (the registry tail plus the engine-runtime stratum head); group_03 = passes 32-42 (the gameplay/presentation/replay/social/store strata); group_04 = passes 43-61 (the UI screen tier, hero-record engine, settings/backend strata); group_05 = passes 62-77 (the provider/HUD/marker strata and the schema tier's opening generations); group_06 = passes 78-95 (the entity-view/weapon/schema-opening strata); group_07 = passes 94-115 (the schema tier's core generations); group_08 = passes 116-135 (the schema tier's later generations); group_09 = passes 136-149 (the schema belt's close; the keyed-set delta-sync engine whole; the sweep/navigation tier whole with the Recast-shaped navmesh; the model/asset content, animation runtime and video/graphics settings-apply tiers opening); group_10 = passes 150-159 (the animation tier closes at 0x141bafdc0; the engine-service belt opens: the engine bootstrap tier whole with the central allocator, manager table and tank_* config; the console-command/cvar subsystem and the typed settings-option framework over teConfigVarValue; the Battle.net/BPay/BGS web-service static configuration belt whole with its static-init orchestrator; the shared config runtime library, inline SHA-1 and the central assert/report master; the worker/async/factory tier (job/fiber core, kind system, handle registry, the anti-tamper factory masters) opening at 0x141c24780 and continuing through the fiber-based worker queues; the in-house printf engine; the crash-reporting tier whole (megadump, BlizzardError/CrashMailer/Symbolizer); the Windows hardware/OS inventory subsystem; the engine time library; the te* utility tier (tePosixUtility path library, UTF codecs, trace ring); the embedded Dear ImGui (docking) + stb_truetype + ImPlot tier whole (0x141c91a60-0x141ce19e0); the localization/telemetry config tracker; the SBA small-block allocator with the OSDirect/JeMalloc/SBAPool metrics; the dataflow-graph expression evaluator (the five width-instantiated interpreter giants); the engine input/window/device runtime tier whole; the Jam/ProcessController client; the telemetry/statsd client with the CN/US ingest endpoints; the first embedded libcurl engine + the AWS SigV4 signer; the teRenderMgr_C startup/window belt; the AMD ADL GPU-telemetry belt; the render-device resource belt; the font/text-shaping engine; the SSAO/HBAO cvar belt); group_11 = passes 160-169 (the render stack below the UI: the lighting/shadow/draw-command tier, the post-process/compute and particle/VFX tiers, the canvas config + teStoreImageMgr + Enlighten wrapper + teScreenShot + ImGui platform belt, the teVidDevice_DX11 device tier, the teVidDeviceMgr_C adapter/startup + render-thread tiers, the render-manager device-object/resource-load belt, the PrimDraw debug-draw tier, the render-manager middle (display machine, shadow-map subsystem, render-graph master, tiled light-cull, 29-pass factory), the shader-manager + effect-instance/trail runtime, and the teCanvas 2D-draw runtime whole); group_12 = passes 170-179 (the Enlighten/SHProxyVolume solve-worker tier whole with its core-data LAMP/LPRO/LSVL format, ImGui debug visualisation and two-layer temporal-upscaler (the 7-pipeline compute path + the DLSS/SL/XeSS/FSR vendor wrappers and their proxy dll tier); the teVidDevice_Prism device/swap-chain tier whole with the 12-pool generational-handle machine, InitializeWindow/DestroyWindow, the deferred-retire rings and the SL interposer loader; the teMoviePlayer media/codec + model-instance/occlusion-draw tiers whole (the 0x144 checksum gate, the SIMD skinning master, the AVX row-copy family); the render-manager scene-assembly continuation (the instance-cull-data build tier, the light-cull/occlusion-query render-graph nodes, the technique-state change engine and render-state block machine); the teDrawContext_Prism command-list tier with its 47-case interpreter; the VMA-shaped GPU heap allocator + heap-stats JSON kit; the fifteen-panel GPU-stats overlay; the generational-handle draw tier; the IK/skeleton-update and two-generation rasterizer cores; the resource-content streaming tier whole (TACT/CASC/HTTP/hotfix four-backend mount, 64-slot resource registry, base/patch manifest merge, the trg CNG-CBC hot-fix block, the load-request scheduler); and the scene-object/attach runtime tier first two-thirds (the transform-math core, the attach/state machines, the physics/constraint step, the 162-KB scene-graph tick master and its per-object/child-update halves, the component swap-in pair, the 0x14203xxx sub-step family and the state-apply belt; the tier continues at 0x142044960+ into group_13)"
  },
@@ -1859,6 +1912,11 @@
   "No entity-entity merges in group_17: every cross-group construct sighted in passes 226-238 was absorbed as new occurrences into the existing entities (14 continued entities; the key continuations are the Oodle library INV-0794 extended by the 226-228 body/tail with the 228 ledger-119 boundary correction (the island ends 0x14277af60), the font engine INV-0498 gaining its rasteriser-library half, the WWise belt INV-0689 gaining the second 2022.1 integration, the input tier INV-0091 gaining the Sony pad SDK, the SBA allocator INV-0484 resolved against the identified jemalloc belt, the PDB build-path roots INV-0522 gaining the D:\\DEV\\Prometheus tree, the DEFLATE family INV-0001 gaining the FreeType-internal zlib 1.1.4 instance, the TLS-guard idiom INV-0013 with the Wwise magic-statics, the introsort family INV-0084 with the Oodle sort set, the CRT primitives INV-0029 with the memset/memcpy/qsort consumers, the thread pools INV-0062 with the AudioMgr JobMgr, the container library INV-0055 with the 27-prime rehash family, the winapi tier INV-0488 with the Wwise delayed-import consumers, and the 191 sample-stream tier INV-0691 distinguished from the 2022.1 belt's own codec streams).",
   "Confidence roll-up: 30 of the 31 new entities are evidence (their summaries quote the records' own findings and string/constant evidence -- the Oodle source-file inventory, the DS4 VID/PID set, the jemalloc 5.2.0 version string, the FreeType/HarfBuzz assert-path trees, the NGX export names, the Wwise licence GUID and the quoted thread/task names); 1 is mixed (the dlmalloc-shaped SoundEngine heap, whose malloc-family identity is the record's own shape-inference while the belt's extent and consumption are evidence).",
   "The names index is unchanged: group_17 records carry no Post-hoc string inventory appendix (passes 226-238), so scripts/inventory_names.py --write regenerates the same rows and the audit's names_index check is unaffected.",
-  "No historical record, CODE_MAP.md, SYNTHESIS.md, docs/ or state.json was modified; the working tree changes inventory.jsonl, inventory_state.json and INVENTORY_PROTOCOL.md (coverage snapshot only); inventory_parts/group_17.jsonl is new (built by scripts/g17_entities_{a,b,c,d}.py via scripts/inventory_part_group17.py)."
+  "Pass numbering: group_18 covers passes 239-250 in 12 records (0x142942680-0x142b10ad0); pass numbers are taken from each record's own heading.",
+  "Id continuity: group_18's 8 new entities take INV-0826..INV-0833 in address order at first merge; the part carries the SoundEngine belt's closing tiers whole (the per-voice criterion/randomisation tier, the device/spatialiser tier, the mixing core + source-codec tail), the first-party/partner plugin wave (SoundSeedWoosh, StereoDelay, SynthOne, TimeStretch/PhaseVocoder, ToneGen, Tremolo, ATVIQuadDelay, the Mastering Suite, McDSP FutzBox + Limiter), the Wwise Vorbis decoder whole, the Dolby Atmos renderer whole (the read's longest named-plugin belt, 4 passes), and the Enlighten SDK 3.10.r.0 _blizzard solve core (a second, separately-compiled Enlighten instance beneath the pass-162/170 wrapper tier) with all anchors in-range, so inventory.jsonl stays address-sorted.",
+  "No entity-entity merges in group_18: every cross-group construct sighted in passes 239-250 was absorbed as new occurrences into the existing entities (14 continued entities; the key continuations are the SoundEngine subsystem INV-0816 extended by the criterion/device/mixing tiers (T-234-2 CLOSED at 241), the plugin FX tier INV-0817 extended by the second and third plugin waves (7 + 4 more families), the source-codec belt INV-0819 extended by the Wwise-internal raw Vorbis decoder (the 'B'-magic RFC-3533 grammar, closed at 243), the Enlighten wrapper subsystem INV-0515 extended by the vendor solve core beneath it, the CRT primitives INV-0029 with the belt's densest UCRT consumers, the UCRT belt INV-0793 with the Debug-CRT /GS flavour + the x200 CPU-probe spike, the 181-B TLS-guard idiom INV-0013 with the belt's closing magic-statics, the introsort family INV-0084 with the Vorbis merge sort + the Enlighten SAH sort, the 27-prime hash family INV-0055 with its 3rd/4th tables, the thread pools INV-0062 with the Enlighten worker/queue machinery, the SBA allocator INV-0484 with the Oodle-heap guard pair, the font engine INV-0498 with the carried T-231 lines, the 191 WWise belt INV-0689 with the two-integration distinction held at the device tier, and the build-path roots INV-0522 gaining the C:\\Jenkins\\ws\\wwise_v2022.1 + the c:\\dev2\\enlighten roots).",
+  "Confidence roll-up: 7 of the 8 new entities are evidence (their summaries quote the records' own findings and string/constant evidence -- the IAkPluginMemAlloc.h/AkVBAP/AkSinkCoreAudio SDK paths, the \"AK::IOThread\" and \"AK_MSCoreAudioThread\" thread names, the dvlim/GEIW/GEOSC/GESH/GESG/GERD/GEVS/GEMS/GEMF/BODY magic + assert-string families, the GeoArray.inl enlightensdk-3.10.r.0_blizzard path, the named Enlighten task APIs, the s_1_1_4_ version row); 1 is mixed (the Dolby Atmos renderer, whose Debug-CRT \"non-ship build\" reading is the record's own labelled inference while the vendor identity, version and extent are evidence).",
+  "The names index is unchanged: group_18 records carry no Post-hoc string inventory appendix (passes 239-250), so scripts/inventory_names.py --write regenerates the same rows and the audit's names_index check is unaffected.",
+  "No historical record, CODE_MAP.md, SYNTHESIS.md, docs/ or state.json was modified; the working tree changes inventory.jsonl, inventory_state.json and INVENTORY_PROTOCOL.md (coverage snapshot only); inventory_parts/group_18.jsonl is new (built by scripts/g18_entities_{a,b,c,d}.py via scripts/inventory_part_group18.py)."
  ]
 }
